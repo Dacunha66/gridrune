@@ -132,8 +132,8 @@ legacy-replit/       alte Replit-Fassung (nur Archiv)
   Supabase-Bibliothek (230 kB) liegt bereits in einem eigenen Teil.
 - Auth: Schutz vor geleakten Passwörtern aktivieren (Dashboard-Einstellung, kein Code).
 
-### Heller Modus (Test, 30.11.)
-- Testversion per Gerät (Admin: „Mehr“ → „Heller Modus (Test)“, sonst Link mit `?hell`). Vor dem richtigen Einbau:
+### Heller Modus (30.11.)
+- Für alle Spieler: „Mehr“ → „Heller Modus“ (pro Gerät, Standard dunkel; Link `?hell`). Spielfeld bleibt dunkel. Noch offen:
   restliche Bildschirme prüfen (Admin, Raid, Turm, Online, Community, Postfach, Ergebnis), Leuchteffekte/Animationen,
   Startbild, Auswahl für alle Spieler (Einstellung oder Systemvorgabe), Generator-Ansatz vs. Farbvariablen in styles.css.
 

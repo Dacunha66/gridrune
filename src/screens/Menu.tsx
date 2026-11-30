@@ -306,12 +306,10 @@ export function Menu({ save, saveOk, isAdmin, onPlay, onNavigate, onToggleReduce
             {isAdmin && <button type="button" className="btn btn-admin" onClick={() => onNavigate('admin')}><GameIcon name="gear" /> Kartenverwaltung</button>}
             <SoundToggle />
             <MusicToggle />
-            {(isAdmin || lightTheme) && (
-              <label className="toggle">
-                <input type="checkbox" checked={lightTheme} onChange={(e) => setLightTheme(e.target.checked)} />
-                <span>Heller Modus (Test)</span>
-              </label>
-            )}
+            <label className="toggle">
+              <input type="checkbox" checked={lightTheme} onChange={(e) => setLightTheme(e.target.checked)} />
+              <span>Heller Modus</span>
+            </label>
             <label className="toggle">
               <input type="checkbox" checked={save.settings.reducedMotion} onChange={onToggleReducedMotion} />
               <span>Animationen reduzieren</span>

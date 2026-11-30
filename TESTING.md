@@ -38,6 +38,9 @@
 - Rückmeldung Besitzer: Auf hellen Feldern waren die Elemente nicht zu sehen → **das Spielfeld bleibt dunkel** (Rahmen,
   Felder, Geländesymbole, Münzwurf-Kasten, Knöpfe auf dem Feld; im Feld gilt die dunkle Farbpalette), nur die Umgebung
   ist hell. Browser: Münzwurf, Wahl, Spielfeld mit Runenfeld/Wald/Schlachtfeld/Eis/Lava – Symbole klar sichtbar.
+- **Freigegeben für alle (30.11.):** Schalter „Heller Modus“ unter „Mehr“ für jeden Spieler (auch Gäste), Standard dunkel.
+  Überschriften ohne den versetzten dunklen Schatten (wirkte doppelt/verschwommen, z. B. „Sieg gegen Aschefürst Kaldrak!“)
+  – im Browser mit nachgestellter Raid-Ergebnisseite geprüft (text-shadow: none); Spielfeld behält seinen Look.
 - Browser (Chromium, iPhone-Größe, Gast): Willkommen, Tutorial-Angebot, Start, Spielen/Stufen, Karten, Sammlung,
   Kartendetail, Deck, Mehr, Shop, Erfolge, Kampagne/Weltkarte, Regeln, Duell (Münzwurf, Zug) – lesbar, keine Fehler.
   Ein/Aus per Link und Schalter geprüft; ohne Einschalten ist alles wie bisher (dunkel). 445 Tests grün, Engine unverändert.

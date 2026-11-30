@@ -1,6 +1,6 @@
-// Heller Modus (Test): switches this device to the light look. Stored on the device only – never in the save, never
-// for other players. Turned on by the admin under „Mehr“, or by anyone with a link ending in ?hell (…?hell=aus turns
-// it off again). Only colours change; rules, cards and collections stay the same.
+// Heller Modus: switches this device to the light look (the board stays dark). Every player can turn it on under
+// „Mehr“ → „Heller Modus“; stored on the device only, never in the save. A link ending in ?hell (…?hell=aus) switches
+// it too. Default: dark. Only colours change; rules, cards and collections stay the same.
 import { useSyncExternalStore } from 'react';
 
 const KEY = 'gridrune/test-theme-light';
@@ -47,7 +47,7 @@ export function initTheme(): void {
   apply();
 }
 
-/** Was the light look switched on on this device (then „Mehr“ shows the switch also for non-admins)? */
+/** Is the light look on on this device (for the switch under „Mehr“)? */
 export function useLightTheme(): boolean {
   return useSyncExternalStore((l) => { listeners.add(l); return () => listeners.delete(l); }, () => light, () => false);
 }
