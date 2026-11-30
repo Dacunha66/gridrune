@@ -10,8 +10,8 @@ Letzter Commit: `5331897` „Töne ohne Glocken: Stein, Wind und Hauch statt Tel
 - **Code-Stand sauber:** keine offenen, nicht eingecheckten Änderungen. `main`, `claude/project-card-rush-dev-84c1jl`
   und der Sitzungszweig zeigen auf **denselben Commit** `5331897` – durch den Abbruch ist nichts verloren gegangen.
 - **Tests:** 42 Testdateien, **445 Tests – alle bestanden** (`npm test`, ca. 17 s).
-- **Build:** `npm run build` (Typprüfung + Vite) **erfolgreich**. Einziger Hinweis: Haupt-Bundle `index-*.js` 672 kB
-  (216 kB gzip) liegt über Vites 500-kB-Warnschwelle.
+- **Build:** `npm run build` (Typprüfung + Vite) **erfolgreich**. Hauptdatei seit 30.11. aufgeteilt: 414 kB (137 kB gzip)
+  statt 672 kB (216 kB), keine Größenwarnung mehr.
 - **Server-Regeln (Engine):** `public/server/engine-003a5fa9ef2b.js` entspricht exakt dem aktuellen Quellcode
   (neu berechneter Hash identisch). Alle Server-Funktionen importieren diese Datei (Commit `539798f`).
 - **Supabase:** alle 34 Repo-Migrationen sind eingespielt; Cron-Jobs laufen (zuletzt heute Nacht erfolgreich).
@@ -126,7 +126,8 @@ legacy-replit/       alte Replit-Fassung (nur Archiv)
 - Edge Function `import-images` liegt live, aber nicht im Repo – stilllegen oder dokumentieren.
 
 ### Technisch
-- Haupt-Bundle 672 kB → Code-Splitting (z. B. Kampagne/Turm/Raid lazy laden) würde den Start beschleunigen.
+- ~~Haupt-Bundle 672 kB~~ → erledigt 30.11.: Bildschirme laden bei Bedarf (`src/lazyScreen.ts`), Hauptdatei 414 kB.
+  Weiteres Potenzial: Spiellogik/Inhalte im Hauptteil (z. B. eingebaute Karten), Supabase-Bibliothek (230 kB, eigener Teil).
 - Auth: Schutz vor geleakten Passwörtern aktivieren (Dashboard-Einstellung, kein Code).
 
 ### Ungetestet laut TESTING.md

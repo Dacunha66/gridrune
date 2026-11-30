@@ -1,6 +1,7 @@
 // Campaign for players: world selection → world map with stations → mission briefing → (run) → duel → stars.
 // Guests keep their progress on this device and see rewards as a preview. Signed-in players get a ticket from the
 // server before each mission; the server replays the duel, stores the stars and pays coins, cards and packs.
+import { CampaignImage } from '../components/CampaignImage';
 import { boardHoles } from '../game/battle';
 import { CoinText, RewardIcon } from '../components/Coin';
 import { ClassGlyph, TerrainGlyph } from '../components/GlyphIcons';
@@ -9,14 +10,12 @@ import { ResultIcon } from '../components/ResultIcon';
 import { CSSProperties, useEffect, useMemo, useRef, useState } from 'react';
 import { Card } from '../components/Card';
 import { Confetti } from '../components/Effects';
-import { DesignImage } from '../components/DesignArt';
 import { Header } from './Header';
 import { Battle, BattleSetup, DuelRecord } from './Battle';
 import { Runner } from './Runner';
 import { CLASSIC_ARENA } from '../game/arenas';
 import { DRAW_HAND_SIZE, HAND_SIZE, Outcome, toHand } from '../game/battle';
 import { getCard } from '../game/cards';
-import { imageUrl } from '../game/catalog';
 import { CLASS_INFO, TERRAIN_INFO, Terrain } from '../game/effects';
 import { createRng } from '../game/rng';
 import { RUNES, RuneDef, findRune } from '../game/runes';
@@ -28,7 +27,7 @@ import type { CloudSave } from '../game/cloudSave';
 import { RuneBadge, RuneMatchup } from '../components/RuneBadge';
 import { Pick } from '../game/runner';
 import {
-  CampaignContent, ImageRef, KIND_LABEL, LEVEL_LABEL, Mission, MissionCard, Opponent, RANK_LABEL, Reward, World, findArena,
+  CampaignContent, KIND_LABEL, LEVEL_LABEL, Mission, MissionCard, Opponent, RANK_LABEL, Reward, World, findArena,
   missionPool, rewardText, visibleWorlds, worldMissions,
 } from '../game/campaign';
 import { DuelStats, duelStats, goalProgress, goalText } from '../game/campaignGoals';
@@ -218,12 +217,8 @@ export function Campaign({
 
 // ---------- Small parts ----------
 
-/** An uploaded campaign picture, positioned like in the editor. */
-export function CampaignImage({ img, className = '' }: { img: ImageRef | null; className?: string }) {
-  const src = img ? imageUrl(img.id) : undefined;
-  if (!img || !src) return null;
-  return <div className={`c-img ${className}`} aria-hidden="true"><DesignImage src={src} fit={img.fit} /></div>;
-}
+// CampaignImage lives in components/CampaignImage.tsx (kept here as an export for the existing imports).
+export { CampaignImage };
 
 export function Stars({ earned, className = '', fresh = [] }: { earned: boolean[]; className?: string; fresh?: number[] }) {
   return (

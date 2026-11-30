@@ -11,7 +11,7 @@ import { CloudSave } from '../game/cloudSave';
 import { EventView, NewCard, StageView, fetchEvents } from '../game/puzzleApi';
 import { EditionDef, PERIOD_LABEL, PHASE_LABEL, findEdition, timeLeftText } from '../game/puzzles';
 import { editionImage } from '../game/editionArt';
-import { RARITY_COLORS } from './Result';
+import { RARITY_COLORS } from '../components/rarityColors';
 
 /** Picture of an event's reward (edition picture, else the card picture). */
 export function rewardPicture(ev: Pick<EventView, 'reward' | 'image'>): string | undefined {

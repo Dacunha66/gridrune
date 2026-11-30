@@ -139,8 +139,10 @@ Schreib Claude einfach im Chat, was dir gefällt oder was anders sein soll, zum 
   `pvp.ts`/`draft.ts`, Raid `raid.ts`, Quests `quests.ts`, Events `puzzles.ts`, Schmiede `forge.ts`, Shop `shop.ts`,
   Ton `sound.ts`/`music.ts`, eingebaute Karten `cards.ts`). Aufrufe der Server-Funktionen in `src/game/*Api.ts`,
   Server-Prüfung (Nachspielen der Duelle) in `src/game/verify.ts`.
-- Bildschirme in `src/screens/` (Admin-Reiter `Admin*.tsx`, die Kartenverwaltung wird erst beim Öffnen geladen),
-  Bausteine in `src/components/`. Der alte Runner (Canvas, Pseudo-3D) liegt noch in `src/screens/Runner.tsx`.
+- Bildschirme in `src/screens/` (Admin-Reiter `Admin*.tsx`), Bausteine in `src/components/`. Nur Menü und Anmeldung
+  liegen in der Hauptdatei; alle anderen Bildschirme und die Kartenverwaltung werden bei Bedarf geladen
+  (`src/lazyScreen.ts`, nach dem Start im Hintergrund vorgeladen; fehlt nach einer neuen Version eine Datei, lädt die
+  Seite einmal neu). Neue Bildschirme dort ebenfalls per `lazyScreen` einbinden. Der alte Runner (Canvas, Pseudo-3D) liegt noch in `src/screens/Runner.tsx`.
 - Server-Regeln: `src/server/engine.ts` → gebündelt nach `public/server/engine-<hash>.js` (siehe unten).
 - Datenbank: `supabase/migrations/` (001–034), Server-Funktionen: `supabase/functions/` (account, adventure, community,
   events, game, inbox, maintenance, pvp, quests, raid, save-sync, sign-in, stats), Inhaltskopien: `supabase/content/`.

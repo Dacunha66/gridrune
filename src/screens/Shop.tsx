@@ -4,7 +4,7 @@ import { GameIcon } from '../components/GameIcon';
 import { CSSProperties, useEffect, useMemo, useState } from 'react';
 import { Coin, CoinText, Stone } from '../components/Coin';
 import { Burst, useCountUp } from '../components/Effects';
-import { RARITY_COLORS } from './Result';
+import { RARITY_COLORS } from '../components/rarityColors';
 import { Card } from '../components/Card';
 import { CARDS, ownedActiveIds, RARITIES, RARITY_LABEL, RARITY_ORDER, Rarity, getCard } from '../game/cards';
 import { createRng } from '../game/rng';
@@ -12,8 +12,9 @@ import { buyCoinsRemote, buyOfferRemote, buyPackRemote, buySkinRemote, freeCoins
 import { claimFreeCoins, dailyOffers, euro, freeCoinsAt, isOfferBought, offerPrice, stoneConfig } from '../game/stones';
 import type { CloudSave } from '../game/cloudSave';
 import { PACKS, PackCard, PackDef, PackLook, buyPack, buySkin, equipSkin, packPrice, packView } from '../game/shop';
-import { CampaignImage } from './Campaign';
+import { CampaignImage } from '../components/CampaignImage';
 import { SKINS, SkinDef, getSkin } from '../game/skins';
+import { skinStyle } from '../components/skinStyle';
 import { SaveData } from '../game/storage';
 import { Header } from './Header';
 
@@ -47,9 +48,7 @@ export function untilText(at: Date, now: number): string {
   return `${Math.floor(min / 60)}:${String(min % 60).padStart(2, '0')}`;
 }
 
-export function skinStyle(colors: [string, string, string]): CSSProperties {
-  return { '--player': colors[0], '--player-dark': colors[1], '--player-light': colors[2] } as CSSProperties;
-}
+export { skinStyle };
 
 const PACK_ART: Record<string, 'gift' | 'crown'> = { abenteurer: 'gift', helden: 'crown' };
 

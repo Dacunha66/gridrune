@@ -8,8 +8,8 @@
 
 - **Automatische Tests:** `npm test` – **445 Tests in 42 Dateien, alle bestanden** (ca. 17 s; die Fairness-Simulation in
   `tests/arenas.test.ts` braucht allein ca. 10 s).
-- **Build:** `npm run build` (Typprüfung + Vite) erfolgreich. Hinweis von Vite: Hauptdatei `index-*.js` 672 kB
-  (216 kB gzip) über der Warnschwelle von 500 kB.
+- **Build:** `npm run build` (Typprüfung + Vite) erfolgreich, ohne Größenwarnung. Hauptdatei `index-*.js` seit dem
+  Aufteilen 414 kB (137 kB gzip; vorher 672 kB / 216 kB).
 - **Server-Regeln:** `public/server/engine-003a5fa9ef2b.js` entspricht dem aktuellen Quellcode (Hash neu berechnet und
   verglichen). Alle Server-Funktionen laden sie vom Commit `539798f`; `tests/engineBundle.test.ts` grün.
 - **Datenbank (nur gelesen):** alle Migrationen 001–034 eingespielt; Cron-Jobs nächtliches Aufräumen und wöchentliche
@@ -25,6 +25,23 @@
 - Balance (Kartenwerte, KI-Stärke, Turm-Etagen 21–100, Raid-Bossdecks) – fortlaufend, siehe BALANCING.md.
 - Live-Adresse https://gridrune.d-reich91.workers.dev aus der Cloud-Entwicklungsumgebung nicht erreichbar (Netzwerkregel) – nach Änderungen auf
   dem Gerät prüfen.
+
+## Hauptdatei aufgeteilt – schnellerer Start (30.11.)
+
+- Bildschirme, die das Menü nicht braucht, werden bei Bedarf geladen (`src/lazyScreen.ts`): Duell, Kampagne, Turm, Raid,
+  Rangliste, Online/Draft, Sammlung, Deck, Shop, Schmiede, Postfach, Erfolge, Community, Regeln, Datenschutz, Avatare,
+  Tutorial, Login-Kalender, Lauf, Ergebnis. 3,5 s nach dem Start (nach dem Startbild) holt das Spiel sie leise im
+  Hintergrund – danach öffnen sie sofort, und der Service Worker hält sie für die Offline-Nutzung bereit.
+- Fehlt nach einer neuen Version eine alte Programmdatei, lädt die Seite **einmal** neu (höchstens einmal pro Minute,
+  nur online); beim Vorladen im Hintergrund nie.
+- Kleine Bausteine ausgelagert, damit Menü und Avatar nicht Kampagne/Duell/Shop mitziehen: `components/CampaignImage.tsx`,
+  `components/rarityColors.ts`, `components/skinStyle.ts` (alte Exporte bleiben erhalten).
+- Ergebnis: Hauptdatei 672 → 414 kB (gzip 216 → 137 kB). Server-Regeln unverändert (`engine-003a5fa9ef2b`).
+- Automatisch: 445 Tests grün, Build ok. Browser (Chromium, iPhone-Größe, `vite preview`): Start als Gast, Tutorial
+  überspringen, nach 3,5 s alle 32 Programmteile vorgeladen, Shop, Sammlung (252 Karten), Einfaches Spiel bis zum
+  Münzwurf – kein „Lädt …“, keine Fehler. Neuladen geprüft: Regeln-Datei verweigert → Vorladen lädt nicht neu,
+  Antippen von „Regeln“ lädt genau einmal neu, danach öffnen die Regeln normal.
+- Nicht geprüft: echtes iPhone/iPad, Live-Seite auf Cloudflare.
 
 ## Ton und Musik (25.11.)
 

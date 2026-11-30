@@ -1,3 +1,4 @@
+import { RARITY_COLORS } from '../components/rarityColors';
 import { CSSProperties } from 'react';
 import { Coin } from '../components/Coin';
 import { GameIcon, GameIconName } from '../components/GameIcon';
@@ -26,14 +27,7 @@ interface Props {
 const TITLES: Record<Outcome, string> = { win: 'Sieg!', draw: 'Unentschieden', loss: 'Niederlage' };
 const ICONS: Record<Outcome, GameIconName> = { win: 'crown', draw: 'handshake', loss: 'skull' };
 
-export const RARITY_COLORS: Record<string, string[]> = {
-  common: ['#ffffff', '#c7ccd6'],
-  uncommon: ['#4ade80', '#bbf7d0', '#ffffff'],
-  rare: ['#60a5fa', '#bfdbfe', '#ffffff'],
-  epic: ['#c084fc', '#e9d5ff', '#ffffff'],
-  legendary: ['#fbbf24', '#fde68a', '#ffffff'],
-  mythic: ['#ff5f6d', '#ffc371', '#f9f871', '#4ade80', '#60a5fa', '#c084fc'],
-};
+export { RARITY_COLORS };
 
 export function Result({ outcome, reward, score, coins, onAgain, onMenu, status, level = 'medium' }: Props) {
   const gained = useCountUp(reward.coins, 900, 0);

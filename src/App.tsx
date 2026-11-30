@@ -1,6 +1,7 @@
 import { audio, sfx } from './game/sound';
 import { isMusicOn, setMusicWanted } from './game/music';
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
+import { lazyScreen, preloadScreens, screenModule } from './lazyScreen';
 import { RaidInfo, RaidMe, raidOverview } from './game/raidApi';
 import { Outcome } from './game/battle';
 import { Reward, applyReward, computeReward } from './game/rewards';
@@ -8,32 +9,17 @@ import type { AiLevel } from './game/ai';
 import { Pick } from './game/runner';
 import { SaveData, loadSave, writeSave } from './game/storage';
 import { Menu, MenuTab, MenuTabBar, MenuTop, TabBarItem } from './screens/Menu';
-import { Raid, RaidTestFight } from './screens/Raid';
 import type { RaidConfig } from './game/raid';
-import { Online } from './screens/Online';
-import { DraftPractice } from './screens/Draft';
-import { Collection } from './screens/Collection';
-import { DeckEditor } from './screens/DeckEditor';
-import { Rules } from './screens/Rules';
-import { Runner } from './screens/Runner';
-import { Battle } from './screens/Battle';
-import { Result } from './screens/Result';
-import { Shop, skinStyle } from './screens/Shop';
 import { getSkin } from './game/skins';
+import { skinStyle } from './components/skinStyle';
 import { CARDS, getCard, setCardCatalog } from './game/cards';
 import { CardRecord, buildCatalog, repairDeck } from './game/catalog';
 import { getDb, isAdmin, loadArenas, loadAvatars, loadCampaign, loadCardRecords, loadDesignState, loadDesigns, loadGameSettings, loadRunes, loadShopLooks, loadStoneConfig, loadForgeConfig } from './game/cardStore';
 import { freeCoinsAt, setStoneConfig } from './game/stones';
 import { unreadChat } from './game/chatSeen';
 import { setForgeConfig } from './game/forge';
-import { Forge } from './screens/Forge';
-import { Community } from './screens/Community';
-import { Privacy } from './screens/Privacy';
-import { Inbox } from './screens/Inbox';
 import { inboxList, openCount } from './game/inboxApi';
-import { LoginCalendar } from './components/LoginCalendar';
 import { UpdateNotice } from './components/UpdateNotice';
-import { Tutorial, TutorialOffer } from './screens/Tutorial';
 import { TUTORIAL_REWARD_TEXT, pendingTutorialLog, setPendingTutorialLog, setTutorialState, tutorialState } from './game/tutorial';
 import type { LoginView } from './game/loginCalendar';
 import { PRIVACY_DOC, parsePrivacy, setPrivacyInfo } from './game/privacy';
@@ -52,9 +38,6 @@ import { GameSettings, SETTINGS, released, setGameSettings } from './game/settin
 import { GameMode, RUNES, RuneDef, availableRunes, setRunes } from './game/runes';
 // The admin area (card management, editors) is loaded only when the admin opens it – players never download it.
 const Admin = lazy(() => import('./screens/Admin').then((m) => ({ default: m.Admin })));
-import { League } from './screens/League';
-import { Campaign } from './screens/Campaign';
-import { Tower } from './screens/Tower';
 import { runeUnlocked } from './game/campaignProgress';
 import { setDevTools } from './game/cardStyle';
 import { SymbolTips } from './components/SymbolTips';
@@ -63,7 +46,6 @@ import { CampaignProgress, loadProgress, writeProgress } from './game/campaignPr
 import { AccountState, isGuest, watchAccount } from './game/account';
 import { AccountPage, CloudGate, NewPassword, Welcome } from './screens/Account';
 import { useCloudSync } from './game/useCloudSync';
-import { Quests } from './screens/Quests';
 import { questOverview } from './game/questApi';
 import { QuestItem, claimable, questDay, rewardText } from './game/quests';
 import { NextStep } from './screens/Menu';
@@ -74,8 +56,34 @@ import {
 import { grantedText } from './game/campaignRewards';
 import { AdventureLog, AdventureTicket, handPicks } from './game/verify';
 import { DEFAULT_AVATAR, setAvatars } from './game/avatars';
-import { Avatars } from './screens/Avatars';
 import type { DuelRecord } from './screens/Battle';
+
+// Screens that the menu does not need are loaded on demand (faster start) and fetched quietly after the start.
+const raidModule = screenModule(() => import('./screens/Raid'));
+const Raid = lazyScreen(raidModule, (m) => m.Raid);
+const RaidTestFight = lazyScreen(raidModule, (m) => m.RaidTestFight);
+const Online = lazyScreen(screenModule(() => import('./screens/Online')), (m) => m.Online);
+const DraftPractice = lazyScreen(screenModule(() => import('./screens/Draft')), (m) => m.DraftPractice);
+const Collection = lazyScreen(screenModule(() => import('./screens/Collection')), (m) => m.Collection);
+const DeckEditor = lazyScreen(screenModule(() => import('./screens/DeckEditor')), (m) => m.DeckEditor);
+const Rules = lazyScreen(screenModule(() => import('./screens/Rules')), (m) => m.Rules);
+const Runner = lazyScreen(screenModule(() => import('./screens/Runner')), (m) => m.Runner);
+const Battle = lazyScreen(screenModule(() => import('./screens/Battle')), (m) => m.Battle);
+const Result = lazyScreen(screenModule(() => import('./screens/Result')), (m) => m.Result);
+const Shop = lazyScreen(screenModule(() => import('./screens/Shop')), (m) => m.Shop);
+const Forge = lazyScreen(screenModule(() => import('./screens/Forge')), (m) => m.Forge);
+const Community = lazyScreen(screenModule(() => import('./screens/Community')), (m) => m.Community);
+const Privacy = lazyScreen(screenModule(() => import('./screens/Privacy')), (m) => m.Privacy);
+const Inbox = lazyScreen(screenModule(() => import('./screens/Inbox')), (m) => m.Inbox);
+const tutorialModule = screenModule(() => import('./screens/Tutorial'));
+const Tutorial = lazyScreen(tutorialModule, (m) => m.Tutorial);
+const TutorialOffer = lazyScreen(tutorialModule, (m) => m.TutorialOffer);
+const League = lazyScreen(screenModule(() => import('./screens/League')), (m) => m.League);
+const Campaign = lazyScreen(screenModule(() => import('./screens/Campaign')), (m) => m.Campaign);
+const Tower = lazyScreen(screenModule(() => import('./screens/Tower')), (m) => m.Tower);
+const Quests = lazyScreen(screenModule(() => import('./screens/Quests')), (m) => m.Quests);
+const LoginCalendar = lazyScreen(screenModule(() => import('./components/LoginCalendar')), (m) => m.LoginCalendar);
+const Avatars = lazyScreen(screenModule(() => import('./screens/Avatars')), (m) => m.Avatars);
 
 export type Screen =
   | { name: 'menu' | 'tutorial' | 'rules' | 'shop' | 'admin' | 'league' | 'account' | 'draft' | 'draftPractice' | 'avatars' | 'events' | 'forge' | 'community' | 'privacy' | 'inbox' }
@@ -125,6 +133,9 @@ export function App() {
   useEffect(() => {
     document.documentElement.classList.toggle('reduced-motion', reducedMotion);
   }, [reducedMotion]);
+
+  // Fetch the screens that load on demand quietly once the game runs (instant later, kept for offline use).
+  useEffect(() => { preloadScreens(); }, []);
 
   // A very soft click on buttons (the board's fields have their own sounds). Nothing when sound is off.
   useEffect(() => {
@@ -559,11 +570,15 @@ export function App() {
           onInbox={() => { setNewCards([]); setScreen({ name: 'inbox' }); }} onClose={() => setNewCards([])} />
       )}
       {showTutorialOffer && !newCards.length && (
-        <TutorialOffer onStart={() => { setTutorialOffer(false); setScreen({ name: 'tutorial' }); }}
-          onSkip={() => { setTutorialState('skipped'); setTutorialOffer(false); }} />
+        <Suspense fallback={null}>
+          <TutorialOffer onStart={() => { setTutorialOffer(false); setScreen({ name: 'tutorial' }); }}
+            onSkip={() => { setTutorialState('skipped'); setTutorialOffer(false); }} />
+        </Suspense>
       )}
       {loginOpen && loginCal && screen.name === 'menu' && !showTutorialOffer && (
-        <LoginCalendar view={loginCal} onView={setLoginCal} onClose={() => setLoginOpen(false)} onAdopt={cloud.adoptServer} reducedMotion={reducedMotion} cardSkin={save.skins.card} />
+        <Suspense fallback={null}>
+          <LoginCalendar view={loginCal} onView={setLoginCal} onClose={() => setLoginOpen(false)} onAdopt={cloud.adoptServer} reducedMotion={reducedMotion} cardSkin={save.skins.card} />
+        </Suspense>
       )}
       {account?.kind === 'recovery' && <NewPassword onDone={() => setAccount({ kind: 'signedIn', account: account.account })} />}
       {account?.kind === 'signedOut' && !guest && screen.name === 'menu' && <Welcome onGuest={() => setGuestState(true)} />}
@@ -616,6 +631,8 @@ export function App() {
           }
         />
       )}
+      {/* Screens loaded on demand (see lazyScreen.ts); usually already fetched in the background. */}
+      <Suspense fallback={<main className="screen"><p className="muted center">Lädt …</p></main>}>
       {screen.name === 'collection' && (
         <Collection save={save} onBack={toMenu} focus={screen.focus ?? null}
           onEdition={(cardId, editionId) => setSave((s) => equipEdition(s, cardId, editionId))} />
@@ -812,6 +829,7 @@ export function App() {
       {screen.name === 'result' && (
         <Result outcome={screen.outcome} reward={screen.reward} score={screen.score} coins={screen.status === "checking" ? save.coins + screen.reward.coins : save.coins} status={screen.status} level={screen.level} onAgain={() => startRun(screen.level)} onMenu={toMenu} />
       )}
+      </Suspense>
     </div>
     </>
   );
