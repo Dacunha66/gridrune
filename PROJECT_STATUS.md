@@ -115,9 +115,8 @@ legacy-replit/       alte Replit-Fassung (nur Archiv)
 ### Dokumentation
 - README und TESTING.md am 30.11. auf den aktuellen Stand gebracht (Spielmodi, Cloudflare statt Netlify, Lauf abgeschaltet,
   Technik/Supabase, Turm mit 100 Etagen; TESTING.md mit Gesamtstand und Einträgen 13.–25.11.).
-- Live-Adresse bestätigt: `gridrune.d-reich91.workers.dev`. Im Code steht noch die alte Rückfall-Adresse
-  `gridrune.pages.dev` (`src/game/account.ts:26`, `src/screens/Online.tsx:55`, Kommentar in `src/game/supabaseBackend.ts:1`).
-  Im Browser ohne Wirkung (dort gilt die echte Seitenadresse), sollte aber angeglichen werden (kleine Code-Änderung).
+- Live-Adresse bestätigt: `gridrune.d-reich91.workers.dev`; die alte Rückfall-Adresse `gridrune.pages.dev` im Code
+  wurde am 30.11. ersetzt (`account.ts`, `Online.tsx`, Kommentar in `supabaseBackend.ts`; Engine unverändert).
 
 ### Arbeitsweise / Repo
 - **Zweig-Hinweis:** `CLAUDE.md` legt `claude/project-card-rush-dev-84c1jl` (+ `main` nachziehen) als Arbeitszweig fest;

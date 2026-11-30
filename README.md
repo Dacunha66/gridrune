@@ -177,8 +177,8 @@ Seit 31.10.2026 läuft das Spiel auf **Cloudflare** (Workers mit statischen Date
 Zweig `claude/project-card-rush-dev-84c1jl` (`npm run build`, dann `npx wrangler deploy`, Ordner `dist`).
 
 **Spieladresse: https://gridrune.d-reich91.workers.dev** (vom Besitzer am 30.11.2026 bestätigt). Die Supabase-Anmeldung
-(Site URL/Redirect) zeigt auf diese Adresse. Hinweis: Im Code steht an drei Stellen noch `gridrune.pages.dev` als
-Rückfall-Adresse (nur wirksam, wenn die Seite nicht im Browser läuft) – siehe PROJECT_STATUS.md.
+(Site URL/Redirect) zeigt auf diese Adresse. Dieselbe Adresse steht im Code als Rückfall-Adresse
+(`src/game/account.ts`, `src/screens/Online.tsx`).
 
 **Netlify** (https://gridrune.netlify.app, `netlify.toml`) ist stillgelegt (keine Credits mehr) und zeigt einen alten Stand –
 nicht mehr benutzen.

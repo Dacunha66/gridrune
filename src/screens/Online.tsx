@@ -52,7 +52,7 @@ interface Props {
   ranked?: { onNoOpponent: () => void; onNext: () => void } | null;
 }
 
-const SITE = typeof location !== 'undefined' ? location.origin : 'https://gridrune.pages.dev';
+const SITE = typeof location !== 'undefined' ? location.origin : 'https://gridrune.d-reich91.workers.dev';
 
 export function Online({ uid, mode = 'duel', onPractice, deck, rune, reducedMotion, autoQueue = false, onFinished, onExit, ranked = null }: Props) {
   const draftMode = mode === 'draft';
