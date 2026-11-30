@@ -127,7 +127,9 @@ legacy-replit/       alte Replit-Fassung (nur Archiv)
 
 ### Technisch
 - ~~Haupt-Bundle 672 kB~~ → erledigt 30.11.: Bildschirme laden bei Bedarf (`src/lazyScreen.ts`), Hauptdatei 414 kB.
-  Weiteres Potenzial: Spiellogik/Inhalte im Hauptteil (z. B. eingebaute Karten), Supabase-Bibliothek (230 kB, eigener Teil).
+  Messung (Source-Map, 30.11.): React-DOM 128 kB, eingebaute Kampagne `campaign.ts` 22 kB, App 22 kB, Menü 14 kB,
+  Events 12 kB, Quests 11 kB, Kampfregeln 10 kB; eingebaute Karten `cards.ts` nur 7 kB (kein lohnendes Ziel).
+  Supabase-Bibliothek (230 kB) liegt bereits in einem eigenen Teil.
 - Auth: Schutz vor geleakten Passwörtern aktivieren (Dashboard-Einstellung, kein Code).
 
 ### Ungetestet laut TESTING.md
