@@ -1,0 +1,43 @@
+/* Heller Modus (Test, see src/game/theme.ts): hand-made part. The bulk is generated into theme-light.auto.css from
+   styles.css; this file sets the light palette and fixes what the generator cannot know. Cards, avatars, coins and
+   runes keep their own look on purpose. */
+html.theme-light {
+  /* Parchment by day: warm paper, dark ink, gold leaf, deep teal runes. */
+  --bg: #efe6d3;
+  --bg2: #e8dcc4;
+  --panel: #f8f1e2;
+  --panel2: #efe3ca;
+  --text: #2b2114;
+  --muted: #6e5f45;
+  --accent: #c9952f;
+  --accent-text: #2a1a06;
+  --gold: #a87a22;
+  --gold-light: #8a5f12;
+  --gold-dark: #5c4210;
+  --gold-line: rgba(150, 108, 30, 0.55);
+  --gold-faint: rgba(150, 108, 30, 0.22);
+  --glow: #0f8a7c;
+  --glow-soft: rgba(15, 138, 124, 0.25);
+  --parchment: #fbf5e8;
+  color-scheme: light;
+}
+
+/* Page: the stone wall shows through a layer of warm daylight. */
+html.theme-light .app {
+  background:
+    linear-gradient(rgba(246, 238, 222, 0.86), rgba(240, 230, 210, 0.9)),
+    url('./assets/stone-wall.webp') center top / cover no-repeat,
+    var(--bg);
+}
+
+/* The gold button keeps real gold leaf (its light top colour was the --gold-light variable). */
+html.theme-light .btn-primary {
+  background: linear-gradient(180deg, #f3d68e, #c99a3e 55%, #a8792a);
+  color: #2a1a06;
+}
+
+/* Own colour in texts (score „Du 0“ …): the darker tone of the card skin, the light one vanishes on paper. */
+html.theme-light .blue { color: var(--player-dark); }
+
+/* Rarity names (card details): the rarity colours are made for dark ground – darker here, same hue. */
+html.theme-light .rarity-text { filter: brightness(0.6) saturate(1.5); }

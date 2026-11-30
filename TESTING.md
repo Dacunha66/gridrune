@@ -26,6 +26,21 @@
 - Live-Adresse https://gridrune.d-reich91.workers.dev aus der Cloud-Entwicklungsumgebung nicht erreichbar (Netzwerkregel) – nach Änderungen auf
   dem Gerät prüfen.
 
+## Heller Modus – Testversion (30.11.)
+
+- Nur zum Testen, pro Gerät (nicht im Spielstand, andere Spieler sehen nichts): Admin unter „Mehr“ → „Heller Modus (Test)“;
+  jeder andere mit einem Link mit `?hell` am Ende (`?hell=aus` schaltet ab). Wer ihn per Link eingeschaltet hat, sieht den
+  Schalter ebenfalls unter „Mehr“.
+- Umsetzung: `src/game/theme.ts` (Klasse `theme-light` an `<html>`), `scripts/gen-light-theme.mjs` erzeugt aus styles.css
+  `src/theme-light.auto.css` (dunkle Flächen → warmes Pergament, helle Schrift → dunkle Tinte, Gold bleibt; Karten,
+  Avatare, Münzen, Runen unverändert), Handarbeit in `src/theme-light.css` (Palette, Seitenhintergrund, Goldknopf,
+  Punktzahl, Seltenheitsnamen). Nach Änderungen an styles.css das Skript erneut laufen lassen.
+- Browser (Chromium, iPhone-Größe, Gast): Willkommen, Tutorial-Angebot, Start, Spielen/Stufen, Karten, Sammlung,
+  Kartendetail, Deck, Mehr, Shop, Erfolge, Kampagne/Weltkarte, Regeln, Duell (Münzwurf, Zug) – lesbar, keine Fehler.
+  Ein/Aus per Link und Schalter geprüft; ohne Einschalten ist alles wie bisher (dunkel). 445 Tests grün, Engine unverändert.
+- Kosten: Stylesheet 208 → 237 kB (gzip 45 → 51 kB). Nicht geprüft: Admin-Bereich, Raid, Turm, Online, Community,
+  Postfach, Ergebnis-/Belohnungsanzeigen und Animationen (Leuchteffekte) im hellen Modus; Startbild bleibt dunkel; echtes Gerät.
+
 ## Hauptdatei aufgeteilt – schnellerer Start (30.11.)
 
 - Bildschirme, die das Menü nicht braucht, werden bei Bedarf geladen (`src/lazyScreen.ts`): Duell, Kampagne, Turm, Raid,

@@ -18,6 +18,10 @@ import '@fontsource/inter/latin-700.css';
 import '@fontsource/inter/latin-800.css';
 import '@fontsource/inter/latin-900.css';
 import './styles.css';
+// Heller Modus (Test): only active with the class theme-light on <html> (src/game/theme.ts).
+import './theme-light.auto.css';
+import './theme-light.css';
+import { initTheme } from './game/theme';
 import { fixStandaloneHeight } from './fullHeight';
 import favicon from './assets/favicon.png';
 import touchIcon from './assets/apple-touch-icon.png';
@@ -31,6 +35,7 @@ for (const [rel, href] of [['icon', favicon], ['apple-touch-icon', touchIcon]]) 
 }
 
 fixStandaloneHeight();
+initTheme();
 // Fehlersammlung: errors in the game are reported to the admin (no personal data).
 watchErrors();
 

@@ -10,6 +10,7 @@ import { CARDS, ownedActiveIds } from '../game/cards';
 import { SaveData } from '../game/storage';
 import { useEffect, useState } from 'react';
 import { isSoundOn, onSoundChange, setSoundOn } from '../game/sound';
+import { setLightTheme, useLightTheme } from '../game/theme';
 import type { AiLevel } from '../game/ai';
 import { aiCoins } from '../game/rewards';
 import type { EventView } from '../game/puzzleApi';
@@ -156,6 +157,7 @@ export function MenuTop({ coins, stones = null, account = null, avatar = null, o
 
 export function Menu({ save, saveOk, isAdmin, onPlay, onNavigate, onToggleReducedMotion, runes, equippedRune = null, account = null, onAccount, sync = null, notice = '', onNotice, onOnline, onDraft, onRaid, onTower, playOpen = false, onPlayOpen, questsReady = 0, shopReady = false, chatNew = 0, onQuests, nextSteps = [], eventCard = null, raidCard = null, onEvents, onCommunity, inbox = null, onInbox, avatar = null, tab: tabProp, onTab, onAvatars }: Props) {
   const equipped = findRune(equippedRune);
+  const lightTheme = useLightTheme();
   const [chooseLevel, setChooseLevel] = useState(false);
   // The open tab is kept by the app, so coming back from Shop or Erfolge opens the tab chosen in the bar.
   const [ownTab, setOwnTab] = useState<MenuTab>('start');
@@ -304,6 +306,12 @@ export function Menu({ save, saveOk, isAdmin, onPlay, onNavigate, onToggleReduce
             {isAdmin && <button type="button" className="btn btn-admin" onClick={() => onNavigate('admin')}><GameIcon name="gear" /> Kartenverwaltung</button>}
             <SoundToggle />
             <MusicToggle />
+            {(isAdmin || lightTheme) && (
+              <label className="toggle">
+                <input type="checkbox" checked={lightTheme} onChange={(e) => setLightTheme(e.target.checked)} />
+                <span>Heller Modus (Test)</span>
+              </label>
+            )}
             <label className="toggle">
               <input type="checkbox" checked={save.settings.reducedMotion} onChange={onToggleReducedMotion} />
               <span>Animationen reduzieren</span>

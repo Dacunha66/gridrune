@@ -132,6 +132,11 @@ legacy-replit/       alte Replit-Fassung (nur Archiv)
   Supabase-Bibliothek (230 kB) liegt bereits in einem eigenen Teil.
 - Auth: Schutz vor geleakten Passwörtern aktivieren (Dashboard-Einstellung, kein Code).
 
+### Heller Modus (Test, 30.11.)
+- Testversion per Gerät (Admin: „Mehr“ → „Heller Modus (Test)“, sonst Link mit `?hell`). Vor dem richtigen Einbau:
+  restliche Bildschirme prüfen (Admin, Raid, Turm, Online, Community, Postfach, Ergebnis), Leuchteffekte/Animationen,
+  Startbild, Auswahl für alle Spieler (Einstellung oder Systemvorgabe), Generator-Ansatz vs. Farbvariablen in styles.css.
+
 ### Ungetestet laut TESTING.md
 - Echte Geräte (iPhone/iPad Safari): Wischgesten, PWA-Installation, Layout-Details.
 - Community-Chat live mit zwei Konten/Geräten; Konto löschen mit echtem Testkonto; Online-Duell auf zwei echten Geräten.
