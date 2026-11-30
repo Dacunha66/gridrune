@@ -23,7 +23,7 @@
 - Konto löschen mit einem echten Testkonto; echte Registrierung mit Bestätigungs-E-Mail.
 - Erfolge: Zählung aus echten gespielten Spielen in allen Modi.
 - Balance (Kartenwerte, KI-Stärke, Turm-Etagen 21–100, Raid-Bossdecks) – fortlaufend, siehe BALANCING.md.
-- Live-Adresse auf Cloudflare aus dieser Entwicklungsumgebung nicht erreichbar (Netzwerkregel) – nach Änderungen auf
+- Live-Adresse https://gridrune.d-reich91.workers.dev aus der Cloud-Entwicklungsumgebung nicht erreichbar (Netzwerkregel) – nach Änderungen auf
   dem Gerät prüfen.
 
 ## Ton und Musik (25.11.)

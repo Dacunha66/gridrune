@@ -12,7 +12,7 @@ und Events.
 ## Für dich (ohne Programmierkenntnisse)
 
 ### Spielen
-1. Öffne das Spiel auf dem iPhone/iPad in **Safari** (Adresse siehe „Veröffentlichung im Web“ unten).
+1. Öffne **https://gridrune.d-reich91.workers.dev** auf dem iPhone/iPad in **Safari**.
 2. Halte das Gerät **hochkant**.
 3. Melde dich an (Spielername + E-Mail) oder tippe **„Als Gast spielen“**.
 
@@ -174,9 +174,11 @@ Was getestet ist und was noch offen ist, steht in [TESTING.md](TESTING.md).
 ## Veröffentlichung im Web
 
 Seit 31.10.2026 läuft das Spiel auf **Cloudflare** (Workers mit statischen Dateien, `wrangler.jsonc`): gebaut wird der
-Zweig `claude/project-card-rush-dev-84c1jl` (`npm run build`, dann `npx wrangler deploy`, Ordner `dist`). Adresse laut
-Umzugsprotokoll: https://gridrune.d-reich91.workers.dev (im Code als Rückfall-Adresse für Anmelde-Links:
-`gridrune.pages.dev`). Die Supabase-Anmeldung (Site URL/Redirect) zeigt auf die Cloudflare-Adresse.
+Zweig `claude/project-card-rush-dev-84c1jl` (`npm run build`, dann `npx wrangler deploy`, Ordner `dist`).
+
+**Spieladresse: https://gridrune.d-reich91.workers.dev** (vom Besitzer am 30.11.2026 bestätigt). Die Supabase-Anmeldung
+(Site URL/Redirect) zeigt auf diese Adresse. Hinweis: Im Code steht an drei Stellen noch `gridrune.pages.dev` als
+Rückfall-Adresse (nur wirksam, wenn die Seite nicht im Browser läuft) – siehe PROJECT_STATUS.md.
 
 **Netlify** (https://gridrune.netlify.app, `netlify.toml`) ist stillgelegt (keine Credits mehr) und zeigt einen alten Stand –
 nicht mehr benutzen.
