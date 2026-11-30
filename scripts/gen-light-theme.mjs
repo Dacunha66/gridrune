@@ -1,13 +1,13 @@
 // Heller Modus (Test): derives src/theme-light.auto.css from src/styles.css. Every rule that sets a colour gets a
 // copy under `html.theme-light` with light surfaces and dark text (same hue). Cards, avatars, coins, runes and other
-// artwork keep their look. Hand-made fixes live in src/theme-light.css. Run again after styles.css changes:
+// artwork keep their look, and so does the board (frame, fields, terrain symbols stay dark – easier to see). Hand-made fixes live in src/theme-light.css. Run again after styles.css changes:
 //   node scripts/gen-light-theme.mjs
 import postcss from 'postcss';
 import { readFileSync, writeFileSync } from 'fs';
 
 const SRC = 'src/styles.css';
 const OUT = 'src/theme-light.auto.css';
-const ART = /\.card(-xs|-sm|-md|-lg|-detail)?(?![\w-])|\.cs-|\.kl-|\.kv(?![\w])|\.kv-|\.kcls-|\.avatar|\.coin-icon|\.stone-icon|\.rune-badge|\.rune-side|\.flip-|\.back-|\.gem(?![\w-])|\.blot|\.edition|\.frame-|\.forge-frame|\.art(?![\w-])|\.art-emoji|\.owner-ring|\.pack-art|\.foil|\.boss-portrait|\.c-img|\.design-/;
+const ART = /\.card(-xs|-sm|-md|-lg|-detail)?(?![\w-])|\.cs-|\.kl-|\.kv(?![\w])|\.kv-|\.kcls-|\.avatar|\.coin-icon|\.stone-icon|\.rune-badge|\.rune-side|\.flip-|\.back-|\.gem(?![\w-])|\.blot|\.edition|\.frame-|\.forge-frame|\.art(?![\w-])|\.art-emoji|\.owner-ring|\.pack-art|\.foil|\.boss-portrait|\.c-img|\.design-|\.board|\.cell(?![\w-])|\.mini-cell|\.terrain-icon|\.tm-|\.toss/;
 const SURFACE = /^(background|background-color|background-image|border|border-(top|right|bottom|left)(-color)?|border-color|outline|outline-color|box-shadow|--[\w-]*(bg|panel|surface|line|border)[\w-]*)$/;
 const TEXT = /^(color|fill|stroke|caret-color|-webkit-text-fill-color|text-decoration-color)$/;
 const SHADOW = /^(text-shadow|filter)$/;

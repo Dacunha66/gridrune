@@ -41,3 +41,31 @@ html.theme-light .blue { color: var(--player-dark); }
 
 /* Rarity names (card details): the rarity colours are made for dark ground – darker here, same hue. */
 html.theme-light .rarity-text { filter: brightness(0.6) saturate(1.5); }
+
+/* The board stays in the dark look (fields and terrain symbols are easier to see): inside it the dark palette applies.
+   Its rules are left out of theme-light.auto.css (see the generator). */
+html.theme-light .board,
+html.theme-light .mini-cell {
+  --bg: #0b1120;
+  --bg2: #111a2e;
+  --panel: #16203a;
+  --panel2: #1d2946;
+  --text: #f1e7cf;
+  --muted: #b3aa92;
+  --accent: #e3b75a;
+  --gold: #d4a64a;
+  --gold-light: #f3d68e;
+  --gold-dark: #6b4e17;
+  --gold-line: rgba(212, 166, 74, 0.5);
+  --gold-faint: rgba(212, 166, 74, 0.22);
+  --glow: #45e3cf;
+  --glow-soft: rgba(69, 227, 207, 0.38);
+  --parchment: #e9dcc0;
+  color: var(--text);
+}
+
+/* Buttons on the board (coin toss: „Gegner beginnt“) keep their dark plaque, like the board around them. */
+html.theme-light .board .btn:not(.btn-primary) {
+  background: linear-gradient(180deg, #1c2744, #131b31);
+  box-shadow: inset 0 0 0 3px #0f1628, inset 0 0 0 4px var(--gold-faint);
+}

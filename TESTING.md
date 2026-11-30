@@ -35,6 +35,9 @@
   `src/theme-light.auto.css` (dunkle Flächen → warmes Pergament, helle Schrift → dunkle Tinte, Gold bleibt; Karten,
   Avatare, Münzen, Runen unverändert), Handarbeit in `src/theme-light.css` (Palette, Seitenhintergrund, Goldknopf,
   Punktzahl, Seltenheitsnamen). Nach Änderungen an styles.css das Skript erneut laufen lassen.
+- Rückmeldung Besitzer: Auf hellen Feldern waren die Elemente nicht zu sehen → **das Spielfeld bleibt dunkel** (Rahmen,
+  Felder, Geländesymbole, Münzwurf-Kasten, Knöpfe auf dem Feld; im Feld gilt die dunkle Farbpalette), nur die Umgebung
+  ist hell. Browser: Münzwurf, Wahl, Spielfeld mit Runenfeld/Wald/Schlachtfeld/Eis/Lava – Symbole klar sichtbar.
 - Browser (Chromium, iPhone-Größe, Gast): Willkommen, Tutorial-Angebot, Start, Spielen/Stufen, Karten, Sammlung,
   Kartendetail, Deck, Mehr, Shop, Erfolge, Kampagne/Weltkarte, Regeln, Duell (Münzwurf, Zug) – lesbar, keine Fehler.
   Ein/Aus per Link und Schalter geprüft; ohne Einschalten ist alles wie bisher (dunkel). 445 Tests grün, Engine unverändert.
