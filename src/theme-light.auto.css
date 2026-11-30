@@ -5,1035 +5,1075 @@ html.theme-light {
     --panel: rgb(238, 230, 214);
     --panel2: rgb(236, 227, 209)
 }
-html.theme-light .app {
+html.theme-light .app:where(:not(.board *)) {
     background: radial-gradient(120% 55% at 50% 0%, rgba(235, 225, 205, 0.605) 0%, transparent 65%), url('./assets/stone-wall.webp') center top / cover no-repeat, var(--bg)
 }
-html.theme-light .btn {
+html.theme-light .btn:where(:not(.board *)) {
     background: linear-gradient(180deg, rgb(236, 228, 210), rgb(240, 232, 218));
     box-shadow: inset 0 0 0 3px rgba(15, 22, 40, 0.35), inset 0 0 0 4px var(--gold-faint)
 }
-html.theme-light .btn:focus-visible {
+html.theme-light .btn:focus-visible:where(:not(.board *)) {
     box-shadow: inset 0 0 0 3px rgba(15, 22, 40, 0.35), 0 0 0 2px var(--glow), 0 0 16px var(--glow-soft)
 }
-html.theme-light .btn.active {
+html.theme-light .btn.active:where(:not(.board *)) {
     background: linear-gradient(180deg, rgb(233, 222, 201), rgb(237, 228, 210));
     box-shadow: inset 0 0 0 3px rgba(15, 22, 40, 0.35), 0 0 14px var(--glow-soft)
 }
-html.theme-light .btn-danger {
+html.theme-light .btn-danger:where(:not(.board *)) {
     background: linear-gradient(180deg, rgb(225, 188, 188), rgb(231, 200, 200))
 }
-html.theme-light .pill {
+html.theme-light .pill:where(:not(.board *)) {
     background: rgba(243, 238, 227, 0.825)
 }
-html.theme-light .pill.ok {
+html.theme-light .pill.ok:where(:not(.board *)) {
     background: rgb(199, 229, 211)
 }
-html.theme-light .red {
+html.theme-light .red:where(:not(.board *)) {
     color: rgb(126, 0, 0)
 }
-html.theme-light .brand-mark {
+html.theme-light .brand-mark:where(:not(.board *)) {
     filter: drop-shadow(0 0 12px rgba(0, 220, 220, 0.063))
 }
-html.theme-light .wallet span {
+html.theme-light .wallet span:where(:not(.board *)) {
     background: rgba(243, 238, 227, 0.825)
 }
-html.theme-light .prose p, html.theme-light .prose li {
+html.theme-light .level-coins:where(:not(.board *)) {
+    color: var(--accent-ink)
+}
+html.theme-light .prose h2:where(:not(.board *)) {
+    color: var(--accent-ink)
+}
+html.theme-light .prose p:where(:not(.board *)), html.theme-light .prose li:where(:not(.board *)) {
     color: rgb(11, 0, 76)
 }
-html.theme-light .in-deck {
+html.theme-light .in-deck:where(:not(.board *)) {
     color: rgb(31, 31, 31)
 }
-html.theme-light .modal-backdrop {
+html.theme-light .modal-backdrop:where(:not(.board *)) {
     background: rgba(245, 240, 230, 0.825)
 }
-html.theme-light .stage {
+html.theme-light .rarity-text.rarity-common:where(:not(.board *)) {
+    color: var(--common-ink)
+}
+html.theme-light .rarity-text.rarity-uncommon:where(:not(.board *)) {
+    color: var(--uncommon-ink)
+}
+html.theme-light .rarity-text.rarity-rare:where(:not(.board *)) {
+    color: var(--rare-ink)
+}
+html.theme-light .rarity-text.rarity-epic:where(:not(.board *)) {
+    color: var(--epic-ink)
+}
+html.theme-light .rarity-text.rarity-legendary:where(:not(.board *)) {
+    color: var(--legendary-ink)
+}
+html.theme-light .stage:where(:not(.board *)) {
     background: rgb(242, 235, 223);
     box-shadow: 0 0 0 3px rgba(11, 17, 32, 0.35), 0 0 0 4px var(--gold-faint)
 }
-html.theme-light .stage-banner {
+html.theme-light .stage-banner:where(:not(.board *)) {
     background: rgba(243, 237, 225, 0.99);
     box-shadow: inset 0 0 0 3px rgba(11, 17, 32, 0.35), inset 0 0 0 4px var(--gold-faint), 0 0 24px var(--glow-soft)
 }
-html.theme-light .toast {
+html.theme-light .toast:where(:not(.board *)) {
     background: rgba(243, 237, 225, 0.99)
 }
-html.theme-light .legend {
+html.theme-light .legend:where(:not(.board *)) {
     background: rgba(243, 237, 225, 0.77)
 }
-html.theme-light .dot.stone {
+html.theme-light .dot.stone:where(:not(.board *)) {
     background: rgb(220, 203, 168)
 }
-html.theme-light .slot {
+html.theme-light .slot:where(:not(.board *)) {
     background: rgba(243, 237, 225, 0.495)
 }
-html.theme-light .flying-card {
+html.theme-light .flying-card:where(:not(.board *)) {
     filter: drop-shadow(0 0 10px rgba(128, 128, 128, 0.15))
 }
-html.theme-light .gate-preview-label {
+html.theme-light .gate-preview-label:where(:not(.board *)) {
     background: rgba(243, 237, 225, 0.825)
 }
-html.theme-light .card-back {
+html.theme-light .card-back:where(:not(.board *)) {
     background: repeating-linear-gradient(45deg, var(--red-dark), var(--red-dark) 3px, rgb(215, 177, 177) 3px, rgb(215, 177, 177) 6px)
 }
-html.theme-light .turn-pill.player {
+html.theme-light .turn-pill.player:where(:not(.board *)) {
     background: linear-gradient(180deg, #4f8ff7, rgb(220, 203, 169));
     color: rgb(31, 31, 31);
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.125)
 }
-html.theme-light .turn-pill.cpu {
+html.theme-light .turn-pill.cpu:where(:not(.board *)) {
     background: linear-gradient(180deg, #e04848, rgb(222, 180, 180))
 }
-html.theme-light .result-win .result-icon {
+html.theme-light .result-win .result-icon:where(:not(.board *)) {
     filter: drop-shadow(0 0 18px rgba(255, 191, 0, 0.2))
 }
-html.theme-light .result-win h1 {
+html.theme-light .result-win h1:where(:not(.board *)) {
     text-shadow: 0 0 18px rgba(218, 160, 37, 0.15), 0 2px 0 var(--gold-dark)
 }
-html.theme-light .result-loss h1 {
+html.theme-light .result-loss h1:where(:not(.board *)) {
     color: rgb(126, 0, 0)
 }
-html.theme-light .reward-box {
+html.theme-light .reward-box:where(:not(.board *)) {
     background: rgba(241, 234, 220, 0.968);
     box-shadow: inset 0 0 0 3px rgba(11, 17, 32, 0.35), inset 0 0 0 4px var(--gold-faint)
 }
-html.theme-light .shop-item p {
+html.theme-light .shop-item p:where(:not(.board *)) {
     color: rgb(16, 3, 78)
 }
-html.theme-light .clash {
+html.theme-light .section-title:where(:not(.board *)) {
+    color: var(--accent-ink)
+}
+html.theme-light .clash:where(:not(.board *)) {
     background: rgb(244, 238, 227)
 }
-html.theme-light .clash.held {
+html.theme-light .clash.won:where(:not(.board *)) {
+    color: var(--accent-ink)
+}
+html.theme-light .clash.held:where(:not(.board *)) {
     color: rgb(40, 45, 59)
 }
-html.theme-light .coin-face {
+html.theme-light .coin-face:where(:not(.board *)) {
     box-shadow: inset 0 0 0 4px rgba(0, 0, 0, 0.087), 0 6px 18px rgba(0, 0, 0, 0.175)
 }
-html.theme-light .coin-face span {
+html.theme-light .coin-face span:where(:not(.board *)) {
     text-shadow: 0 2px 2px rgba(0, 0, 0, 0.125)
 }
-html.theme-light .stamp {
+html.theme-light .stamp:where(:not(.board *)) {
+    color: var(--accent-ink);
     background: rgba(241, 234, 220, 0.935)
 }
-html.theme-light .admin-input {
+html.theme-light .admin-input:where(:not(.board *)) {
     background: rgb(240, 233, 219);
     border: 2px solid rgb(228, 214, 188)
 }
-html.theme-light .status-active {
+html.theme-light .status-active:where(:not(.board *)) {
     background: rgb(194, 228, 207);
     color: rgb(3, 79, 29)
 }
-html.theme-light .status-draft {
-    color: rgb(93, 74, 0)
-}
-html.theme-light .status-campaign {
+html.theme-light .status-campaign:where(:not(.board *)) {
     background: rgb(199, 229, 211);
     color: rgb(7, 96, 38)
 }
-html.theme-light .status-disabled {
+html.theme-light .status-disabled:where(:not(.board *)) {
     background: rgb(232, 221, 199);
     color: rgb(42, 42, 48)
 }
-html.theme-light .admin-toast {
+html.theme-light .admin-toast:where(:not(.board *)) {
     background: rgb(243, 238, 227);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.175)
 }
-html.theme-light .card-description {
+html.theme-light .card-description:where(:not(.board *)) {
     color: rgb(16, 3, 78)
 }
-html.theme-light .field-error {
+html.theme-light .field-error:where(:not(.board *)) {
     color: rgb(126, 0, 0)
 }
-html.theme-light .field-warn {
+html.theme-light .field-warn:where(:not(.board *)) {
     color: rgb(161, 123, 0)
 }
-html.theme-light .seg.active {
+html.theme-light .seg.active:where(:not(.board *)) {
     background: rgb(236, 226, 208)
 }
-html.theme-light .status-seg-active.active {
+html.theme-light .status-seg-active.active:where(:not(.board *)) {
     background: rgb(194, 228, 207)
 }
-html.theme-light .status-seg-campaign.active {
+html.theme-light .status-seg-campaign.active:where(:not(.board *)) {
     background: rgb(199, 229, 211)
 }
-html.theme-light .status-seg-disabled.active {
+html.theme-light .status-seg-disabled.active:where(:not(.board *)) {
     background: rgb(232, 221, 199)
 }
-html.theme-light .power-badge.ok {
+html.theme-light .power-badge.ok:where(:not(.board *)) {
     background: rgba(194, 228, 207, 0.5)
 }
-html.theme-light .admin-tabs {
+html.theme-light .admin-tabs:where(:not(.board *)) {
     background: rgb(240, 233, 219)
 }
-html.theme-light .sum-badge {
+html.theme-light .sum-badge:where(:not(.board *)) {
     background: rgb(240, 233, 219)
 }
-html.theme-light .chip-mini {
+html.theme-light .chip-mini:where(:not(.board *)) {
     background: rgb(230, 218, 193)
 }
-html.theme-light .chip-mini.warn {
-    color: rgb(93, 74, 0)
+html.theme-light .runner-info h2:where(:not(.board *)) {
+    color: var(--accent-ink)
 }
-html.theme-light .ranked-pill {
+html.theme-light .ranked-pill:where(:not(.board *)) {
     background: rgb(228, 215, 189)
 }
-html.theme-light .legend-neutral {
+html.theme-light .legend-neutral:where(:not(.board *)) {
     color: rgb(5, 163, 187)
 }
-html.theme-light .terrain-chip {
+html.theme-light .terrain-chip:where(:not(.board *)) {
     color: rgb(31, 31, 31)
 }
-html.theme-light .fx-pop {
+html.theme-light .fx-pop:where(:not(.board *)) {
     background: rgb(244, 238, 227);
     color: rgb(7, 96, 38)
 }
-html.theme-light .fx-pop.debuff {
+html.theme-light .fx-pop.debuff:where(:not(.board *)) {
     color: rgb(91, 0, 0)
 }
-html.theme-light .fx-pop.shield {
+html.theme-light .fx-pop.shield:where(:not(.board *)) {
     color: rgb(0, 47, 79)
 }
-html.theme-light .inspect-backdrop {
+html.theme-light .inspect-backdrop:where(:not(.board *)) {
     background: rgba(246, 241, 232, 0.77)
 }
-html.theme-light .inspect {
+html.theme-light .inspect:where(:not(.board *)) {
     background: var(--panel, rgb(238, 229, 212));
     border: 2px solid rgb(228, 214, 188)
 }
-html.theme-light .inspect-values tr.plus td:not(:first-child) {
+html.theme-light .inspect-values tr.plus td:not(:first-child):where(:not(.board *)) {
     color: rgb(21, 157, 71)
 }
-html.theme-light .inspect-values tr.minus td:not(:first-child) {
+html.theme-light .inspect-values tr.minus td:not(:first-child):where(:not(.board *)) {
     color: rgb(143, 0, 0)
 }
-html.theme-light .arena-thumb {
+html.theme-light .arena-thumb:where(:not(.board *)) {
     background: rgb(242, 236, 223)
 }
-html.theme-light .arena-grid {
+html.theme-light .arena-grid:where(:not(.board *)) {
     background: rgb(242, 236, 223)
 }
-html.theme-light .card-preview {
+html.theme-light .card-preview:where(:not(.board *)) {
     background: rgba(246, 241, 232, 0.858)
 }
-html.theme-light .card-preview .preview-text {
+html.theme-light .card-preview .preview-text:where(:not(.board *)) {
     color: rgb(31, 20, 58)
 }
-html.theme-light .card-preview .preview-text b {
+html.theme-light .card-preview .preview-text b:where(:not(.board *)) {
     color: rgb(159, 120, 0)
 }
-html.theme-light .page-dim {
+html.theme-light .page-dim:where(:not(.board *)) {
     background: rgb(244, 238, 228)
 }
-html.theme-light .designer-thumb {
+html.theme-light .designer-thumb:where(:not(.board *)) {
     background: rgb(242, 236, 223)
 }
-html.theme-light .standard-thumb {
+html.theme-light .standard-thumb:where(:not(.board *)) {
     background: radial-gradient(120% 60% at 50% 0%, rgb(232, 221, 198) 0%, var(--bg) 70%)
 }
-html.theme-light .test-banner {
-    color: rgb(93, 74, 0)
-}
-html.theme-light .star {
+html.theme-light .star:where(:not(.board *)) {
     text-shadow: 0 1px 0 rgba(0, 0, 0, 0.125)
 }
-html.theme-light .star.on {
+html.theme-light .star.on:where(:not(.board *)) {
     color: rgb(173, 130, 0);
     text-shadow: 0 0 6px rgba(255, 191, 0, 0.175), 0 1px 0 rgba(0, 0, 0, 0.125)
 }
-html.theme-light .opp-face {
+html.theme-light .opp-face:where(:not(.board *)) {
     background: radial-gradient(circle at 35% 30%, rgb(227, 213, 186), rgb(238, 229, 212))
 }
-html.theme-light .reward-line {
+html.theme-light .reward-line:where(:not(.board *)) {
     color: rgb(127, 101, 0)
 }
-html.theme-light .kind-pill {
+html.theme-light .kind-pill:where(:not(.board *)) {
     background: rgb(231, 219, 195)
 }
-html.theme-light .kind-pill.kind-tutorial {
+html.theme-light .kind-pill.kind-tutorial:where(:not(.board *)) {
     background: rgb(228, 215, 189)
 }
-html.theme-light .kind-pill.kind-special {
+html.theme-light .kind-pill.kind-special:where(:not(.board *)) {
     background: rgb(188, 231, 227)
 }
-html.theme-light .kind-pill.kind-elite {
+html.theme-light .kind-pill.kind-elite:where(:not(.board *)) {
     background: rgb(224, 209, 180)
 }
-html.theme-light .world-tile {
+html.theme-light .world-tile:where(:not(.board *)) {
     border: 2px solid rgb(223, 207, 176)
 }
-html.theme-light .world-tile-art {
+html.theme-light .world-tile-art:where(:not(.board *)) {
     background: radial-gradient(80% 90% at 30% 20%, rgb(190, 218, 199), rgb(211, 232, 220) 70%)
 }
-html.theme-light .lock-big {
+html.theme-light .lock-big:where(:not(.board *)) {
     filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.25))
 }
-html.theme-light .world-meta {
+html.theme-light .world-meta:where(:not(.board *)) {
     color: rgb(127, 101, 0)
 }
-html.theme-light .world-screen .pct {
+html.theme-light .world-screen .pct:where(:not(.board *)) {
     color: rgb(11, 126, 52)
 }
-html.theme-light .star-bar-track {
+html.theme-light .star-bar-track:where(:not(.board *)) {
     background: rgb(238, 229, 212)
 }
-html.theme-light .ms-tick {
+html.theme-light .ms-tick:where(:not(.board *)) {
     background: rgb(235, 225, 205);
     box-shadow: 0 0 0 2px rgb(226, 213, 185)
 }
-html.theme-light .star-bar-text b {
+html.theme-light .star-bar-text b:where(:not(.board *)) {
     color: rgb(173, 130, 0)
 }
-html.theme-light .map-canvas {
+html.theme-light .map-canvas:where(:not(.board *)) {
     background: radial-gradient(30% 14% at 20% 20%, rgba(74,222,128,.18), transparent 70%),
     radial-gradient(35% 16% at 80% 55%, rgba(74,222,128,.14), transparent 70%),
     radial-gradient(40% 18% at 30% 85%, rgba(250,204,21,.10), transparent 70%),
     linear-gradient(180deg, rgb(212, 233, 221), rgb(208, 230, 216) 40%, rgb(210, 231, 218) 70%, rgb(214, 233, 221))
 }
-html.theme-light .map-path polyline {
+html.theme-light .map-path polyline:where(:not(.board *)) {
     stroke: rgba(127, 101, 0, 0.55)
 }
-html.theme-light .station-orb {
+html.theme-light .station-orb:where(:not(.board *)) {
     background: radial-gradient(circle at 35% 30%, rgb(223, 207, 176), rgb(203, 225, 210));
     box-shadow: 0 0 0 3px #a7f3d0, 0 4px 10px rgba(0, 0, 0, 0.175)
 }
-html.theme-light .station-name {
+html.theme-light .station-name:where(:not(.board *)) {
     background: rgba(248, 244, 237, 0.605)
 }
-html.theme-light .station-open .station-orb {
+html.theme-light .station-open .station-orb:where(:not(.board *)) {
     box-shadow: 0 0 0 3px #ffcc33, 0 0 16px rgba(255,204,51,.7), 0 4px 10px rgba(0, 0, 0, 0.175)
 }
-html.theme-light .station-done .station-orb {
+html.theme-light .station-done .station-orb:where(:not(.board *)) {
     box-shadow: 0 0 0 3px #4ade80, 0 4px 10px rgba(0, 0, 0, 0.175)
 }
-html.theme-light .station-locked .station-orb {
+html.theme-light .station-locked .station-orb:where(:not(.board *)) {
     box-shadow: 0 0 0 3px rgb(228, 215, 189), 0 4px 10px rgba(0, 0, 0, 0.175)
 }
-html.theme-light .station-check {
+html.theme-light .station-check:where(:not(.board *)) {
     background: rgb(177, 226, 195)
 }
-html.theme-light .station.kind-elite .station-orb {
+html.theme-light .station.kind-elite .station-orb:where(:not(.board *)) {
     background: radial-gradient(circle at 35% 30%, rgb(220, 203, 169), rgb(234, 224, 204))
 }
-html.theme-light .station.kind-special .station-orb {
+html.theme-light .station.kind-special .station-orb:where(:not(.board *)) {
     background: radial-gradient(circle at 35% 30%, rgb(188, 231, 227), rgb(205, 239, 238))
 }
-html.theme-light .station.kind-tutorial .station-orb {
+html.theme-light .station.kind-tutorial .station-orb:where(:not(.board *)) {
     background: radial-gradient(circle at 35% 30%, #2563eb, rgb(228, 215, 189))
 }
-html.theme-light .brief-goals li.met .goal-text {
+html.theme-light .brief-goals li.met .goal-text:where(:not(.board *)) {
     color: rgb(7, 96, 38)
 }
-html.theme-light .loan-tag {
+html.theme-light .loan-tag:where(:not(.board *)) {
     background: rgb(188, 231, 227);
     color: rgb(3, 89, 70)
 }
-html.theme-light .boss-kicker {
+html.theme-light .boss-kicker:where(:not(.board *)) {
     color: rgb(184, 133, 0)
 }
-html.theme-light .boss-name {
+html.theme-light .boss-name:where(:not(.board *)) {
     color: rgb(127, 101, 0);
     text-shadow: 0 0 18px rgba(250, 182, 5, 0.175)
 }
-html.theme-light .boss-text {
+html.theme-light .boss-text:where(:not(.board *)) {
     color: rgb(93, 74, 0)
 }
-html.theme-light .new-stars-text {
+html.theme-light .new-stars-text:where(:not(.board *)) {
     color: rgb(173, 130, 0)
 }
-html.theme-light .err-dot {
+html.theme-light .err-dot:where(:not(.board *)) {
     background: rgb(223, 172, 172)
 }
-html.theme-light .admin-thumb {
+html.theme-light .admin-thumb:where(:not(.board *)) {
     background: rgb(238, 229, 212)
 }
-html.theme-light .ok-text {
+html.theme-light .ok-text:where(:not(.board *)) {
     color: rgb(11, 126, 52)
 }
-html.theme-light .milestone-row {
+html.theme-light .milestone-row:where(:not(.board *)) {
     background: rgb(238, 229, 212)
 }
-html.theme-light .goal-editor {
+html.theme-light .goal-editor:where(:not(.board *)) {
     background: rgb(238, 229, 212)
 }
-html.theme-light .image-frame {
+html.theme-light .image-frame:where(:not(.board *)) {
     background: repeating-conic-gradient(rgb(236, 227, 208) 0 25%, rgb(238, 229, 212) 0 50%) 0 0 / 24px 24px
 }
-html.theme-light .map-picker {
+html.theme-light .map-picker:where(:not(.board *)) {
     background: linear-gradient(180deg, rgb(212, 233, 221), rgb(208, 230, 216) 40%, rgb(214, 233, 221))
 }
-html.theme-light .pick-dot.self {
+html.theme-light .pick-dot.self:where(:not(.board *)) {
     box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.175), 0 0 12px #ffcc33
 }
-html.theme-light .rank-pill.rank-boss {
-    color: rgb(71, 39, 0)
-}
-html.theme-light .rank-pill.rank-elite {
+html.theme-light .rank-pill.rank-elite:where(:not(.board *)) {
     background: rgb(224, 209, 180);
     color: rgb(35, 0, 74)
 }
-html.theme-light .rank-pill.rank-normal {
+html.theme-light .rank-pill.rank-normal:where(:not(.board *)) {
     background: rgb(231, 219, 195)
 }
-html.theme-light .status-disabled {
+html.theme-light .status-disabled:where(:not(.board *)) {
     background: rgb(232, 221, 199);
     color: rgb(42, 42, 48)
 }
-html.theme-light .style-toast {
+html.theme-light .style-toast:where(:not(.board *)) {
     background: rgba(248, 244, 237, 0.935)
 }
-html.theme-light .symbol-tip {
+html.theme-light .symbol-tip:where(:not(.board *)) {
     background: linear-gradient(rgb(240, 233, 218), #140e09);
-    color: rgb(91, 65, 2);
     box-shadow: 0 0 0 1px #c9a85c, 0 8px 24px rgba(0, 0, 0, 0.21)
 }
-html.theme-light .symbol-tip b {
+html.theme-light .symbol-tip b:where(:not(.board *)) {
     color: rgb(126, 92, 0)
 }
-html.theme-light .rune-glyph {
+html.theme-light .rune-glyph:where(:not(.board *)) {
     color: rgb(126, 92, 0);
     text-shadow: 0 0 6px rgba(255, 187, 0, 0.175)
 }
-html.theme-light .rune-used {
+html.theme-light .rune-used:where(:not(.board *)) {
     color: rgb(31, 31, 31);
     text-shadow: 0 0 3px rgba(0, 0, 0, 0.25)
 }
-html.theme-light .rune-equip.on {
+html.theme-light .rune-equip.on:where(:not(.board *)) {
     color: rgb(126, 92, 0)
 }
-html.theme-light .chain-lines line {
+html.theme-light .chain-lines line:where(:not(.board *)) {
     stroke: rgb(126, 92, 0);
     filter: drop-shadow(0 0 4px rgba(255, 191, 0, 0.25))
 }
-html.theme-light .duel-log li.cpu b {
+html.theme-light .duel-log li.cpu b:where(:not(.board *)) {
     color: rgb(116, 0, 0)
 }
-html.theme-light .account-chip {
+html.theme-light .account-chip:where(:not(.board *)) {
     background: rgba(243, 238, 227, 0.66)
 }
-html.theme-light .pack-tile {
+html.theme-light .pack-tile:where(:not(.board *)) {
     background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(248, 244, 237, 0.198)), var(--panel)
 }
-html.theme-light .pack-desc {
+html.theme-light .pack-size:where(:not(.board *)) {
+    color: var(--accent-ink)
+}
+html.theme-light .pack-desc:where(:not(.board *)) {
     color: rgb(22, 11, 79)
 }
-html.theme-light .pack-ribbon {
+html.theme-light .pack-ribbon:where(:not(.board *)) {
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14)
 }
-html.theme-light .pack-emblem {
+html.theme-light .pack-emblem:where(:not(.board *)) {
     filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.125))
 }
-html.theme-light .pack-label {
+html.theme-light .pack-label:where(:not(.board *)) {
     color: rgb(80, 61, 0);
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2)
 }
-html.theme-light .pack-crimp {
+html.theme-light .pack-crimp:where(:not(.board *)) {
     background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.35) 0 4px, rgba(248, 244, 237, 0.275) 4px 8px)
 }
-html.theme-light .shop-note {
+html.theme-light .shop-note:where(:not(.board *)) {
     background: rgba(248, 244, 237, 0.242);
     color: rgb(22, 11, 79)
 }
-html.theme-light .deck-tray {
+html.theme-light .deck-tray:where(:not(.board *)) {
     background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(248, 244, 237, 0.22)), var(--panel)
 }
-html.theme-light .deck-count {
+html.theme-light .deck-count:where(:not(.board *)) {
     color: rgb(112, 0, 0)
 }
-html.theme-light .deck-count.full {
+html.theme-light .deck-count.full:where(:not(.board *)) {
     color: rgb(11, 126, 52)
 }
-html.theme-light .deck-slot.empty {
+html.theme-light .deck-slot.empty:where(:not(.board *)) {
     background: rgba(248, 244, 237, 0.198)
 }
-html.theme-light .in-deck-tag {
+html.theme-light .in-deck-tag:where(:not(.board *)) {
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14)
 }
-html.theme-light .menu-notice {
+html.theme-light .menu-notice:where(:not(.board *)) {
     background: rgba(224, 209, 179, 0.385)
 }
-html.theme-light .menu-notice b {
+html.theme-light .menu-notice b:where(:not(.board *)) {
     color: rgb(126, 92, 0)
 }
-html.theme-light .result-status.status-paid {
+html.theme-light .result-status.status-paid:where(:not(.board *)) {
     color: rgb(11, 126, 52)
 }
-html.theme-light .result-status.status-pending {
+html.theme-light .result-status.status-pending:where(:not(.board *)) {
     color: rgb(127, 101, 0)
 }
-html.theme-light .result-status.status-rejected {
+html.theme-light .result-status.status-rejected:where(:not(.board *)) {
     color: rgb(112, 0, 0)
 }
-html.theme-light .turn-timer.urgent {
+html.theme-light .turn-timer.urgent:where(:not(.board *)) {
     background: rgb(223, 172, 172);
     color: rgb(31, 31, 31)
 }
-html.theme-light .station-loot {
+html.theme-light .station-loot:where(:not(.board *)) {
     background: rgb(233, 223, 202)
 }
-html.theme-light .reveal-overlay {
+html.theme-light .tile-label:where(:not(.board *)) {
+    color: var(--accent-ink)
+}
+html.theme-light .reveal-overlay:where(:not(.board *)) {
     background: radial-gradient(circle at 50% 40%, rgb(234, 223, 203), rgb(246, 241, 232))
 }
-html.theme-light .reveal-title {
+html.theme-light .reveal-title:where(:not(.board *)) {
+    color: var(--accent-ink);
     text-shadow: 0 0 18px rgba(255, 191, 0, 0.175)
 }
-html.theme-light .draft-count.full {
+html.theme-light .reveal-coins:where(:not(.board *)) {
+    color: var(--accent-ink)
+}
+html.theme-light .reveal-hint:where(:not(.board *)) {
+    color: var(--accent-ink)
+}
+html.theme-light .draft-count.full:where(:not(.board *)) {
     color: rgb(16, 138, 61)
 }
-html.theme-light .draft-tag {
+html.theme-light .draft-tag:where(:not(.board *)) {
     background: rgb(194, 228, 207);
     color: rgb(3, 79, 29)
 }
-html.theme-light .urgent-pill {
+html.theme-light .urgent-pill:where(:not(.board *)) {
     background: rgb(223, 172, 172);
     color: rgb(31, 31, 31)
 }
-html.theme-light .gate-choice {
+html.theme-light .gate-choice:where(:not(.board *)) {
     background: rgba(243, 237, 225, 0.924)
 }
-html.theme-light .gate-choice.final .gate-choice-fx {
+html.theme-light .gate-choice.final .gate-choice-title:where(:not(.board *)) {
+    color: var(--accent-ink)
+}
+html.theme-light .gate-choice.final .gate-choice-fx:where(:not(.board *)) {
     color: rgb(16, 0, 77)
 }
-html.theme-light .raid-boss {
+html.theme-light .raid-boss:where(:not(.board *)) {
     background: radial-gradient(120% 90% at 50% 0%, rgba(160, 60, 200, 0.35), rgba(242, 235, 223, 0.935))
 }
-html.theme-light .raid-boss-art {
+html.theme-light .raid-boss-art:where(:not(.board *)) {
     background: radial-gradient(circle at 50% 40%, rgb(236, 227, 208), rgb(243, 238, 227));
     box-shadow: 0 0 30px rgba(211, 107, 255, 0.35), inset 0 0 40px rgba(0, 0, 0, 0.21)
 }
-html.theme-light .raid-status-pill {
+html.theme-light .raid-status-pill:where(:not(.board *)) {
     background: rgba(248, 244, 237, 0.66)
 }
-html.theme-light .raid-boss-name {
+html.theme-light .raid-boss-name:where(:not(.board *)) {
     color: rgb(56, 0, 82);
     text-shadow: 0 2px 12px rgba(179, 0, 255, 0.15)
 }
-html.theme-light .raid-mechanic {
+html.theme-light .raid-mechanic:where(:not(.board *)) {
     color: rgb(76, 0, 93)
 }
-html.theme-light .raid-hp {
+html.theme-light .raid-hp:where(:not(.board *)) {
     background: rgba(248, 244, 237, 0.55)
 }
-html.theme-light .raid-hp-fill {
+html.theme-light .raid-hp-fill:where(:not(.board *)) {
     background: linear-gradient(90deg, rgb(223, 172, 172), #ef4444 60%, #f97316)
 }
-html.theme-light .raid-hp-text {
+html.theme-light .raid-hp-text:where(:not(.board *)) {
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25)
 }
-html.theme-light .raid-dmg {
+html.theme-light .raid-dmg:where(:not(.board *)) {
     color: rgb(112, 0, 0)
 }
-html.theme-light .warn-text {
+html.theme-light .raid-h2:where(:not(.board *)) {
+    color: var(--accent-ink)
+}
+html.theme-light .warn-text:where(:not(.board *)) {
     color: rgb(112, 0, 0)
 }
-html.theme-light .raid-st-active {
+html.theme-light .raid-st-active:where(:not(.board *)) {
     background: rgb(194, 228, 207)
 }
-html.theme-light .raid-st-planned, html.theme-light .raid-st-ready {
+html.theme-light .raid-st-planned:where(:not(.board *)), html.theme-light .raid-st-ready:where(:not(.board *)) {
     background: rgb(228, 215, 189)
 }
-html.theme-light .raid-st-defeated {
+html.theme-light .raid-st-defeated:where(:not(.board *)) {
     background: rgb(220, 203, 169)
 }
-html.theme-light .raid-st-expired, html.theme-light .raid-st-ended, html.theme-light .raid-st-archived {
+html.theme-light .raid-st-expired:where(:not(.board *)), html.theme-light .raid-st-ended:where(:not(.board *)), html.theme-light .raid-st-archived:where(:not(.board *)) {
     background: rgb(232, 221, 198)
 }
-html.theme-light .raid-st-draft {
+html.theme-light .raid-st-draft:where(:not(.board *)) {
     background: rgb(227, 214, 187)
 }
-html.theme-light .btn .gi {
+html.theme-light .btn .gi:where(:not(.board *)) {
     filter: drop-shadow(0 0 4px rgba(206, 154, 49, 0.087))
 }
-html.theme-light .btn-campaign .gi {
+html.theme-light .btn-campaign .gi:where(:not(.board *)) {
     color: rgb(26, 113, 45);
     filter: drop-shadow(0 0 6px rgba(55, 200, 86, 0.15))
 }
-html.theme-light .btn-online .gi {
+html.theme-light .btn-online .gi:where(:not(.board *)) {
     color: rgb(126, 17, 0);
     filter: drop-shadow(0 0 6px rgba(255, 33, 0, 0.138))
 }
-html.theme-light .btn-draft .gi {
+html.theme-light .btn-draft .gi:where(:not(.board *)) {
     color: rgb(145, 93, 3);
     filter: drop-shadow(0 0 6px rgba(239, 157, 16, 0.138))
 }
-html.theme-light .btn-league .gi {
+html.theme-light .btn-league .gi:where(:not(.board *)) {
     color: rgb(21, 0, 103);
     filter: drop-shadow(0 0 6px rgba(70, 11, 244, 0.15))
 }
-html.theme-light .brand-name {
+html.theme-light .brand-name:where(:not(.board *)) {
     filter: drop-shadow(0 2px 0 rgba(107, 78, 23, 0.2))
 }
-html.theme-light .rock-stone {
+html.theme-light .rock-stone:where(:not(.board *)) {
     background: radial-gradient(60% 55% at 35% 30%, #8a93a8, rgb(227, 213, 186) 55%, rgb(236, 227, 209));
     box-shadow: inset -4px -6px 8px rgba(0, 0, 0, 0.158), 0 4px 6px rgba(0, 0, 0, 0.175)
 }
-html.theme-light .result-win .result-icon {
+html.theme-light .result-win .result-icon:where(:not(.board *)) {
     filter: drop-shadow(0 0 18px rgba(218, 160, 37, 0.188))
 }
-html.theme-light .result-loss .result-icon {
+html.theme-light .result-loss .result-icon:where(:not(.board *)) {
     color: rgb(126, 17, 0);
     filter: drop-shadow(0 0 12px rgba(235, 20, 20, 0.125))
 }
-html.theme-light .gate-choice {
+html.theme-light .gate-choice:where(:not(.board *)) {
     background: rgba(244, 239, 228, 0.946)
 }
-html.theme-light .gate-choice-card {
+html.theme-light .gate-choice-card:where(:not(.board *)) {
     background: rgba(241, 234, 220, 0.66)
 }
-html.theme-light .chip {
+html.theme-light .chip:where(:not(.board *)) {
     background: rgba(241, 234, 220, 0.935)
 }
-html.theme-light .shop-item, html.theme-light .skin-item, html.theme-light .admin-row, html.theme-light .runner-info, html.theme-light .world-tile, html.theme-light .brief-body section, html.theme-light .result-goals li, html.theme-light .check-world, html.theme-light .rune-row, html.theme-light .account-card, html.theme-light .reward-tile, html.theme-light .raid-me > div, html.theme-light .raid-facts li, html.theme-light .raid-myrank, html.theme-light .raid-rewards li, html.theme-light .deck-tray {
+html.theme-light .shop-item:where(:not(.board *)), html.theme-light .skin-item:where(:not(.board *)), html.theme-light .admin-row:where(:not(.board *)), html.theme-light .runner-info:where(:not(.board *)), html.theme-light .world-tile:where(:not(.board *)), html.theme-light .brief-body section:where(:not(.board *)), html.theme-light .result-goals li:where(:not(.board *)), html.theme-light .check-world:where(:not(.board *)), html.theme-light .rune-row:where(:not(.board *)), html.theme-light .rune-side:where(:not(.board *)), html.theme-light .account-card:where(:not(.board *)), html.theme-light .reward-tile:where(:not(.board *)), html.theme-light .raid-me > div:where(:not(.board *)), html.theme-light .raid-facts li:where(:not(.board *)), html.theme-light .raid-myrank:where(:not(.board *)), html.theme-light .raid-rewards li:where(:not(.board *)), html.theme-light .deck-tray:where(:not(.board *)) {
     background: rgba(241, 234, 220, 0.968)
 }
-html.theme-light .world-tile, html.theme-light .shop-item, html.theme-light .deck-tray, html.theme-light .account-card {
+html.theme-light .world-tile:where(:not(.board *)), html.theme-light .shop-item:where(:not(.board *)), html.theme-light .deck-tray:where(:not(.board *)), html.theme-light .account-card:where(:not(.board *)) {
     box-shadow: inset 0 0 0 3px rgba(11, 17, 32, 0.21), inset 0 0 0 4px rgba(212, 166, 74, 0.12)
 }
-html.theme-light .in-deck {
+html.theme-light .in-deck:where(:not(.board *)) {
     background: rgba(243, 237, 225, 0.935) !important
 }
-html.theme-light .lock-big .gi {
+html.theme-light .lock-big .gi:where(:not(.board *)) {
     filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.175))
 }
-html.theme-light .pack-emblem .gi {
+html.theme-light .pack-emblem .gi:where(:not(.board *)) {
     filter: drop-shadow(0 0 8px rgba(218, 160, 37, 0.125))
 }
-html.theme-light .goal-mark.met {
+html.theme-light .goal-mark.met:where(:not(.board *)) {
     text-shadow: 0 0 8px rgba(218, 160, 37, 0.175)
 }
-html.theme-light .btn-raid {
+html.theme-light .btn-raid:where(:not(.board *)) {
     background: linear-gradient(180deg, rgb(236, 228, 210), rgb(240, 232, 218))
 }
-html.theme-light .raid-boss {
+html.theme-light .raid-boss:where(:not(.board *)) {
     background: radial-gradient(120% 90% at 50% 0%, rgba(69, 227, 207, 0.14), rgb(243, 237, 225));
     box-shadow: inset 0 0 0 3px rgba(11, 17, 32, 0.35), inset 0 0 0 4px var(--gold-faint)
 }
-html.theme-light .raid-boss-art {
+html.theme-light .raid-boss-art:where(:not(.board *)) {
     background: radial-gradient(circle at 50% 40%, rgb(236, 227, 209), rgb(243, 237, 225));
     box-shadow: 0 0 30px rgba(69, 227, 207, 0.22), inset 0 0 40px rgba(0, 0, 0, 0.21)
 }
-html.theme-light .raid-boss-name {
+html.theme-light .raid-boss-name:where(:not(.board *)) {
     text-shadow: 0 0 14px rgba(33, 222, 198, 0.087), 0 2px 0 var(--gold-dark)
 }
-html.theme-light .terrain-chip {
+html.theme-light .terrain-chip:where(:not(.board *)) {
     background: rgba(243, 237, 225, 0.66)
 }
-html.theme-light .clash.chain-clash .chain-pen {
+html.theme-light .clash.chain-clash .chain-pen:where(:not(.board *)) {
     color: rgb(31, 31, 31);
     background: rgb(212, 173, 171)
 }
-html.theme-light .effect-callout {
+html.theme-light .effect-callout:where(:not(.board *)) {
     background: linear-gradient(180deg, rgb(238, 230, 214), rgb(243, 237, 225));
     box-shadow: inset 0 0 0 2px rgba(11, 17, 32, 0.35), inset 0 0 0 3px var(--gold-faint), 0 6px 18px rgba(0, 0, 0, 0.193), 0 0 18px var(--glow-soft)
 }
-html.theme-light .effect-callout.cpu {
+html.theme-light .effect-callout.cpu:where(:not(.board *)) {
     box-shadow: inset 0 0 0 2px rgba(11, 17, 32, 0.35), inset 0 0 0 3px var(--gold-faint), 0 6px 18px rgba(0, 0, 0, 0.193), 0 0 18px rgba(248, 113, 113, 0.45)
 }
-html.theme-light .effect-callout-icon {
+html.theme-light .effect-callout-icon:where(:not(.board *)) {
     filter: drop-shadow(0 0 6px rgba(255, 192, 0, 0.2))
 }
-html.theme-light .effect-callout-text b {
+html.theme-light .effect-callout-text b:where(:not(.board *)) {
     text-shadow: 0 0 10px rgba(255, 192, 0, 0.138)
 }
-html.theme-light .effect-callout.cpu .effect-callout-text small {
+html.theme-light .effect-callout.cpu .effect-callout-text small:where(:not(.board *)) {
     color: rgb(112, 0, 0)
 }
-html.theme-light .quest {
+html.theme-light .quest:where(:not(.board *)) {
     background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(248, 244, 237, 0.198)), var(--panel);
     box-shadow: inset 0 0 0 3px rgba(11, 17, 32, 0.21)
 }
-html.theme-light .quest.done:not(.claimed) {
+html.theme-light .quest.done:not(.claimed):where(:not(.board *)) {
     box-shadow: inset 0 0 0 3px rgba(11, 17, 32, 0.21), 0 0 14px var(--glow-soft)
 }
-html.theme-light .quest.bonus {
+html.theme-light .quest.bonus:where(:not(.board *)) {
     background: linear-gradient(180deg, rgba(227, 183, 90, 0.12), rgba(248, 244, 237, 0.22)), var(--panel)
 }
-html.theme-light .quest-bar {
+html.theme-light .quest-bar:where(:not(.board *)) {
     background: rgba(248, 244, 237, 0.495)
 }
-html.theme-light .quest-bar span {
+html.theme-light .quest-bar span:where(:not(.board *)) {
     background: linear-gradient(90deg, rgb(180, 219, 214), var(--glow))
 }
-html.theme-light .quest-count {
+html.theme-light .quest-count:where(:not(.board *)) {
     color: var(--muted, rgb(56, 64, 86))
 }
-html.theme-light .quest-pips .pip {
+html.theme-light .quest-pips .pip:where(:not(.board *)) {
     background: rgba(248, 244, 237, 0.44)
 }
-html.theme-light .quest-guest-icon .gi {
+html.theme-light .quest-guest-icon .gi:where(:not(.board *)) {
     filter: drop-shadow(0 0 10px rgba(218, 160, 37, 0.15))
 }
-html.theme-light .quest-reveal-backdrop {
+html.theme-light .quest-reveal-backdrop:where(:not(.board *)) {
     background: rgba(246, 241, 232, 0.825)
 }
-html.theme-light .quest-reveal {
+html.theme-light .quest-reveal:where(:not(.board *)) {
     background: linear-gradient(180deg, rgb(236, 226, 208), rgb(242, 235, 222));
     box-shadow: inset 0 0 0 3px rgba(11, 17, 32, 0.35), inset 0 0 0 4px var(--gold-faint), 0 0 40px rgba(227, 183, 90, 0.35)
 }
-html.theme-light .quest-reveal h2 {
+html.theme-light .quest-reveal h2:where(:not(.board *)) {
     text-shadow: 0 0 14px rgba(255, 192, 0, 0.15)
 }
-html.theme-light .admin-problems {
+html.theme-light .admin-problems:where(:not(.board *)) {
     color: rgb(112, 0, 0)
 }
-html.theme-light .menu-coins {
+html.theme-light .menu-coins:where(:not(.board *)) {
     background: rgba(243, 238, 227, 0.825)
 }
-html.theme-light .menu-account {
+html.theme-light .menu-account:where(:not(.board *)) {
     background: rgba(243, 238, 227, 0.825)
 }
-html.theme-light .menu-next {
+html.theme-light .menu-next:where(:not(.board *)) {
     background: rgb(238, 230, 214);
     box-shadow: 0 0 16px rgba(69, 227, 207, 0.12), inset 0 0 0 3px rgba(11, 17, 32, 0.21)
 }
-html.theme-light .menu-step-icon {
+html.theme-light .menu-step-icon:where(:not(.board *)) {
     background: rgb(240, 233, 219)
 }
-html.theme-light .menu-step-bar {
+html.theme-light .menu-step-bar:where(:not(.board *)) {
     background: rgba(248, 244, 237, 0.495)
 }
-html.theme-light .menu-step-bar i {
+html.theme-light .menu-step-bar i:where(:not(.board *)) {
     background: linear-gradient(90deg, rgb(180, 219, 214), var(--glow))
 }
-html.theme-light .menu-tabs {
+html.theme-light .menu-tabs:where(:not(.board *)) {
     background: rgb(243, 237, 225);
     box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.14)
 }
-html.theme-light .hand.fan .draw-pile {
+html.theme-light .hand.fan .draw-pile:where(:not(.board *)) {
     background: repeating-linear-gradient(135deg, rgb(233, 223, 202) 0 6px, rgb(236, 228, 210) 6px 12px);
     box-shadow: 2px 2px 0 rgba(13, 21, 48, 0.35), 4px 4px 0 rgba(10, 16, 40, 0.35), 0 4px 10px rgba(0, 0, 0, 0.175)
 }
-html.theme-light .hand.fan .draw-pile-back {
+html.theme-light .hand.fan .draw-pile-back:where(:not(.board *)) {
     color: rgba(159, 120, 0, 0.35)
 }
-html.theme-light .admin-avatar-row {
+html.theme-light .admin-avatar-row:where(:not(.board *)) {
     background: rgba(243, 238, 227, 0.605)
 }
-html.theme-light .btn:disabled, html.theme-light .btn-primary:disabled {
+html.theme-light .btn:disabled:where(:not(.board *)), html.theme-light .btn-primary:disabled:where(:not(.board *)) {
     color: rgb(109, 105, 91);
     background: linear-gradient(180deg, rgb(237, 228, 210), rgb(239, 231, 216));
     box-shadow: inset 0 0 0 3px rgba(20, 26, 41, 0.35)
 }
-html.theme-light .btn:disabled .gi {
+html.theme-light .btn:disabled .gi:where(:not(.board *)) {
     color: rgb(109, 105, 91)
 }
-html.theme-light .chip.active, html.theme-light .seg.active {
+html.theme-light .chip.active:where(:not(.board *)), html.theme-light .seg.active:where(:not(.board *)) {
     background: rgb(236, 226, 208)
 }
-html.theme-light .record {
+html.theme-light .record:where(:not(.board *)) {
     background: rgba(243, 238, 227, 0.825)
 }
-html.theme-light .toggle input {
+html.theme-light .toggle input:where(:not(.board *)) {
     background: rgb(237, 228, 210)
 }
-html.theme-light .toggle input:checked {
+html.theme-light .toggle input:checked:where(:not(.board *)) {
     background: rgb(236, 226, 208)
 }
-html.theme-light .menu-stones {
+html.theme-light .menu-stones:where(:not(.board *)) {
     color: rgb(0, 100, 84)
 }
-html.theme-light .free-coins {
+html.theme-light .free-coins:where(:not(.board *)) {
     background: radial-gradient(120% 140% at 0% 0%, rgba(243, 214, 142, 0.18), transparent 60%), rgba(241, 234, 220, 0.99)
 }
-html.theme-light .offer-tile {
+html.theme-light .offer-tile:where(:not(.board *)) {
     background: rgba(241, 234, 220, 0.99)
 }
-html.theme-light .bundle-tile {
+html.theme-light .bundle-tile:where(:not(.board *)) {
     background: radial-gradient(100% 80% at 50% 30%, rgba(243, 214, 142, 0.16), transparent 70%), rgb(241, 234, 220)
 }
-html.theme-light .bundle-tile.stone-pack {
+html.theme-light .bundle-tile.stone-pack:where(:not(.board *)) {
     background: radial-gradient(100% 80% at 50% 30%, rgba(69, 227, 207, 0.16), transparent 70%), rgb(241, 234, 220)
 }
-html.theme-light .puzzle-board {
+html.theme-light .puzzle-board:where(:not(.board *)) {
     background: rgb(243, 237, 225)
 }
-html.theme-light .puzzle-board.big {
+html.theme-light .puzzle-board.big:where(:not(.board *)) {
     box-shadow: 0 0 22px rgba(69, 227, 207, 0.18), inset 0 0 0 1px rgba(0, 0, 0, 0.175)
 }
-html.theme-light .puzzle-piece {
+html.theme-light .puzzle-piece:where(:not(.board *)) {
     background-color: rgb(240, 233, 218)
 }
-html.theme-light .puzzle-piece.off {
+html.theme-light .puzzle-piece.off:where(:not(.board *)) {
     background: radial-gradient(circle at 50% 40%, rgb(236, 227, 209), rgb(242, 235, 222) 75%)
 }
-html.theme-light .puzzle-lock {
+html.theme-light .puzzle-lock:where(:not(.board *)) {
     color: rgba(17, 162, 144, 0.45);
     text-shadow: 0 0 8px rgba(33, 222, 198, 0.1)
 }
-html.theme-light .event-tile {
+html.theme-light .event-tile:where(:not(.board *)) {
     background: rgb(241, 234, 220)
 }
-html.theme-light .event-reward-row {
+html.theme-light .event-reward-row:where(:not(.board *)) {
     background: rgba(241, 234, 220, 0.99)
 }
-html.theme-light .event-task {
+html.theme-light .event-task:where(:not(.board *)) {
     background: rgba(241, 234, 220, 0.99)
 }
-html.theme-light .menu-event {
+html.theme-light .menu-event:where(:not(.board *)) {
     background: radial-gradient(120% 140% at 0% 0%, rgba(69, 227, 207, 0.14), transparent 60%), rgb(241, 234, 220)
 }
-html.theme-light .unlock-overlay {
+html.theme-light .unlock-overlay:where(:not(.board *)) {
     background: radial-gradient(circle at 50% 40%, rgb(236, 227, 208), rgb(245, 240, 231))
 }
-html.theme-light .unlock-title {
+html.theme-light .unlock-title:where(:not(.board *)) {
     text-shadow: 0 0 18px rgba(255, 192, 0, 0.15)
 }
-html.theme-light .has-edition {
+html.theme-light .has-edition:where(:not(.board *)) {
     color: rgb(21, 0, 103);
     text-shadow: 0 0 6px rgba(57, 7, 248, 0.25)
 }
-html.theme-light .test-bar {
+html.theme-light .test-bar:where(:not(.board *)) {
     background: rgb(234, 224, 203)
 }
-html.theme-light .pill.phase-active {
+html.theme-light .pill.phase-active:where(:not(.board *)) {
     color: rgb(0, 100, 84)
 }
-html.theme-light .stage-chip {
+html.theme-light .stage-chip:where(:not(.board *)) {
     background: rgba(241, 234, 220, 0.99)
 }
-html.theme-light .seg-badge {
+html.theme-light .seg-badge:where(:not(.board *)) {
     color: rgb(31, 31, 31)
 }
-html.theme-light .essence-icon {
+html.theme-light .essence-icon:where(:not(.board *)) {
     filter: drop-shadow(0 0 3px rgba(128, 128, 128, 0.063))
 }
-html.theme-light .essence-chip {
+html.theme-light .essence-chip:where(:not(.board *)) {
     background: rgba(248, 244, 237, 0.33)
 }
-html.theme-light .ess-plus {
+html.theme-light .ess-plus:where(:not(.board *)) {
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25)
 }
-html.theme-light .crucible {
+html.theme-light .crucible:where(:not(.board *)) {
     background: radial-gradient(120% 120% at 15% 50%, rgba(249, 115, 22, 0.22), rgba(248, 244, 237, 0.275) 60%)
 }
-html.theme-light .crucible-text small {
+html.theme-light .crucible-text small:where(:not(.board *)) {
     color: rgb(76, 53, 27)
 }
-html.theme-light .crucible-pot {
+html.theme-light .crucible-pot:where(:not(.board *)) {
     background: linear-gradient(rgb(231, 219, 196), rgb(240, 232, 218) 70%);
     border: 2px solid rgb(223, 208, 177)
 }
-html.theme-light .melt-count {
+html.theme-light .melt-count:where(:not(.board *)) {
     color: rgb(31, 31, 31);
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.175)
 }
-html.theme-light .melt-gain {
+html.theme-light .melt-gain:where(:not(.board *)) {
     color: rgb(76, 53, 17)
 }
-html.theme-light .refine-row small {
+html.theme-light .refine-row small:where(:not(.board *)) {
     color: var(--muted, rgb(49, 42, 83))
 }
-html.theme-light .refine-arrow {
+html.theme-light .refine-arrow:where(:not(.board *)) {
     color: var(--gold-light, rgb(135, 88, 6))
 }
-html.theme-light .forge-thumb {
+html.theme-light .forge-thumb:where(:not(.board *)) {
     background: rgba(248, 244, 237, 0.33)
 }
-html.theme-light .forge-item-text small {
+html.theme-light .forge-item-text small:where(:not(.board *)) {
     color: var(--muted, rgb(49, 42, 83))
 }
-html.theme-light .chat-list {
+html.theme-light .chat-list:where(:not(.board *)) {
     background: rgba(248, 244, 237, 0.242)
 }
-html.theme-light .chat-msg.mine .chat-bubble {
+html.theme-light .chat-msg.mine .chat-bubble:where(:not(.board *)) {
     background: rgb(236, 226, 208)
 }
-html.theme-light .chat-head {
+html.theme-light .chat-head:where(:not(.board *)) {
     color: var(--gold-light, rgb(135, 88, 6))
 }
-html.theme-light .chat-head small {
+html.theme-light .chat-head small:where(:not(.board *)) {
     color: var(--muted, rgb(49, 42, 83))
 }
-html.theme-light .chat-tag {
+html.theme-light .chat-tag:where(:not(.board *)) {
     color: rgb(0, 91, 134)
 }
-html.theme-light .chat-body {
+html.theme-light .chat-body:where(:not(.board *)) {
     color: rgb(19, 0, 72)
 }
-html.theme-light .chat-rules {
+html.theme-light .chat-rules:where(:not(.board *)) {
     background: rgba(248, 244, 237, 0.33)
 }
-html.theme-light .chat-rules ul {
+html.theme-light .chat-rules ul:where(:not(.board *)) {
     color: rgb(26, 12, 71)
 }
-html.theme-light .chat-sheet-msg {
+html.theme-light .chat-sheet-msg:where(:not(.board *)) {
     background: rgba(248, 244, 237, 0.33)
 }
-html.theme-light .chat-blocked {
+html.theme-light .chat-blocked:where(:not(.board *)) {
     color: var(--muted, rgb(49, 42, 83))
 }
-html.theme-light .clan-badge-text small {
+html.theme-light .clan-badge-text small:where(:not(.board *)) {
     color: var(--muted, rgb(49, 42, 83))
 }
-html.theme-light .clan-desc {
+html.theme-light .clan-desc:where(:not(.board *)) {
     color: rgb(26, 12, 71)
 }
-html.theme-light .clan-head {
+html.theme-light .clan-head:where(:not(.board *)) {
     background: radial-gradient(120% 120% at 0% 0%, rgba(69, 227, 207, 0.15), rgba(248, 244, 237, 0.275) 60%)
 }
-html.theme-light .clan-points {
+html.theme-light .clan-points:where(:not(.board *)) {
     color: rgb(26, 12, 71)
 }
-html.theme-light .member-name .role {
+html.theme-light .member-name .role:where(:not(.board *)) {
     color: var(--muted, rgb(49, 42, 83))
 }
-html.theme-light .member-name .role-leader {
+html.theme-light .member-name .role-leader:where(:not(.board *)) {
     color: rgb(184, 133, 0)
 }
-html.theme-light .member-name .role-officer {
+html.theme-light .member-name .role-officer:where(:not(.board *)) {
     color: rgb(0, 91, 134)
 }
-html.theme-light .member-points small {
+html.theme-light .member-points small:where(:not(.board *)) {
     color: var(--muted, rgb(49, 42, 83))
 }
-html.theme-light .rank-no {
+html.theme-light .rank-no:where(:not(.board *)) {
     color: var(--gold-light, rgb(135, 88, 6))
 }
-html.theme-light .rank-name small {
+html.theme-light .rank-name small:where(:not(.board *)) {
     color: var(--muted, rgb(49, 42, 83))
 }
-html.theme-light .rank-points {
+html.theme-light .rank-points:where(:not(.board *)) {
     color: rgb(31, 31, 31)
 }
-html.theme-light .privacy-text {
+html.theme-light .privacy-text:where(:not(.board *)) {
     color: rgb(24, 9, 71)
 }
-html.theme-light .privacy-section h2 {
+html.theme-light .privacy-section h2:where(:not(.board *)) {
     color: var(--gold-light, rgb(135, 88, 6))
 }
-html.theme-light .privacy-missing {
+html.theme-light .privacy-missing:where(:not(.board *)) {
     color: rgb(112, 0, 0)
 }
-html.theme-light .privacy-text a {
+html.theme-light .privacy-text a:where(:not(.board *)) {
     color: rgb(0, 91, 134)
 }
-html.theme-light .account-delete {
+html.theme-light .account-delete:where(:not(.board *)) {
     background: rgba(225, 188, 188, 0.15)
 }
-html.theme-light .account-delete summary {
+html.theme-light .account-delete summary:where(:not(.board *)) {
     color: rgb(112, 0, 0)
 }
-html.theme-light .account-delete p {
+html.theme-light .account-delete p:where(:not(.board *)) {
     color: rgb(56, 27, 27)
 }
-html.theme-light .raid-victory {
+html.theme-light .raid-victory:where(:not(.board *)) {
     background: radial-gradient(120% 120% at 0% 0%, rgba(251, 191, 36, 0.22), rgba(248, 244, 237, 0.275) 60%)
 }
-html.theme-light .raid-victory b {
+html.theme-light .raid-victory b:where(:not(.board *)) {
     color: rgb(127, 101, 0)
 }
-html.theme-light .menu-inbox {
+html.theme-light .menu-inbox:where(:not(.board *)) {
     background: rgba(243, 237, 225, 0.77);
     color: var(--gold-light, rgb(135, 88, 6))
 }
-html.theme-light .inbox-icon.sender-raid {
+html.theme-light .inbox-icon.sender-raid:where(:not(.board *)) {
     color: rgb(112, 0, 0)
 }
-html.theme-light .inbox-text small {
+html.theme-light .inbox-text small:where(:not(.board *)) {
     color: var(--muted, rgb(49, 42, 83))
 }
-html.theme-light .inbox-msg {
+html.theme-light .inbox-msg:where(:not(.board *)) {
     color: rgb(26, 12, 71)
 }
-html.theme-light .inbox-reward {
+html.theme-light .inbox-reward:where(:not(.board *)) {
     color: var(--gold-light, rgb(135, 88, 6))
 }
-html.theme-light .crop-frame {
+html.theme-light .crop-frame:where(:not(.board *)) {
     background: rgb(243, 237, 225)
 }
-html.theme-light .login-day.is-done .login-icon {
+html.theme-light .login-day.is-done .login-icon:where(:not(.board *)) {
     color: var(--gold, rgb(141, 105, 15))
 }
-html.theme-light .verdict.v-strong {
+html.theme-light .verdict.v-strong:where(:not(.board *)) {
     color: rgb(126, 18, 0)
 }
-html.theme-light .verdict.v-weak {
+html.theme-light .verdict.v-weak:where(:not(.board *)) {
     color: rgb(0, 55, 123)
 }
-html.theme-light .level-btn.level-nightmare .level-name {
+html.theme-light .level-btn.level-nightmare .level-name:where(:not(.board *)) {
     color: rgb(116, 0, 24)
 }
-html.theme-light .guide-bubble {
+html.theme-light .guide-bubble:where(:not(.board *)) {
     background: linear-gradient(160deg, rgb(236, 228, 210), rgb(240, 233, 218) 70%);
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14)
 }
-html.theme-light .update-notice {
+html.theme-light .update-notice:where(:not(.board *)) {
     background: rgb(236, 228, 210);
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.175)
 }
-html.theme-light .league-emblem {
+html.theme-light .league-emblem:where(:not(.board *)) {
     filter: drop-shadow(0 0 6px color-mix(in srgb, var(--lc, rgba(218, 160, 37, 0.25)) 45%, transparent))
 }
-html.theme-light .card-flight-card {
+html.theme-light .card-flight-card:where(:not(.board *)) {
     filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.15)) drop-shadow(0 0 14px var(--flight-glow))
 }
-html.theme-light .card-flight-name {
+html.theme-light .card-flight-name:where(:not(.board *)) {
     text-shadow: 0 2px 6px rgba(0, 0, 0, 0.2)
 }
-html.theme-light .zoom-btn {
+html.theme-light .zoom-btn:where(:not(.board *)) {
     background: rgba(243, 238, 227, 0.99);
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.175)
 }
-html.theme-light .guide-arrow {
+html.theme-light .guide-arrow:where(:not(.board *)) {
     color: rgb(159, 120, 0);
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.225)
 }
-html.theme-light .admin-error.kind-crash .admin-error-kind {
+html.theme-light .admin-error.kind-crash .admin-error-kind:where(:not(.board *)) {
     color: rgb(112, 0, 0)
 }
-html.theme-light .admin-error-stack {
+html.theme-light .admin-error-stack:where(:not(.board *)) {
     background: rgba(248, 244, 237, 0.385)
 }
-html.theme-light .arena-current {
+html.theme-light .board-list li:where(:not(.board *)) {
     background: rgba(241, 234, 220, 0.968)
 }
-html.theme-light .arena-pick-item {
+html.theme-light .board-rank:where(:not(.board *)) {
+    color: var(--accent-ink)
+}
+html.theme-light .arena-current:where(:not(.board *)) {
     background: rgba(241, 234, 220, 0.968)
 }
-html.theme-light .arena-sort-row.dragging > .admin-row {
+html.theme-light .arena-pick-item:where(:not(.board *)) {
+    background: rgba(241, 234, 220, 0.968)
+}
+html.theme-light .arena-sort-row.dragging > .admin-row:where(:not(.board *)) {
     box-shadow: 0 0 14px var(--glow-soft), 0 8px 18px rgba(0, 0, 0, 0.175)
 }
-html.theme-light .btn-tower .gi {
+html.theme-light .btn-tower .gi:where(:not(.board *)) {
     color: rgb(144, 83, 8);
     filter: drop-shadow(0 0 6px rgba(232, 138, 23, 0.15))
 }
-html.theme-light .tf-got {
+html.theme-light .tf-got:where(:not(.board *)) {
     color: rgb(11, 126, 52)
 }
-html.theme-light .tower-floor.st-done .tf-num {
+html.theme-light .tower-floor.st-done .tf-num:where(:not(.board *)) {
     background: rgb(199, 229, 211)
 }
-html.theme-light .tower-floor.st-done .tf-state .gi {
+html.theme-light .tower-floor.st-done .tf-state .gi:where(:not(.board *)) {
     color: rgb(21, 157, 71)
 }
-html.theme-light .tower-floor.boss .tf-num {
+html.theme-light .tower-floor.boss .tf-name .gi:where(:not(.board *)) {
     color: rgb(161, 123, 0)
 }
-html.theme-light .tower-floor.boss .tf-name .gi {
-    color: rgb(161, 123, 0)
-}
-html.theme-light .diff-pill {
+html.theme-light .diff-pill:where(:not(.board *)) {
     background: rgb(231, 219, 195)
 }
-html.theme-light .diff-pill.diff-very_easy, html.theme-light .diff-pill.diff-easy {
+html.theme-light .diff-pill.diff-very_easy:where(:not(.board *)), html.theme-light .diff-pill.diff-easy:where(:not(.board *)) {
     background: rgb(199, 229, 211)
 }
-html.theme-light .diff-pill.diff-medium {
+html.theme-light .diff-pill.diff-medium:where(:not(.board *)) {
     background: rgb(228, 215, 189)
 }
-html.theme-light .diff-pill.diff-hard {
+html.theme-light .diff-pill.diff-hard:where(:not(.board *)) {
     background: rgb(225, 188, 188)
 }
-html.theme-light .menu-raid {
+html.theme-light .menu-raid:where(:not(.board *)) {
     background: radial-gradient(120% 140% at 0% 0%, rgba(248, 113, 113, 0.16), transparent 60%), rgb(241, 234, 220)
 }
-html.theme-light .menu-raid .menu-event-text small:first-child {
+html.theme-light .menu-raid .menu-event-text small:first-child:where(:not(.board *)) {
     color: rgb(112, 0, 0)
 }
-html.theme-light .menu-raid-art {
+html.theme-light .menu-raid-art:where(:not(.board *)) {
     background: rgb(229, 212, 214)
 }
-html.theme-light .menu-raid-art .gi {
+html.theme-light .menu-raid-art .gi:where(:not(.board *)) {
     color: rgb(112, 0, 0)
 }
-html.theme-light .raid-hp-bar i {
+html.theme-light .raid-hp-bar i:where(:not(.board *)) {
     background: linear-gradient(90deg, rgb(223, 172, 172), #f87171)
 }

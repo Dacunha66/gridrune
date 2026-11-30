@@ -7,7 +7,7 @@ import { readFileSync, writeFileSync } from 'fs';
 
 const SRC = 'src/styles.css';
 const OUT = 'src/theme-light.auto.css';
-const ART = /\.card(-xs|-sm|-md|-lg|-detail)?(?![\w-])|\.cs-|\.kl-|\.kv(?![\w])|\.kv-|\.kcls-|\.avatar|\.coin-icon|\.stone-icon|\.rune-badge|\.rune-side|\.flip-|\.back-|\.gem(?![\w-])|\.blot|\.edition|\.frame-|\.forge-frame|\.art(?![\w-])|\.art-emoji|\.owner-ring|\.pack-art|\.foil|\.boss-portrait|\.c-img|\.design-|\.board|\.cell(?![\w-])|\.mini-cell|\.terrain-icon|\.tm-|\.toss/;
+const ART = /\.card(-xs|-sm|-md|-lg|-detail)?(?![\w-])|\.cs-|\.kl-|\.kv(?![\w])|\.kv-|\.kcls-|\.avatar|\.coin-icon|\.stone-icon|\.rune-badge|\.flip-|\.back-|\.gem(?![\w-])|\.blot|\.edition|\.frame-|\.forge-frame|\.art(?![\w-])|\.art-emoji|\.owner-ring|\.pack-art|\.foil|\.boss-portrait|\.c-img|\.design-|\.board(?![\w-])|\.board-banner|\.cell(?![\w-])|\.mini-cell|\.terrain-icon|\.tm-|\.toss/;
 const SURFACE = /^(background|background-color|background-image|border|border-(top|right|bottom|left)(-color)?|border-color|outline|outline-color|box-shadow|--[\w-]*(bg|panel|surface|line|border)[\w-]*)$/;
 const TEXT = /^(color|fill|stroke|caret-color|-webkit-text-fill-color|text-decoration-color)$/;
 const SHADOW = /^(text-shadow|filter)$/;
@@ -63,16 +63,31 @@ root.walkRules((rule) => {
   const sels = rule.selectors.filter((s) => !ART.test(s));
   if (!sels.length) return;
   const decls = [];
+  // A rule whose background stays dark (gold leaf, bronze) keeps its light text, e.g. the „Entwurf“ pill.
+  let darkKept = false;
+  rule.walkDecls((d) => {
+    if (d.parent !== rule || !/^background(-color|-image)?$/.test(d.prop)) return;
+    for (const c of d.value.match(COLOR) ?? []) {
+      const [r, g, b, a] = parse(c); const [h, s2, l] = hsl([r, g, b]);
+      if (a > 0.6 && l < 0.45 && h >= 15 && h <= 65 && s2 > 0.35) darkKept = true;
+    }
+  });
   rule.walkDecls((d) => {
     if (d.parent !== rule) return;
+    if (darkKept && TEXT.test(d.prop)) return;
     const kind = TEXT.test(d.prop) ? 'text' : SURFACE.test(d.prop) ? 'surface' : SHADOW.test(d.prop) ? 'shadow' : null;
-    if (!kind || !COLOR.test(d.value)) { COLOR.lastIndex = 0; return; }
+    const inkVar = kind === 'text' && /var\(--(accent|common|uncommon|rare|epic|legendary|mythic)\)/.test(d.value);
+    if (!kind || (!COLOR.test(d.value) && !inkVar)) { COLOR.lastIndex = 0; return; }
     COLOR.lastIndex = 0;
-    const v = d.value.replace(COLOR, (c) => mapColor(c, kind, d.prop));
+    let v = d.value.replace(COLOR, (c) => mapColor(c, kind, d.prop));
+    // Text in accent/rarity colours (made for dark ground): darker ink variants, defined in theme-light.css.
+    if (kind === 'text') v = v.replace(/var\(--(accent|common|uncommon|rare|epic|legendary|mythic)\)/g, 'var(--$1-ink)');
     if (v !== d.value) decls.push(postcss.decl({ prop: d.prop, value: v, important: d.important }));
   });
   if (!decls.length) return;
-  const scoped = sels.map((s) => (/^(:root|html)\b/.test(s) ? s.replace(/^(:root|html)/, 'html.theme-light') : `html.theme-light ${s.replace(/^body\b/, 'body')}`));
+  // The board keeps the dark look: nothing on it is lightened (fields, tutorial hints, coin toss …).
+  const notOnBoard = (s) => { const i = s.indexOf('::'); return i < 0 ? `${s}:where(:not(.board *))` : `${s.slice(0, i)}:where(:not(.board *))${s.slice(i)}`; };
+  const scoped = sels.map((s) => (/^(:root|html)\b/.test(s) ? s.replace(/^(:root|html)/, 'html.theme-light') : `html.theme-light ${notOnBoard(s)}`));
   const copy = postcss.rule({ selectors: scoped });
   decls.forEach((d) => copy.append(d));
   let target = result;

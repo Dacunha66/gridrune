@@ -41,6 +41,21 @@
 - **Freigegeben für alle (30.11.):** Schalter „Heller Modus“ unter „Mehr“ für jeden Spieler (auch Gäste), Standard dunkel.
   Überschriften ohne den versetzten dunklen Schatten (wirkte doppelt/verschwommen, z. B. „Sieg gegen Aschefürst Kaldrak!“)
   – im Browser mit nachgestellter Raid-Ergebnisseite geprüft (text-shadow: none); Spielfeld behält seinen Look.
+- **Alle Bildschirme geprüft (30.11.)**, Chromium in iPhone-Größe, mit Screenshots und automatischer Kontrastmessung
+  (Schrift gegen tatsächlichen Hintergrund):
+  - Als Gast: Start, Spielen, Karten, Sammlung, Kartendetail, Runenschmiede, Deck (Karten/Rune), Mehr, Regeln, Datenschutz,
+    Shop (alle 4 Reiter, Booster kaufen und aufdecken), Erfolge, Community, Turm, Rangliste, Draft-Übung, Kampagne
+    (Welten, Weltkarte, Briefing), Tutorial, Duell, Konto erstellen.
+  - Mit simuliertem Konto (Server-Antworten im Testbrowser nachgebildet, teils mit der echten Engine; echte Inhalte
+    nur gelesen, nichts geschrieben): Login-Kalender, Turm (Liste, Etage), Raid, Events/Puzzle, Erfolge (3 Reiter),
+    Postfach, Community (Chat, Clan, Rangliste), Konto, Avatare, Online-Duell, Rangliste mit Ligen, Bestenliste.
+  - Admin (simuliert): alle 19 Reiter.
+  - Behoben: Tutorial-Hinweis auf dem Spielfeld war hell mit unsichtbarer Schrift (jetzt bleibt alles auf dem Spielfeld
+    dunkel); Rune/Gegner-Kacheln im Briefing; Bestenliste (dunkle Zeilen, dunkle Schrift); blasse Ligennamen;
+    goldene Zwischenüberschriften und farbige Texte (Seltenheiten) als dunklere „Tinte“; „Entwurf“-Schild im Admin;
+    Boss-Etage im Turm. Ohne Befund: alle übrigen Bildschirme.
+  - Nicht geprüft: echtes Gerät; Inhalte, die nur echte Server-Daten zeigen (z. B. echte Chat-Verläufe, laufende
+    Online-Partie). 445 Tests grün, Engine unverändert.
 - Browser (Chromium, iPhone-Größe, Gast): Willkommen, Tutorial-Angebot, Start, Spielen/Stufen, Karten, Sammlung,
   Kartendetail, Deck, Mehr, Shop, Erfolge, Kampagne/Weltkarte, Regeln, Duell (Münzwurf, Zug) – lesbar, keine Fehler.
   Ein/Aus per Link und Schalter geprüft; ohne Einschalten ist alles wie bisher (dunkel). 445 Tests grün, Engine unverändert.

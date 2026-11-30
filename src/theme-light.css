@@ -39,8 +39,19 @@ html.theme-light .btn-primary {
 /* Own colour in texts (score „Du 0“ …): the darker tone of the card skin, the light one vanishes on paper. */
 html.theme-light .blue { color: var(--player-dark); }
 
-/* Rarity names (card details): the rarity colours are made for dark ground – darker here, same hue. */
-html.theme-light .rarity-text { filter: brightness(0.6) saturate(1.5); }
+/* Text in accent and rarity colours: the colours are made for dark ground – darker ink here, same hue. The generator
+   writes var(--…-ink) for text; cards keep the normal rarity colours. */
+html.theme-light {
+  --accent-ink: #8a5f12;
+  --common-ink: #5f6570;
+  --uncommon-ink: #15803d;
+  --rare-ink: #0e7490;
+  --epic-ink: #7e22ce;
+  --legendary-ink: #a16207;
+  --mythic-ink: #be185d;
+}
+/* Coloured words written directly in the page (rules: „grün“, „türkis“ …). */
+html.theme-light :is(b, span, strong)[style*="color: var(--"]:not(.card *):not(.board *) { filter: brightness(0.55) saturate(1.6); }
 
 /* The board stays in the dark look (fields and terrain symbols are easier to see): inside it the dark palette applies.
    Its rules are left out of theme-light.auto.css (see the generator). */
@@ -73,3 +84,9 @@ html.theme-light .board .btn:not(.btn-primary) {
 /* Headings: the dark offset shadow (made for dark ground) looks doubled and blurry on paper – clean letters here.
    Not on the board, which keeps the dark look. */
 html.theme-light :is(h1, h2, h3, .menu-sub-title, .reveal-title):not(.board *) { text-shadow: none; }
+
+/* Rangliste: league names in their league colour (silver, gold, platinum … made for dark ground) – darker here. */
+html.theme-light :is(.ladder-now h2, .ladder-league) { filter: brightness(0.55) saturate(1.6); }
+
+/* Turm: the boss floor keeps its dark amber number disc (also when cleared), so the gold number stays readable. */
+html.theme-light .tower-floor.boss .tf-num { background: #451a03; color: #fcd34d; }
