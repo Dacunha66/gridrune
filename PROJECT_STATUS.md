@@ -1,0 +1,155 @@
+# GridRune – Projektstatus
+
+Stand der Analyse: **30.11.2026** (nach Abbruch der vorigen Claude-Code-Sitzung).
+Letzter Commit: `5331897` „Töne ohne Glocken: Stein, Wind und Hauch statt Telefonklang“ (25.11.2026).
+
+---
+
+## 1. Kurzfassung
+
+- **Code-Stand sauber:** keine offenen, nicht eingecheckten Änderungen. `main`, `claude/project-card-rush-dev-84c1jl`
+  und der Sitzungszweig zeigen auf **denselben Commit** `5331897` – durch den Abbruch ist nichts verloren gegangen.
+- **Tests:** 42 Testdateien, **445 Tests – alle bestanden** (`npm test`, ca. 17 s).
+- **Build:** `npm run build` (Typprüfung + Vite) **erfolgreich**. Einziger Hinweis: Haupt-Bundle `index-*.js` 672 kB
+  (216 kB gzip) liegt über Vites 500-kB-Warnschwelle.
+- **Server-Regeln (Engine):** `public/server/engine-003a5fa9ef2b.js` entspricht exakt dem aktuellen Quellcode
+  (neu berechneter Hash identisch). Alle Server-Funktionen importieren diese Datei (Commit `539798f`).
+- **Supabase:** alle 34 Repo-Migrationen sind eingespielt; Cron-Jobs laufen (zuletzt heute Nacht erfolgreich).
+- Die letzte Sitzung arbeitete an **Ton & Musik** (Klänge im Duell, Menü-Musik) – abgeschlossen und gepusht.
+
+---
+
+## 2. Architektur
+
+| Ebene | Technik |
+|---|---|
+| Frontend | TypeScript 5.6, React 18, Vite 6, eigene CSS (`src/styles.css`), PWA (`public/sw.js`, Manifest) |
+| Tests | Vitest 2 (`tests/*.test.ts`), Fake-DB `tests/fakeDb.ts`, Fixture `tests/fixtures/content-sample.json` |
+| Backend | Supabase (Projekt `bhnqniqgxmkshicdkrmm`, EU): Postgres + RLS, Auth, Storage `game-images`, Realtime (Chat, PvP), Edge Functions (Deno), `pg_cron` |
+| Hosting | Netlify (`netlify.toml`, https://gridrune.netlify.app) und Cloudflare Workers (`wrangler.jsonc`) – beide bauen `dist` |
+| CI | GitHub Actions `.github/workflows/ci.yml`: `npm ci`, `npm test`, `npm run build` (Node 22) |
+
+### Verzeichnisse
+```
+src/
+  App.tsx            Bildschirm-Steuerung (Screen-Union), Spielstand, Cloud-Sync
+  game/              Spiellogik ohne UI (~60 Module): battle, ai, runner, runes, effects, arenas, campaign*,
+                     league/ladder, pvp/draft, raid, tower, quests, puzzles, forge, shop, inbox, sound, music …
+                     *Api.ts = Aufrufe der Server-Funktionen; supabaseBackend.ts = Client/Bilder-URL
+  screens/           Spieler-Bildschirme + 20 Admin-Reiter (Admin*.tsx)
+  components/        Karte, Kartenrückseite, Effekte, Belohnungsanzeige, Rangliste …
+  server/engine.ts   Einstieg der gebündelten Server-Regeln (dieselbe Logik wie im Client)
+public/server/       engine-<hash>.js (von den Edge Functions per jsDelivr geladen)
+supabase/
+  migrations/        001–034 (SQL)
+  functions/         account, adventure, community, events, game, inbox, maintenance, pvp, quests, raid,
+                     save-sync, sign-in, stats
+  content/           JSON-Kopien von Inhalten (Welten w03–w07, Raid 2, Turm-Etagen)
+scripts/             build-engine.mjs, set-engine.mjs, check-layout.cjs, render-icons.cjs, gen-stone-wall.py
+legacy-replit/       alte Replit-Fassung (nur Archiv)
+```
+
+### Wichtige Prinzipien
+- **Server ist maßgeblich** bei allem, was Belohnungen bringt: Der Client schickt ein Protokoll, die Edge Function
+  spielt das Duell mit derselben Engine nach (`verify.ts`) und bucht erst dann (Tickets in `game_tickets`).
+- **Inhalte sind Daten** (`content_docs`, je Sammlung ein Dokument pro Eintrag) und werden über das Admin-Dashboard
+  gepflegt; ohne Verbindung nutzt das Spiel die eingebauten Karten aus `src/game/cards.ts`.
+- **Gäste** speichern im Browser (localStorage); **angemeldete Spieler** in `player_saves` (Server-Funktion `save-sync`).
+- **Engine-Regel:** Alle Funktionen müssen auf dieselbe `engine-<hash>.js` zeigen – Ablauf im README
+  („Server-Funktionen veröffentlichen“), abgesichert durch `tests/engineBundle.test.ts`.
+
+---
+
+## 3. Spielmodi und Funktionen
+
+### Spielmodi
+| Modus | Kurzbeschreibung | Server |
+|---|---|---|
+| Tutorial | geführtes erstes Duell, Belohnung einmalig | `tutorial_rewards` |
+| Einfaches Spiel (Abenteuer) | Deck-Duell gegen KI (Leicht/Normal/Schwer, KI-Deck passt sich an), optional Lauf (Runner, 8 Tore) | `adventure` |
+| Kampagne | 7 Welten, 61 Missionen (Duell oder Lauf+Duell), 3 Sterne-Ziele, Bosse, Albtraum-Stufe | `game` / Tickets |
+| Turm der Prüfungen | 100 Etagen (Endboss Etage 100), Fortschritt ohne Überspringen, Belohnung je Etage einmal | `game` (`tower-*`), Migration 034 |
+| Rangliste / Collection League | Liga-Deck (Limits je Seltenheit), Fels-Feld, Best-of-3, Saison-Bestenliste, max. 3 gewertete Spiele/Gegner/24 h | `game`, `pvp` |
+| Online-Duell (PvP) | Einladungscode oder Zufallsgegner, Live-Züge, Draft-Modus | `pvp` (Realtime) |
+| Weltboss-Raid | gemeinsamer Boss, Phasen, Tagesangriffe, Belohnungen ins Postfach; aktuell „Zorn des Aschefürsten“ (24.11.–06.12.) | `raid` |
+| Puzzle-Events | Event „Mondfinsternis“ mit gestaffelten Aufgaben, Editionen | `events` |
+
+### Weitere Funktionen
+- Karten: 252 aktive Karten in der Datenbank, 6 Seltenheiten, 6 Klassen, Effekte (u. a. Dominanz, Standhaft,
+  Wirbelwind, Kettenübernahme), Editionen mit Rahmen, Kartendesign „Klar“ (weitere Designs für Admin).
+- Spielfeld: 4×4 oder „Kristall“ (4×5 ohne Ecken), Gelände (Wald, Lava, Eis, Schatten, Runenfeld, Schlachtfeld),
+  39 Arenen (21 aktiv, 15 nur Kampagne, 3 deaktiviert).
+- Runen (6 aktiv, z. B. Verdrehung, Glut, Fluch, Nachhall), Runensteine.
+- Sammlung, Deck-Editor (20 Karten + Rune), Shop (Booster, Skins, Münzen), Runenschmiede (Schmelzen, Veredeln,
+  Wunschkarte, Rahmen), Postfach, Login-Kalender, Tages-/Wochenquests, Erfolge, Titel, Avatare.
+- Community: Chat (allgemein/Clan, Melden, Blockieren, Wortfilter), Clans, Clan-Rangliste.
+- Konto: Anmeldung mit Spielername, Konto löschen, Datenschutz-Seite, Fehlersammlung (`client_errors`).
+- Ton & Musik: Effekt-Töne im Duell, generierte Menü-Musik, Regler „Töne an/aus“ und „Musik an/aus“.
+- Admin-Dashboard (nur Admin-Konto): Karten, Balancing, Lauf, Arenen, Spielfeld-Designer, Kartenstil, Kampagne,
+  Turm, Raids, Events, Runen, Shop, Quests, Postfach, Login-Kalender, Avatare, Community, Liga, Albtraum,
+  Statistik, Fehler.
+
+---
+
+## 4. Supabase-Stand (live, nur gelesen)
+
+- **Migrationen:** 36 Einträge in der Datenbank; deckt alle Repo-Dateien 001–034 ab (034 wurde live in drei
+  Teilen eingespielt: `tower_ticket_kind`, `tower`, `tower_content`).
+- **Tabellen (public, alle mit RLS):** 38, u. a. `content_docs` (543 Dokumente), `player_saves` (4), `profiles` (4),
+  `game_tickets` (188), `game_archive`, `content_backups` (3), `tower_progress`, `tower_rewards`, Raid-, Quest-,
+  Puzzle-, Community-, Liga- und Postfach-Tabellen.
+- **Inhalte:** cards 252 · arenas 39 · campaign_worlds 7 (alle veröffentlicht, w01–w07) · campaign_missions 61 ·
+  campaign_opponents 51 · tower_floors 100 · raids 2 · puzzles 1 · runes 6 · editions 7 · avatars 7 · designs 3 · settings 7.
+- **Edge Functions:** 14 aktiv – die 13 aus dem Repo plus `import-images` (alte Einmal-Funktion, nicht im Repo).
+- **Cron:** `gridrune-nightly-cleanup` (02:17 UTC täglich) und `gridrune-weekly-backup` (02:43 UTC montags) –
+  letzter Lauf 30.11. erfolgreich.
+- **Sicherheitshinweise (Supabase Advisor):**
+  - 10 Tabellen mit RLS ohne Policy (nur Info – gewollt, Zugriff ausschließlich über Server/Security-Definer).
+  - `name_available`, `report_client_error` für `anon` ausführbar, `pvp_ping` für angemeldete (vermutlich gewollt).
+  - „Leaked Password Protection“ in Auth ist ausgeschaltet (Einstellung im Supabase-Dashboard).
+
+---
+
+## 5. Offene Aufgaben und mögliche Fehler
+
+### Dokumentation (veraltet)
+- `README.md`, Abschnitt „Technik“: „Kein Backend“ und „40 Karten `cards.ts`“ stimmen nicht mehr.
+- `TESTING.md`: ist nicht chronologisch; der Block „Noch nicht getestet / offen“ steht doppelt und nennt
+  „Kein Ton, keine Musik“ (inzwischen vorhanden). Einträge für Turm, Feuer-Raid, Ton/Musik fehlen.
+- README „Turm der Prüfungen“ nennt noch „Phase 1: 10 Etagen“ – live sind 100 Etagen aktiv.
+
+### Arbeitsweise / Repo
+- **Zweig-Hinweis:** `CLAUDE.md` legt `claude/project-card-rush-dev-84c1jl` (+ `main` nachziehen) als Arbeitszweig fest;
+  diese Cloud-Sitzung wurde auf `claude/brave-brown-3cmec6` gestartet. Vor dem nächsten Push klären, wohin.
+- Repo-Klon ist flach (50 Commits); ältere Historie nur auf GitHub.
+- Zweites Repo `cards` ist die ältere Vorgängerfassung (Stand v1.10/1.11) und wird nicht weiterentwickelt.
+- Edge Function `import-images` liegt live, aber nicht im Repo – stilllegen oder dokumentieren.
+
+### Technisch
+- Haupt-Bundle 672 kB → Code-Splitting (z. B. Kampagne/Turm/Raid lazy laden) würde den Start beschleunigen.
+- Auth: Schutz vor geleakten Passwörtern aktivieren (Dashboard-Einstellung, kein Code).
+
+### Ungetestet laut TESTING.md
+- Echte Geräte (iPhone/iPad Safari): Wischgesten, PWA-Installation, Layout-Details.
+- Community-Chat live mit zwei Konten/Geräten; Konto löschen mit echtem Testkonto; Online-Duell auf zwei echten Geräten.
+- Echte Registrierung mit Bestätigungs-E-Mail.
+- Erfolge: Zählung aus echten Spielen in allen Modi.
+- Balance (KI-Stärke, Kartenwerte) laut BALANCING.md fortlaufend.
+
+### Inhalte / nächste Schritte (aus Verlauf abgeleitet)
+- Raid „Zorn des Aschefürsten“ endet am 06.12.2026 – nächster Raid planen.
+- Puzzle-Event „Mondfinsternis“ ist das einzige Event.
+- Turm, Ton/Musik: Rückmeldung vom echten Gerät steht aus.
+
+---
+
+## 6. Befehle
+
+```bash
+npm ci                 # Abhängigkeiten
+npm run dev            # Entwicklungsserver
+npm test               # 445 Tests
+npm run build          # Typprüfung + Build nach dist/
+npm run build:engine   # Server-Regeln neu bündeln (danach README-Ablauf befolgen)
+node scripts/check-layout.cjs   # Layout-Prüfung kleiner Handys (bei laufendem Vite auf Port 4196)
+```
