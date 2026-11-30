@@ -1,44 +1,76 @@
 # GridRune
 
-Ein mobiles Browserspiel für iPhone und iPad (Hochformat): Du **rennst** durch 8 Tore, **sammelst** 8 Karten und trittst dann in einem **4×4-Kartenduell** gegen den Computer an.
+Ein mobiles Browserspiel für iPhone und iPad (Hochformat): ein **taktisches Kartenduell** auf einem 4×4-Feld (oder
+dem Kristall-Feld) gegen den Computer oder echte Spieler – mit Sammlung, Deckbau, Runen, Kampagne, Turm, Weltboss-Raids
+und Events.
 
-> Stand: MVP 1.0, erster spielbarer Prototyp. Alle Namen, Karten und Grafiken sind eigene Platzhalter (Emoji + Farbverlauf).
+> Stand: 30.11.2026 – Web-Version mit Spielerkonten (Supabase). Aktueller Entwicklungsstand, Architektur und offene
+> Aufgaben: [PROJECT_STATUS.md](PROJECT_STATUS.md). Testprotokoll: [TESTING.md](TESTING.md). Balancing: [BALANCING.md](BALANCING.md).
 
 ---
 
 ## Für dich (ohne Programmierkenntnisse)
 
 ### Spielen
-1. Öffne auf dem iPhone/iPad den **Vorschau-Link**, den Claude dir im Chat geschickt hat, in **Safari**.
+1. Öffne das Spiel auf dem iPhone/iPad in **Safari** (Adresse siehe „Veröffentlichung im Web“ unten).
 2. Halte das Gerät **hochkant**.
-3. Tippe auf **▶ Spielen**.
+3. Melde dich an (Spielername + E-Mail) oder tippe **„Als Gast spielen“**.
 
-Tipp: In Safari über **Teilen → „Zum Home-Bildschirm“** bekommst du ein App-Symbol.
+Tipp: In Safari über **Teilen → „Zum Home-Bildschirm“** bekommst du ein App-Symbol (das Spiel ist eine PWA und startet
+nach dem ersten Besuch auch ohne Internet).
 
-### So funktioniert das Spiel
-- **Lauf (ca. 30 s):** Die Figur rennt von allein. **Wische** nach links/rechts oder tippe **◀ ▶**. In jedem der 8 Tore nimmst du die Karte auf deiner Spur. **Tor 1–7** zeigen Karten aus deinem **Deck**, das **Finaltor (Tor 8)** zeigt **3 neue Karten** – gewinnst du das Duell, gehört die gewählte dir. Oben im Himmel siehst du das **nächste Tor** groß mit allen Werten; die Karte deiner Spur ist weiß umrandet.
-  - Silberner Rahmen = Karte aus deinem Deck
-  - Goldener Rahmen mit **NEU** = Entdeckung aus dem restlichen Kartenpool
-  - **Stolpersteine:** Läufst du in einen Stein, ist die **nächste Karte** im Duell um 1 schwächer (alle vier Werte, mindestens 1). Du erkennst sie am roten „−1“.
-  - **⏩** = 3× schneller, **⏭ Überspringen** = sofort alle Tore auf der aktuellen Spur nehmen
-- **Münzwurf:** Vor jedem Duell wird eine Münze geworfen. Gewinnst du, wählst du, wer beginnt (Tipp: Wer die letzte Karte legt, hat oft einen Vorteil).
-- **Duell:** Tippe eine Handkarte an, dann ein freies Feld. Ist dein Wert auf der Seite zur gegnerischen Nachbarkarte **höher**, gehört sie dir. Nach 16 Zügen gewinnt, wer mehr Felder hat.
-- **Karten (Steampunk-Design ab v1.10):** Bronze-Rahmen mit Nieten, großes Bild, die vier Werte in Tintenklecksen. Oben links ein Zahnrad mit dem Klassensymbol (⚔️ Krieger, 🔮 Magier, 🌿 Natur, 🔥 Feuer, ❄️ Frost, 🌑 Schatten), oben rechts ein Edelstein für die Seltenheit (silber, grün, türkis, violett, gold, regenbogen), unten rechts das goldene Effekt-Symbol. Auf dem Spielfeld zeigt ein dünner **blauer** (deine Karte) oder **roter** Ring (Gegner) den Besitzer; **grüner Klecks** = verstärkt, **orange Zahl** = geschwächt, 🛡 = Schild. **Feldkarte antippen** = Details, **Handkarte gedrückt halten** = große Ansicht mit Pergament (Name, Effekt) und dem Edelstein unter dem Bild; Hand **seitlich wischen**.
-- **Arenen & Gelände:** Felder mit farbigem Rand sind Gelände (🌲 Wald, 🌋 Lava, ❄️ Eis, 🌑 Schatten). Gelände hilft nur Karten mit passendem Effekt.
-- **Schwächender Blick:** Liegen mehrere Gegner daneben, leuchten sie rot – tippe die Karte an, die −1 bekommen soll.
-- **Belohnung:** Sieg = 🪙 100 und die seltenste neue Entdeckung wird freigeschaltet. Unentschieden = 🪙 40. Niederlage = 🪙 15.
-- **Shop:** Mit Münzen kaufst du **Booster-Packs** (Abenteurer-Pack 🪙 150, Helden-Pack 🪙 400 mit garantierter epischer oder legendärer Karte) und **Skins** (Kartenfarbe im Duell, Figur im Lauf). Doppelte Karten aus Packs werden in Münzen umgetauscht.
-- **Karten:** 100 Karten in 6 Seltenheiten. Je seltener, desto stärker (Summe der vier Werte): gewöhnlich 13–16, ungewöhnlich 17–19, selten 20–22, episch 23–25, legendär 26–28, **mystisch 29–32** (sehr selten, Regenbogen-Rahmen).
+### So funktioniert das Duell
+- **Deck und Hand:** Jede Seite spielt mit ihrem 20er-Deck. Es wird gemischt, **5 Karten** sind auf der Hand, vor jedem
+  eigenen Zug wird nachgezogen. (Der frühere **Lauf** durch 8 Tore ist seit 07.11. in allen Modi abgeschaltet; der Code
+  bleibt für ein späteres Minispiel.)
+- **Münzwurf:** Vor dem Duell wird eine Münze geworfen. Gewinnst du, wählst du, wer beginnt.
+- **Legen und Erobern:** Handkarte antippen, dann ein freies Feld. Ist dein Wert auf der Seite zur gegnerischen
+  Nachbarkarte **höher**, gehört sie dir. Gelegte Karten werden kurz groß gezeigt und fliegen dann aufs Feld. Am Ende
+  gewinnt, wer mehr Felder hat.
+- **Spielfelder:** Quadrat 4×4 (16 Felder) oder **Kristall** (4×5 ohne Ecken). In der Rangliste blockiert ein **Fels** ein
+  Feld (kein Unentschieden).
+- **Gelände:** 🌲 Wald, 🌋 Lava, ❄️ Eis, 🌑 Schatten, ᚱ Runenfeld (gold), ⚔️ Schlachtfeld – passende Karten bekommen
+  höchstens +1.
+- **Fähigkeiten:** Klasseneffekte (z. B. Flammenherz, Frostpanzer, Schattenmantel, Wurzelkraft), dazu Dominanz,
+  Standhaft, Wirbelwind (Karte drehen) und Kettenübernahme (eroberte Karten greifen mit −1 weiter an).
+- **Runen:** einmal pro Duell im eigenen Zug vor dem Legen einsetzen (Runenleiste oben). Rune wählen unter
+  „Deck bearbeiten“ → „Rune“. Runen werden in der Kampagne freigespielt.
+- **Karten:** 6 Klassen (⚔️ Krieger, 🔮 Magier, 🌿 Natur, 🔥 Feuer, ❄️ Frost, 🌑 Schatten) und 6 Seltenheiten
+  (gewöhnlich 13–16, ungewöhnlich 17–19, selten 20–22, episch 23–25, legendär 26–28, **mystisch 29–32** – Summe der vier
+  Werte). Kartendesign „Klar“: Werte im Kreis oben links, Effekt oben rechts; legendäre und mystische Karten leuchten.
+  **Feldkarte antippen** = Details, **Handkarte gedrückt halten** = große Ansicht.
+- **Ton und Musik:** leise Klänge im Duell und mystische Musik im Menü, beides unter „Mehr“ abschaltbar (pro Gerät).
+
+### Spielmodi
+- **Tutorial:** geführtes erstes Duell mit einmaliger Belohnung.
+- **Einfaches Spiel:** gegen den Computer, Stufe Leicht / Normal / Schwer (der Computer bekommt ein passend starkes Deck).
+  Münzen für Sieg / Unentschieden / Niederlage: Leicht 30/10/5, Normal 65/25/12, Schwer 150/60/25.
+- **Kampagne:** 7 Welten (Flüsterwald, Glutgebirge, Frostweiten, Schattenreich, Runenturm, Schlachtfeld der Könige,
+  Gipfel der Weltenbosse) mit Missionen, Bossen, 3 Sternen je Mission und Albtraum-Stufe.
+- **Turm der Prüfungen:** 100 Etagen, eine nach der anderen; Belohnung je Etage einmal, Endboss auf Etage 100 (nur mit Konto).
+- **Rangliste:** eigenes Liga-Deck (20 Karten, max. 2 gleiche, max. 1 legendäre, 1 mystische, 4 epische), Best-of-3 mit
+  Fels, Saison-Bestenliste. Ein Sieg schenkt eine fehlende Karte (höchstens 3 pro Tag), sonst 50 Münzen.
+- **Online-Duell und Draft:** gegen echte Spieler per Code oder Zufallsgegner, der Server prüft jeden Zug.
+- **Weltboss-Raid:** alle Spieler kämpfen gemeinsam gegen einen Boss mit Phasen; Belohnungen kommen ins Postfach.
+- **Puzzle-Events:** Aufgaben erfüllen, Fragmente sammeln, besondere Karten-Editionen freischalten.
+
+### Rund ums Spiel
+- **Shop:** Booster-Packs (Abenteurer-Pack, Helden-Pack; Preise im Admin einstellbar), Skins, Gratis-Münzen alle 12 Std.,
+  Karten des Tages und Münzen gegen **Runensteine**.
+- **Runenschmiede:** doppelte Karten schmelzen, Essenzen veredeln, Wunschkarten, verpasste Editionen und Kartenrahmen schmieden.
+- **Erfolge:** Tages- und Wochenquests, Erfolge mit Stufen, Titel und Avatare; **Login-Kalender**; **Postfach** (Briefumschlag oben).
+- **Community** (nur mit Konto): Chat (allgemein und Clan), Clans, Clan-Rangliste; Melden und Blockieren.
 - **Sammlung / Deck bearbeiten:** Das Deck braucht genau 20 verschiedene Karten.
 
 ### Wichtig zum Spielstand
-Dein Fortschritt wird **nur in diesem Browser auf diesem Gerät** gespeichert (localStorage). Es gibt kein Konto. Das heißt:
-- iPhone und iPad haben **getrennte** Spielstände.
-- Wenn du in Safari die **Website-Daten löschst** oder im **privaten Modus** spielst, ist der Fortschritt weg.
+- **Mit Konto** liegt dein Spielstand auf dem Server und ist auf iPhone und iPad derselbe. Unter „Mehr → Konto“ kannst du
+  das Konto auch löschen.
+- **Als Gast** wird nur in diesem Browser gespeichert (localStorage). Website-Daten löschen oder privater Modus = Fortschritt weg.
+  Legst du später ein Konto an, werden höchstens 2000 Münzen und gewöhnliche/ungewöhnliche Karten übernommen.
 
 ### Kampagne
 
-Im Hauptmenü unter **🗺️ Kampagne**: Welten mit je 10 Missionen (Tutorial, normal, spezial, Elite, Boss), die nacheinander freigeschaltet werden. Jede Mission hat 3 Sterne-Ziele; der erste Stern ist immer der Sieg, alle weiteren brauchen ebenfalls einen Sieg. Erreichte Sterne gehen nie verloren. Vor dem Duell wählst du 8 Karten aus deinem Deck; bei Missionen mit Klassenregel füllen gewöhnliche Leihkarten fehlende Plätze. Belohnungen sind vorerst nur eine **Vorschau** – sie werden mit den Spielerkonten (Netlify + Supabase-Login) aktiviert. Der Kampagnen-Fortschritt wird bis dahin nur auf diesem Gerät gespeichert.
+Im Menü „Spielen“ unter **🗺️ Kampagne**: Welten mit je 10 Missionen (Tutorial, normal, spezial, Elite, Boss), die nacheinander freigeschaltet werden. Jede Mission hat 3 Sterne-Ziele; der erste Stern ist immer der Sieg, alle weiteren brauchen ebenfalls einen Sieg. Erreichte Sterne gehen nie verloren. Gespielt wird mit deinem Deck; bei Missionen mit Klassenregel zählen nur die erlaubten Karten, gewöhnliche Leihkarten füllen auf. Mit Konto prüft der Server jede Mission und zahlt die Belohnungen genau einmal; als Gast bleibt der Fortschritt auf dem Gerät.
 
 **Kampagnen-Editor (Admin):** Reiter „Kampagnen-Editor“ in der Kartenverwaltung.
 - *Welten:* Name, Beschreibung, Kachel- und Kartenbild, Reihenfolge, Status (Entwurf/veröffentlicht/deaktiviert), Freischaltung (nach Welt X und/oder N Sternen), Sterne-Meilensteine.
@@ -49,19 +81,19 @@ Im Hauptmenü unter **🗺️ Kampagne**: Welten mit je 10 Missionen (Tutorial, 
 
 Empfohlene Bildgrößen: Weltkarte und Boss-Hintergrund 1290 × 2796 px, Welt-Kachel 1200 × 675 px, Missions-Icon und Gegner-Avatar 512 × 512 px, Boss-Porträt 1024 × 1365 px (JPEG/WebP, am besten unter 2 MB).
 
-### Runen und neue Fähigkeiten (Test)
+### Runen und Fähigkeiten
 
-Freigabe im Admin-Reiter **Runen**: „Aus“, „Nur Admin (Test)“ oder „Alle Spieler“ – getrennt für Runen und für die Fähigkeiten Wirbelwind/Kettenübernahme. Bis zur Freigabe spielen Spieler unverändert.
-- **Runen:** Unter „Deck bearbeiten“ → „Rune“ wählen (wer Runen besitzt, spielt immer mit einer; ohne Rune im Besitz ohne). Seltenheit der Runen: selten, episch, legendär, mystisch (nur Optik). Im Duell einmal im eigenen Zug vor dem Legen einsetzen (Runenleiste oben, antippen → Aktivieren → Ziel wählen → ✓). Die Rune bleibt in der Sammlung. Grundrunen werden in der Kampagne freigespielt (Waldpfad → Verdrehung, Waldhüter → Glut, Alte Ruinen → Fluch, Herz des Waldes → Nachhall); weitere Runen ebenfalls über die Kampagne. Liga: nur freigespielte Grundrunen. Nachhall: die gewählte Karte greift erneut an, höchstens 1 Übernahme (bei mehreren wählst du), nie eine Kettenreaktion, erst ab der Spielmitte (8 Karten auf dem Feld). In der Liga: nur Grundrunen, der Gegner bekommt pro Match eine Grundrune.
+Freigabe im Admin-Reiter **Runen**: „Aus“, „Nur Admin (Test)“ oder „Alle Spieler“ – getrennt für Runen und für die Fähigkeiten Wirbelwind/Kettenübernahme. **Aktuell sind beide für alle Spieler freigegeben.**
+- **Runen:** Unter „Deck bearbeiten“ → „Rune“ wählen (wer Runen besitzt, spielt immer mit einer; ohne Rune im Besitz ohne). Seltenheit der Runen: selten, episch, legendär, mystisch (nur Optik). Im Duell einmal im eigenen Zug vor dem Legen einsetzen (Runenleiste oben, antippen → Aktivieren → Ziel wählen → ✓). Die Rune bleibt in der Sammlung. Verdrehung und die Rune der Hand haben alle von Anfang an; weitere Runen gibt es auf Level 5 und 10 der Kampagnen-Welten (Wald: Rune des Waldes, Nachhall; Glutgebirge: Glut, Fluch …). Die Verteilung steht in den Runen-Einträgen der Datenbank (Admin → Runen). Liga: nur freigespielte Grundrunen. Nachhall: die gewählte Karte greift erneut an, höchstens 1 Übernahme (bei mehreren wählst du), nie eine Kettenreaktion, erst ab der Spielmitte (8 Karten auf dem Feld). In der Liga: nur Grundrunen, der Gegner bekommt pro Match eine Grundrune.
 - **Wirbelwind:** Karte wählen, Feld antippen, mit ↺ ↻ drehen, „Legen“.
 - **Kettenübernahme:** eroberte Karten greifen weiter an (Stufen im Admin einstellbar).
 - **Spielprotokoll:** 📜 in der Runenleiste.
 
-### Collection League (Testmodus)
-Im Hauptmenü **🏆 Collection League**: Liga-Deck bauen (20 Karten, max. 2 gleiche, max. 1 legendäre, 1 mystische, 4 epische), dann ein Match gegen den Computer: Lauf mit je 2 Deckkarten + 1 neutraler Entdeckung pro Tor, danach 2 Runden mit getauschtem Start, bei 1:1 ein Entscheidungsduell. In jedem Duell blockiert ein **Fels** ein Feld (fair, kein Unentschieden). Testmodus: keine Belohnung, keine Wertung. Hintergründe: [BALANCING.md](BALANCING.md).
+### Rangliste (Collection League)
+Liga-Deck bauen (20 Karten, max. 2 gleiche, max. 1 legendäre, 1 mystische, 4 epische), dann ein Match: 2 Runden mit getauschtem Start, bei 1:1 ein Entscheidungsduell. In jedem Duell blockiert ein **Fels** ein Feld (fair, kein Unentschieden). Der Computer spiegelt die Seltenheiten deines Liga-Decks; Stufen und Saison-Belohnungen der Rangliste sind Einstellungen in der Datenbank (`settings/ladder`). Mit Konto prüft der Server jedes Match; ein Sieg schenkt eine fehlende Karte (höchstens 3 neue Karten pro Tag, Computer- und Online-Siege zusammen), sonst 50 Münzen. Gegen denselben Online-Gegner zählen höchstens 3 Spiele in 24 Stunden. Gäste spielen ohne Belohnung. Hintergründe: [BALANCING.md](BALANCING.md).
 
 ### Karten verwalten (Admin-Dashboard)
-Im Hauptmenü erscheint für dich (Besitzer der Spielseite) der Knopf **🛠️ Kartenverwaltung**. Normale Spieler sehen ihn nicht.
+Für Admin-Konten erscheint der Knopf **🛠️ Kartenverwaltung** (Reiter: Karten, Balancing, Lauf, Arenen, Spielfeld-Designer, Kartendesign, Kampagnen-Editor, Turm, Runen, Raids, Erfolge, Puzzle-Events, Avatare, Shop, Community, Postfach, Login-Kalender, Statistik, Fehler). Normale Spieler sehen ihn nicht.
 
 **Neue Karte anlegen**
 1. **＋ Neue Karte** tippen. Die Karten-ID (k001, k002 …) wird automatisch vergeben.
@@ -75,7 +107,7 @@ Im Hauptmenü erscheint für dich (Besitzer der Spielseite) der Knopf **🛠️ 
 
 **Balancing (Reiter „Balancing“)**: Übersicht aller Karten mit Gesamtpunktzahl Σ, sortierbar nach Stärke, Seltenheit oder Abweichung. ⚠️ markiert Karten, die 3+ Punkte stärker/schwächer sind als der Schnitt ihrer Seltenheit. Mit **⏸ Aus dem Spiel nehmen** pausierst du eine Karte, ohne sie zu löschen.
 
-**Lauf (Reiter „Lauf“)**: Wie oft jede Seltenheit im Finaltor erscheint (Gewichte + Prozentanzeige, „Standardwerte“ setzt alles zurück). Pro Karte stellst du im Editor ein, ob sie im Lauf erscheinen darf und ob sie **nur durch Belohnung** (nicht in Booster-Packs) zu bekommen ist.
+**Lauf (Reiter „Lauf“, derzeit ohne Wirkung, weil der Lauf abgeschaltet ist)**: Wie oft jede Seltenheit im Finaltor erscheint (Gewichte + Prozentanzeige, „Standardwerte“ setzt alles zurück). Pro Karte stellst du im Editor ein, ob sie im Lauf erscheinen darf und ob sie **nur durch Belohnung** (nicht in Booster-Packs) zu bekommen ist.
 
 **Arenen (Reiter „Arenen“)**: Vorlagen mit 16 Feldern. Gelände wählen und Felder antippen. „Rangliste“ geht nur, wenn die Arena fair ist (spiegelgleich, kein Gelände nur einmal, höchstens 8 Geländefelder). Abenteuer-Duelle nutzen eine zufällige aktive Arena, Liga-Runden eine Ranglisten-Arena – für beide Spieler dieselbe. Die 6 Standard-Arenen kannst du ändern oder deaktivieren; „↺ Standard wiederherstellen“ macht das rückgängig.
 
@@ -92,7 +124,7 @@ Das Originalbild wird nie verändert; gespeichert werden Ausschnitt und Einstell
 - Aktive Karten erscheinen beim nächsten Öffnen des Hauptmenüs im Spiel – ohne Programmieren.
 - Das Spiel braucht mindestens **30 aktive Karten**, sonst nutzt es die 100 eingebauten Karten.
 - Deaktivierte Karten verschwinden aus Toren, Packs und Decks; Spieler, die sie besitzen, behalten sie für den Fall, dass du sie wieder aktivierst.
-- Admin ist, wer auf claude.ai **Besitzer** oder **Editor** der Spielseite ist. Andere bekommen Admin-Rechte über das Teilen-Menü der Seite (Rolle „Editor“). Spieler sollten höchstens „Viewer“ sein.
+- Admin ist, wessen Konto in der Supabase-Tabelle `admins` steht (die Datenbank prüft jede Änderung selbst). Weitere Admins trägt ein Entwickler dort ein.
 
 ### Feedback geben
 Schreib Claude einfach im Chat, was dir gefällt oder was anders sein soll, zum Beispiel: „Der Lauf ist zu langsam“ oder „Ich möchte mehr legendäre Karten“. Screenshots helfen.
@@ -101,32 +133,53 @@ Schreib Claude einfach im Chat, was dir gefällt oder was anders sein soll, zum 
 
 ## Technik (für Entwickler)
 
-- TypeScript, React 18, Vite 6, Vitest. Kein Backend.
-- Spiellogik ohne UI in `src/game/` (Kampfregeln `battle.ts`, Computergegner `ai.ts`, Runner `runner.ts`, Speichern `storage.ts`, Belohnungen `rewards.ts`, Shop `shop.ts`, Skins `skins.ts`, 40 Karten `cards.ts`).
-- Bildschirme in `src/screens/`, der Runner zeichnet per Canvas (Pseudo-3D). Animationshelfer (Partikel, Konfetti, hochzählende Zahlen) in `src/components/Effects.tsx`.
-- Karten sind hochkant im Format 3:4. Für ein echtes Kartenbild bei der Karte in `src/game/cards.ts` das Feld `image` setzen (URL oder data-URI); das Bild ersetzt dann das Emoji.
+- TypeScript 5.6, React 18, Vite 6, Vitest 2; Backend: **Supabase** (Postgres mit RLS, Auth, Storage, Realtime, Edge Functions, `pg_cron`).
+- Spiellogik ohne UI in `src/game/` (u. a. Kampfregeln `battle.ts`, Effekte `effects.ts`, Computergegner `ai.ts`, Runen
+  `runes.ts`, Arenen `arenas.ts`, Kampagne `campaign*.ts`, Turm `tower.ts`, Rangliste `league.ts`/`ladder.ts`, Online
+  `pvp.ts`/`draft.ts`, Raid `raid.ts`, Quests `quests.ts`, Events `puzzles.ts`, Schmiede `forge.ts`, Shop `shop.ts`,
+  Ton `sound.ts`/`music.ts`, eingebaute Karten `cards.ts`). Aufrufe der Server-Funktionen in `src/game/*Api.ts`,
+  Server-Prüfung (Nachspielen der Duelle) in `src/game/verify.ts`.
+- Bildschirme in `src/screens/` (Admin-Reiter `Admin*.tsx`, die Kartenverwaltung wird erst beim Öffnen geladen),
+  Bausteine in `src/components/`. Der alte Runner (Canvas, Pseudo-3D) liegt noch in `src/screens/Runner.tsx`.
+- Server-Regeln: `src/server/engine.ts` → gebündelt nach `public/server/engine-<hash>.js` (siehe unten).
+- Datenbank: `supabase/migrations/` (001–034), Server-Funktionen: `supabase/functions/` (account, adventure, community,
+  events, game, inbox, maintenance, pvp, quests, raid, save-sync, sign-in, stats), Inhaltskopien: `supabase/content/`.
+- Karten sind hochkant im Format 3:4.
 
 ```bash
-npm install
+npm ci
 npm run dev           # Entwicklungsserver
-npm test              # automatische Tests
-npm run build         # normaler Build nach dist/
-npm run build:single  # alles in EINER HTML-Datei (dist-single/index.html) für die gehostete Vorschau
+npm test              # automatische Tests (Stand 30.11.: 445 Tests in 42 Dateien)
+npm run typecheck     # nur Typprüfung
+npm run build         # Typprüfung + Build nach dist/
+npm run build:engine  # Server-Regeln neu bündeln
+npm run build:single  # alles in EINER HTML-Datei (dist-single/index.html)
 ```
 
-Bei jedem Push laufen Typprüfung, Tests und Build automatisch über GitHub Actions (`.github/workflows/ci.yml`).
+Bei jedem Push laufen Tests und Build automatisch über GitHub Actions (`.github/workflows/ci.yml`).
 
-### Kartendatenbank
-- Die Karten liegen in der Datenbank der claude.ai-Spielseite (`db`-Capability, Sammlung `cards`, ein Dokument pro Karte), Bilder im Asset-Speicher der Seite (`assets`), Admin-Prüfung über `user.canEdit()`.
-- Zugriffsregel beim Veröffentlichen: `db: { rules: [{ path: "", read: "view", write: "admin" }] }` – lesen dürfen alle Besucher, schreiben nur Besitzer/Editoren; den Asset-Speicher bekommen ohnehin nur Editoren. Die Prüfung macht der Server, nicht das Spiel.
-- Code: `src/game/catalog.ts` (Datenprüfung, IDs, Umwandlung, Deck-Reparatur), `src/game/cardStore.ts` (Plattform-Anbindung, Bild-Zuschnitt), `src/screens/Admin.tsx` (Dashboard).
-- Ohne Plattform (lokal, `npm run dev`) gibt es keine Datenbank; das Spiel nutzt dann die eingebauten Karten aus `src/game/cards.ts`.
+### Inhalte und Kartendatenbank
+- Alle Spielinhalte (Karten, Arenen, Designs, Runen, Kampagne, Turm, Raids, Events, Avatare, Einstellungen) liegen in
+  Supabase in der Tabelle `content_docs` (Sammlung + ein Dokument pro Eintrag), Bilder im Speicher `game-images`.
+  Lesen dürfen alle, schreiben nur Konten aus `admins` (die Datenbank prüft das per RLS).
+- Code: `src/game/catalog.ts` (Datenprüfung, IDs, Umwandlung, Deck-Reparatur), `src/game/cardStore.ts` (Anbindung,
+  Bild-Zuschnitt), `src/game/supabaseBackend.ts` (Client, Admin-Prüfung), `src/screens/Admin.tsx` (Dashboard).
+- Sind weniger als 30 aktive Karten vorhanden oder gibt es keine Verbindung (z. B. lokal mit `npm run dev` offline),
+  nutzt das Spiel die eingebauten Karten aus `src/game/cards.ts`.
+- Spielstände: Gäste im Browser (localStorage), Konten in `player_saves` über die Server-Funktion `save-sync`.
+  Belohnungen bucht nur der Server, nachdem er das Duell nachgespielt hat (Belege in `game_tickets`).
 
 Was getestet ist und was noch offen ist, steht in [TESTING.md](TESTING.md).
 
-## Veröffentlichung im Web (Netlify)
+## Veröffentlichung im Web
 
-Das Spiel läuft unter **https://gridrune.netlify.app**. Netlify baut es bei jedem Hochladen in den Zweig `claude/project-card-rush-dev-84c1jl` automatisch neu (`npm run build`, Ordner `dist`, siehe `netlify.toml`). Diese Version liest Karten, Designs, Runen und Kampagnen-Inhalte aus Supabase (Tabelle `content_docs`, Bilder im Speicher `game-images`); ohne Verbindung spielt sie mit den eingebauten Karten. Der Fortschritt liegt vorerst nur im Browser (Spielerkonten folgen).
+Seit 31.10.2026 läuft das Spiel auf **Cloudflare** (Workers mit statischen Dateien, `wrangler.jsonc`): gebaut wird der
+Zweig `claude/project-card-rush-dev-84c1jl` (`npm run build`, dann `npx wrangler deploy`, Ordner `dist`). Adresse laut
+Umzugsprotokoll: https://gridrune.d-reich91.workers.dev (im Code als Rückfall-Adresse für Anmelde-Links:
+`gridrune.pages.dev`). Die Supabase-Anmeldung (Site URL/Redirect) zeigt auf die Cloudflare-Adresse.
+
+**Netlify** (https://gridrune.netlify.app, `netlify.toml`) ist stillgelegt (keine Credits mehr) und zeigt einen alten Stand –
+nicht mehr benutzen.
 
 ## Server-Funktionen veröffentlichen (Spielregeln)
 
@@ -141,12 +194,14 @@ Die Server-Funktionen (`supabase/functions/*`) laden die Spielregeln als eine ge
 ## Turm der Prüfungen
 
 Ein dauerhafter Einzelspieler-Modus (Menü „Spielen“ → „Turm der Prüfungen“, nur mit Konto). Die Etagen sind Inhalte
-(`content_docs` Sammlung `tower_floors`, Admin-Reiter „Turm“); Phase 1: 10 Etagen „Die Erwachenden Hallen“
-(Kopie: `supabase/content/turm-t001-t010.json`). Jede Etage ist ein Duell mit dem eigenen Deck. Die Server-Funktion
+(`content_docs` Sammlung `tower_floors`, Admin-Reiter „Turm“). **Live: 100 Etagen** in Abschnitten (u. a. „Die
+Erwachenden Hallen“ 1–10, „Die Hallen der Elemente“ 11–20; Etage 50 und 100 mit legendärer Karte, Endboss auf Etage 100
+nur mit mystischen Karten). Jede Etage hat eine Gegner-Karte (Bild und Name) und eine im Admin wählbare Arena. Kopien der
+Daten: `supabase/content/turm-*.json`. Jede Etage ist ein Duell mit dem eigenen Deck. Die Server-Funktion
 `game` (`tower-start`, `tower-finish`) spielt den Kampf nach; erst dann setzt `tower_finish` den Fortschritt
 (`tower_progress`, keine Etage wird übersprungen) und zahlt die Belohnung genau einmal pro Konto und Etage
-(`tower_rewards`). Admin: Testmodus (alles offen, nichts gespeichert) und eigenen Fortschritt zurücksetzen
-(`tower-reset`, nur das eigene Konto). Migration 034.
+(`tower_rewards`). Admin: Testmodus (alles offen, nichts gespeichert), Abschnitt auf einmal veröffentlichen und eigenen
+Fortschritt zurücksetzen (`tower-reset`, nur das eigene Konto). Migration 034.
 
 ## Layout-Prüfung für kleine Handys
 

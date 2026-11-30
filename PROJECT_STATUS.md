@@ -26,7 +26,7 @@ Letzter Commit: `5331897` „Töne ohne Glocken: Stein, Wind und Hauch statt Tel
 | Frontend | TypeScript 5.6, React 18, Vite 6, eigene CSS (`src/styles.css`), PWA (`public/sw.js`, Manifest) |
 | Tests | Vitest 2 (`tests/*.test.ts`), Fake-DB `tests/fakeDb.ts`, Fixture `tests/fixtures/content-sample.json` |
 | Backend | Supabase (Projekt `bhnqniqgxmkshicdkrmm`, EU): Postgres + RLS, Auth, Storage `game-images`, Realtime (Chat, PvP), Edge Functions (Deno), `pg_cron` |
-| Hosting | Netlify (`netlify.toml`, https://gridrune.netlify.app) und Cloudflare Workers (`wrangler.jsonc`) – beide bauen `dist` |
+| Hosting | **Cloudflare Workers** (`wrangler.jsonc`, seit 31.10.2026; laut Protokoll https://gridrune.d-reich91.workers.dev). Netlify (`netlify.toml`) ist stillgelegt und zeigt einen alten Stand |
 | CI | GitHub Actions `.github/workflows/ci.yml`: `npm ci`, `npm test`, `npm run build` (Node 22) |
 
 ### Verzeichnisse
@@ -112,11 +112,11 @@ legacy-replit/       alte Replit-Fassung (nur Archiv)
 
 ## 5. Offene Aufgaben und mögliche Fehler
 
-### Dokumentation (veraltet)
-- `README.md`, Abschnitt „Technik“: „Kein Backend“ und „40 Karten `cards.ts`“ stimmen nicht mehr.
-- `TESTING.md`: ist nicht chronologisch; der Block „Noch nicht getestet / offen“ steht doppelt und nennt
-  „Kein Ton, keine Musik“ (inzwischen vorhanden). Einträge für Turm, Feuer-Raid, Ton/Musik fehlen.
-- README „Turm der Prüfungen“ nennt noch „Phase 1: 10 Etagen“ – live sind 100 Etagen aktiv.
+### Dokumentation
+- README und TESTING.md am 30.11. auf den aktuellen Stand gebracht (Spielmodi, Cloudflare statt Netlify, Lauf abgeschaltet,
+  Technik/Supabase, Turm mit 100 Etagen; TESTING.md mit Gesamtstand und Einträgen 13.–25.11.).
+- Live-Adresse unklar dokumentiert: Protokoll nennt `gridrune.d-reich91.workers.dev`, der Code als Rückfall
+  `gridrune.pages.dev`; aus dieser Umgebung beide nicht erreichbar → vom Besitzer bestätigen lassen.
 
 ### Arbeitsweise / Repo
 - **Zweig-Hinweis:** `CLAUDE.md` legt `claude/project-card-rush-dev-84c1jl` (+ `main` nachziehen) als Arbeitszweig fest;

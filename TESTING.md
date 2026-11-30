@@ -1,5 +1,96 @@
 # Testprotokoll
 
+> **Aufbau:** Oben steht der aktuelle Gesamtstand, darunter die Einträge der einzelnen Änderungen. Die Einträge sind
+> historisch gewachsen und **nicht streng nach Datum sortiert** (10.11.–09.11. oben, MVP 1.0 bis v1.36 und spätere
+> Einträge weiter unten). Angaben in älteren Einträgen (Testzahlen, Engine-Stände, „noch offen“) gelten für ihren Zeitpunkt.
+
+## Aktueller Stand (30.11.2026)
+
+- **Automatische Tests:** `npm test` – **445 Tests in 42 Dateien, alle bestanden** (ca. 17 s; die Fairness-Simulation in
+  `tests/arenas.test.ts` braucht allein ca. 10 s).
+- **Build:** `npm run build` (Typprüfung + Vite) erfolgreich. Hinweis von Vite: Hauptdatei `index-*.js` 672 kB
+  (216 kB gzip) über der Warnschwelle von 500 kB.
+- **Server-Regeln:** `public/server/engine-003a5fa9ef2b.js` entspricht dem aktuellen Quellcode (Hash neu berechnet und
+  verglichen). Alle Server-Funktionen laden sie vom Commit `539798f`; `tests/engineBundle.test.ts` grün.
+- **Datenbank (nur gelesen):** alle Migrationen 001–034 eingespielt; Cron-Jobs nächtliches Aufräumen und wöchentliche
+  Sicherung liefen am 30.11. erfolgreich. Supabase-Sicherheitsprüfung: nichts Kritisches; empfohlen: Schutz vor geleakten
+  Passwörtern in Auth einschalten.
+
+### Noch nicht getestet / offen (aktuell)
+- Echte Geräte (iPhone/iPad, Safari): Wischgesten, PWA-Installation, Turm, Ton und Musik, neue Symbole; vieles ist nur
+  im Browser in Handy-Größe geprüft. Teilweise vom Spieler bestätigt (z. B. KI-Deck/Münzen, Streifen unten am iPhone).
+- Community-Chat live zwischen zwei Konten/Geräten; Online-Duell und Draft auf zwei echten Geräten.
+- Konto löschen mit einem echten Testkonto; echte Registrierung mit Bestätigungs-E-Mail.
+- Erfolge: Zählung aus echten gespielten Spielen in allen Modi.
+- Balance (Kartenwerte, KI-Stärke, Turm-Etagen 21–100, Raid-Bossdecks) – fortlaufend, siehe BALANCING.md.
+- Live-Adresse auf Cloudflare aus dieser Entwicklungsumgebung nicht erreichbar (Netzwerkregel) – nach Änderungen auf
+  dem Gerät prüfen.
+
+## Ton und Musik (25.11.)
+
+- Leise, im Browser erzeugte Klänge (keine Sounddateien) für Tippen, Karte legen, Erobern, Rune, Sieg/Remis/Niederlage und
+  Belohnungen; Regler „Töne an/aus“ unter „Mehr“ (pro Gerät). Klangbild zweimal überarbeitet: jetzt Stein, Wind und Hauch
+  statt Glocken (Karte legen = Runenstein, Erobern = aufsteigender Windhauch, Rune = Anschwellen über tiefem Brummen).
+- Menü-Musik (`src/game/music.ts`): Klangteppich mit langsamen Moll-Akkorden, nur im Startbildschirm/Menü, nie im Duell,
+  pausiert im Hintergrund; Regler „Musik an/aus“ (pro Gerät).
+- Automatisch: `tests/sound.test.ts` – Töne lassen sich aus- und einschalten und brechen ohne Audio nie das Spiel.
+- Nicht geprüft: Klang auf echtem iPhone/iPad (Lautstärke, Stummschalter, Start nach erster Berührung).
+
+## Raid-Bedienung, Nachhall-Markierung, Runenfeld gold (24.11.)
+
+- Startseite: Raid-Kachel unter dem Event (Lebenspunkte, Phase, Angriffe heute, direkt zum Kampf).
+- Raid: „Deck ändern“ und „Rune ändern“ direkt in der Deck-Ansicht, „Zurück“ führt wieder zum Raid.
+- Rune des Nachhalls: eigene Karte gold, mögliche Ziele rot mit Hinweis.
+- Runenfeld in Gold statt Hellblau (vom Eisfeld unterscheidbar); Boss-Auftritt: Text bleibt auf schmalen Handys im Bild.
+- Nur Oberfläche; keine neuen automatischen Tests. Nicht auf echtem Gerät geprüft.
+
+## Feuer-Raid „Zorn des Aschefürsten“ (23.11.)
+
+- Zweiter Raid (raid02) als Inhalt angelegt (Kopie: `supabase/content/raid02-feuer.json`), veröffentlicht und gestartet;
+  läuft 24.11.–06.12.2026. Regeln und Server unverändert (siehe Raid-Einträge vom 03.11.).
+
+## Turm der Prüfungen (22.–24.11.)
+
+- Neuer Modus mit Konto: Etagen als Inhalte (`tower_floors`), Kampf über die Server-Funktion `game`
+  (`tower-status/-start/-finish/-reset`), Migration 034 (`tower_progress`, `tower_rewards`, Ticket-Art „tower“; live in
+  drei Teilen eingespielt). Etagen 1–10, 11–20 und 21–100 nacheinander veröffentlicht; jede Etage mit Gegner-Karte und
+  wählbarer Arena; Endboss Etage 100 nur mit mystischen Karten.
+- Automatisch: `tests/tower.test.ts` (6: Etagen lesen/abweisen, nur veröffentlichte, nichts überspringen,
+  Fortschrittsanzeige, ein Ziel „gewinnen“, Speichern/Lesen) und `tests/towerServer.test.ts` (5: nicht überspringen,
+  Entwürfe nur im Admin-Test, nur ein nachgespielter Sieg zahlt, Testläufe zahlen nie, Rune-Einsätze zählen für Erfolge,
+  Karten-Belohnung Etage 50/100, gefälschtes Protokoll abgelehnt).
+- Datenbank live: 100 aktive Etagen, Fortschritt und Belohnungen werden geschrieben (Tabellen gefüllt).
+- Erfolge: Rune-Einsätze zählen jetzt auch in Kampagne, Turm und Online-Duellen (Engine neu, alle Funktionen umgestellt).
+- Nicht geprüft: Balance der Etagen 21–100, echtes Gerät.
+
+## Inhalte und Admin (17.–19.11.)
+
+- Kampagnen-Welten Frostweiten (w03), Schattenreich (w04), Runenturm (w05), Schlachtfeld der Könige (w06), Gipfel der
+  Weltenbosse (w07) angelegt (Kopien in `supabase/content/`); live sind alle 7 Welten veröffentlicht.
+- Kampagne: alte Lauf-Ziele ersetzt (neue Ziel-Ids, verdiente Sterne bleiben), Glutgebirge-Ziele nachgeschärft.
+- Admin Arenen: Reihenfolge per Ziehen, unbenutzte Arenen löschen, Nutzung je Arena – `tests/arenaList.test.ts` (3).
+- Kartenrückseite beim Pack-Öffnen mit GridRune-Logo; Markierungen in der unteren Leiste (Shop-Punkt, Chat-Zähler) –
+  `tests/chatSeen.test.ts` (4).
+
+## Sicherheit und Stabilität, Stufen 1–3 (17.11.)
+
+- Stufe 1: nie abgeschicktes Ranglisten-Match zählt als Niederlage; Gast → Konto übernimmt höchstens 2000 Münzen und
+  gewöhnliche/ungewöhnliche Karten; alle Funktionen auf dieselbe Engine (`scripts/set-engine.mjs`).
+- Stufe 2: Rangliste höchstens 3 neue Karten pro Tag, Online-Ranglistensieg mit Karte, Absturz-Auffangseite,
+  Fehlersammlung ohne persönliche Daten (Admin-Reiter „Fehler“), Kartenverwaltung wird erst beim Öffnen geladen,
+  Funktionen merken Inhalte 30 s, `scripts/check-layout.cjs`.
+- Stufe 3: Saison-Bestenliste, Limit 3 gewertete Spiele pro Online-Gegner in 24 h, nächtliches Aufräumen mit Archiv,
+  wöchentliche Inhalts-Sicherung (Migration 031); alte Tabellen gesichert und entfernt (032), unbenutzte Bilder gelöscht (033).
+- Automatisch: `tests/engineBundle.test.ts` (4), `tests/ladder.test.ts` (u. a. Tageslimit, Online-Ranglistensieg),
+  `tests/errorReport.test.ts` (1). Live: Cron-Jobs laufen (30.11. geprüft).
+
+## Kleinere Änderungen (13.–15.11.)
+
+- Gelegte Karten werden kurz groß gezeigt und fliegen in einem Bogen aufs Feld (bei weniger Bewegung keine Animation).
+- Puzzle-Editionen bringen ihre Karte mit (fehlende Karte kommt in die Sammlung); Band „EVENT“ auf Event-Editionen.
+- Deck bearbeiten: Lupe/langes Drücken zeigt die Karte groß; Tutorial markiert die vorgegebene Karte und das Zielfeld.
+- Admin: Bildausschnitt-Fenster auf kleinen iPhones bedienbar; Reiterleiste bleibt sichtbar.
+
 ## Puzzle-Events: Stufen (10.11.)
 
 - Ein Event kann mehrere Stufen haben; jede Stufe ist eine eigene Karte (Edition) mit eigenem Puzzle. Fragmente gehen
@@ -646,7 +737,9 @@ Sicherung vor dem Umbau: Stand v1.3 = Commit `2ab6b82` (auf GitHub) und Version 
 In iPhone-Größe (390×844 und 375×667) und iPad-Größe (820×1180) mit Touch-Emulation:
 Hauptmenü → Sammlung → Deck → Lauf (Spurwechsel, schneller Modus, Überspringen) → vollständiges Duell mit 16 Zügen → Ergebnisbildschirm → Neuladen der Seite (Münzen und Statistik bleiben erhalten) → Aufgeben im Duell. Keine JavaScript-Fehler.
 
-## Noch nicht getestet / offen
+## Noch nicht getestet / offen (Stand MVP 1.0 – historisch)
+> Überholt: Ton/Musik gibt es seit 25.11., Konten und geräteübergreifende Speicherung seit der Web-Version. Aktuelle offene Punkte stehen oben unter „Aktueller Stand“.
+
 - **Nicht auf echtem iPhone/iPad in Safari getestet.** Die Tests liefen in Chromium mit simulierter Bildschirmgröße. Bitte auf deinen Geräten prüfen.
 - Wischgesten wurden nur über die Buttons ◀ ▶ automatisiert getestet, Wischen per Finger noch nicht auf einem echten Gerät.
 - Kein Ton, keine Musik.
