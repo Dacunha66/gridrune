@@ -40,8 +40,9 @@ nach dem ersten Besuch auch ohne Internet).
   Werte). Kartendesign „Klar“: Werte im Kreis oben links, Effekt oben rechts; legendäre und mystische Karten leuchten.
   **Feldkarte antippen** = Details, **Handkarte gedrückt halten** = große Ansicht.
 - **Ton und Musik:** leise Klänge im Duell und mystische Musik im Menü, beides unter „Mehr“ abschaltbar (pro Gerät).
-- **Heller Modus:** unter „Mehr“ → „Heller Modus“ (pro Gerät, Standard dunkel): helle Umgebung, das Spielfeld bleibt dunkel.
-  Auch per Link: `…/?hell` (ein) bzw. `…/?hell=aus`.
+- **Hell/Dunkel:** unter „Mehr“ → „Darstellung“: **Automatisch** (Standard, folgt der Hell/Dunkel-Einstellung des
+  Handys und wechselt mit ihr), **Hell** oder **Dunkel** (pro Gerät). Im hellen Modus bleibt das Spielfeld dunkel.
+  Auch per Link: `…/?hell`, `…/?hell=aus`, `…/?hell=auto`.
 
 ### Spielmodi
 - **Tutorial:** geführtes erstes Duell mit einmaliger Belohnung.

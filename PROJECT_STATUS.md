@@ -133,9 +133,10 @@ legacy-replit/       alte Replit-Fassung (nur Archiv)
 - Auth: Schutz vor geleakten Passwörtern aktivieren (Dashboard-Einstellung, kein Code).
 
 ### Heller Modus (30.11.)
-- Für alle Spieler: „Mehr“ → „Heller Modus“ (pro Gerät, Standard dunkel; Link `?hell`). Spielfeld bleibt dunkel.
+- Für alle Spieler: „Mehr“ → „Darstellung“: Automatisch (Standard, wie das Handy) / Hell / Dunkel, pro Gerät;
+  Links `?hell`, `?hell=aus`, `?hell=auto`. Spielfeld bleibt im hellen Modus dunkel.
   Alle Bildschirme am 30.11. im Browser geprüft (Gast, simuliertes Konto, Admin; siehe TESTING.md). Offen: echtes Gerät,
-  Startbild noch dunkel, ggf. Systemvorgabe (hell/dunkel des Handys) als Standard.
+  Startbild noch dunkel.
 
 ### Ungetestet laut TESTING.md
 - Echte Geräte (iPhone/iPad Safari): Wischgesten, PWA-Installation, Layout-Details.

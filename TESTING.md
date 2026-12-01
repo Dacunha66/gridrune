@@ -26,6 +26,17 @@
 - Live-Adresse https://gridrune.d-reich91.workers.dev aus der Cloud-Entwicklungsumgebung nicht erreichbar (Netzwerkregel) – nach Änderungen auf
   dem Gerät prüfen.
 
+## Darstellung automatisch wie das Handy (01.12.)
+
+- „Mehr“ → „Darstellung“: Automatisch (Standard) / Hell / Dunkel, pro Gerät (`src/game/theme.ts`, Schlüssel
+  `gridrune/theme`). Automatisch folgt `prefers-color-scheme` und wechselt live mit. Wer vorher den Schalter
+  „Heller Modus“ an hatte, behält Hell. Links: `?hell`, `?hell=aus`, `?hell=auto`.
+- Browser (Chromium, Handy-Einstellung emuliert): Handy hell → hell; Handy wechselt bei offenem Spiel zu dunkel → dunkel
+  und zurück; „Dunkel“ gewählt bei hellem Handy → dunkel, bleibt nach Neuladen; zurück auf Automatisch → folgt wieder;
+  Handy dunkel → dunkel; alter Schalter an + Handy dunkel → hell; alle drei Links. Keine Fehler, 445 Tests grün.
+- Hinweis: Wer bisher nichts gewählt hat und ein hell eingestelltes Handy nutzt, sieht das Spiel ab jetzt hell.
+- Nicht geprüft: echtes iPhone/Android (iOS-Wechsel hell/dunkel bei offener App), Startbild bleibt dunkel.
+
 ## Heller Modus – Testversion (30.11.)
 
 - Nur zum Testen, pro Gerät (nicht im Spielstand, andere Spieler sehen nichts): Admin unter „Mehr“ → „Heller Modus (Test)“;

@@ -3100,3 +3100,10 @@ label.btn.disabled { opacity: .45; }
   padding: 2px 6px; border-radius: 999px; font-size: 10px; font-weight: 800; color: #fff; background: #b91c1c; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6); }
 .cell.echo-pick .echo-badge { background: rgba(185, 28, 28, 0.85); }
 .reduced-motion .cell.echo-pick { animation: none; }
+
+/* ---------- Darstellung (Mehr): Automatisch / Hell / Dunkel ---------- */
+.theme-pick { display: grid; justify-items: center; gap: 6px; margin: 4px 0; }
+.theme-pick-label { font-weight: 700; }
+.theme-seg { justify-content: center; }
+.theme-seg .seg { min-width: 96px; }
+.theme-pick-hint { margin: 0; text-align: center; }
