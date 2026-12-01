@@ -136,7 +136,7 @@ legacy-replit/       alte Replit-Fassung (nur Archiv)
 - Für alle Spieler: „Mehr“ → „Darstellung“: Automatisch (Standard, wie das Handy) / Hell / Dunkel, pro Gerät;
   Links `?hell`, `?hell=aus`, `?hell=auto`. Spielfeld bleibt im hellen Modus dunkel.
   Alle Bildschirme am 30.11. im Browser geprüft (Gast, simuliertes Konto, Admin; siehe TESTING.md). Offen: echtes Gerät,
-  Startbild noch dunkel.
+  Startbild folgt seit 01.12. ebenfalls Hell/Dunkel.
 
 ### Ungetestet laut TESTING.md
 - Echte Geräte (iPhone/iPad Safari): Wischgesten, PWA-Installation, Layout-Details.

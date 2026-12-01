@@ -11,6 +11,24 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <meta name="description" content="Sammle. Lege. Erobere das Raster. Ein Kartenspiel mit Runen, Kampagne, Duellen gegen Spieler und Raids." />
     <title>GridRune</title>
+    <script>
+      // Hell/Dunkel before the first picture (start picture included): the same rule as src/game/theme.ts –
+      // ?hell in the address, else the stored choice, else the phone's setting. Keep both in step.
+      (function () {
+        var light = false;
+        try {
+          var q = new URLSearchParams(location.search);
+          var c = localStorage.getItem('gridrune/theme');
+          if (!c && localStorage.getItem('gridrune/test-theme-light') === '1') c = 'light';
+          if (q.has('hell')) { var v = (q.get('hell') || '').toLowerCase(); c = v === 'auto' ? 'auto' : ['aus', '0', 'nein', 'off'].indexOf(v) >= 0 ? 'dark' : 'light'; }
+          light = c === 'light' || ((c !== 'dark') && !!window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches);
+        } catch (e) { /* storage blocked: dark */ }
+        if (light) {
+          document.documentElement.classList.add('theme-light');
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#efe6d3');
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root">
@@ -32,6 +50,13 @@
       @keyframes splash-breathe { 50% { filter: drop-shadow(0 0 34px rgba(69, 227, 207, 0.6)); transform: scale(1.03); } }
       @keyframes splash-runes { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
       @media (prefers-reduced-motion: reduce) { .splash-mark, .splash-runes { animation: none; } }
+      /* Light look: warm parchment, dark gold name, deep teal runes. */
+      html.theme-light, html.theme-light body { background: #efe6d3; }
+      html.theme-light .splash { background: radial-gradient(90% 55% at 50% 40%, #fbf6ea 0%, #efe6d3 55%, #e3d5b8 100%); }
+      html.theme-light .splash-mark { filter: drop-shadow(0 0 18px rgba(15, 138, 124, 0.28)); animation-name: splash-breathe-light; }
+      html.theme-light .splash-name { color: #8a5f12; text-shadow: none; }
+      html.theme-light .splash-runes { color: #0f8a7c; text-shadow: 0 0 8px rgba(15, 138, 124, 0.3); }
+      @keyframes splash-breathe-light { 50% { filter: drop-shadow(0 0 28px rgba(15, 138, 124, 0.45)); transform: scale(1.03); } }
     </style>
     <script type="module" src="/src/main.tsx"></script>
   </body>

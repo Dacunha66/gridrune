@@ -26,6 +26,16 @@
 - Live-Adresse https://gridrune.d-reich91.workers.dev aus der Cloud-Entwicklungsumgebung nicht erreichbar (Netzwerkregel) – nach Änderungen auf
   dem Gerät prüfen.
 
+## Startbild hell im hellen Modus (01.12.)
+
+- `index.html` entscheidet Hell/Dunkel schon vor dem ersten Bild (kleines Skript im Kopf, gleiche Regel wie
+  `src/game/theme.ts`: `?hell…` → gespeicherte Wahl → Einstellung des Handys) und zeigt das Startbild hell:
+  Pergament-Verlauf, Name in dunklem Gold, Runen in Türkis; Statusleisten-Farbe (theme-color) passend.
+- Browser: Handy hell → helles Startbild; Handy dunkel → dunkel; Handy hell + Wahl „Dunkel“ → dunkel; Handy dunkel +
+  Wahl „Hell“ → hell; Link `?hell` → hell. Nach dem Start jeweils derselbe Modus (kein Umspringen). Keine Fehler.
+- Nicht änderbar: Bei der als App installierten Version zeigt Android vor dem Startbild kurz die feste
+  Hintergrundfarbe aus dem Manifest (dunkel). Nicht geprüft: echtes Gerät.
+
 ## Runenmauer auch im hellen Modus (01.12.)
 
 - Neue helle Variante der Hintergrund-Mauer: `src/assets/stone-wall-light.webp` (51 kB), erzeugt mit
