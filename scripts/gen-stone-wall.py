@@ -1,10 +1,13 @@
 # Usage: python3 scripts/gen-stone-wall.py src/assets/stone-wall.webp preview.png
+#        python3 scripts/gen-stone-wall.py src/assets/stone-wall-light.webp preview.png --light   (light mode: sandstone)
+# Both variants use the same seed: the same stones and the same runes, only the colours differ.
 # Procedural "old stone wall with runes" background for GridRune (own artwork, no external assets).
 import sys, math, random
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 W, H = 1080, 2340
+LIGHT = '--light' in sys.argv
 rng = np.random.default_rng(7)
 random.seed(7)
 
@@ -62,10 +65,16 @@ lum = 0.40 + (stone_noise - 0.5) * 0.7 + (fine - 0.5) * 0.35 + tone + (grain - 0
 lum = lum * (1 - mortar) + (0.05 + (fine - 0.5) * 0.08) * mortar
 lum = np.clip(lum, 0, 1)
 
-# Ink-blue stone colour.
-base = np.array([46, 56, 80], np.float32) / 255
-hi = np.array([96, 106, 128], np.float32) / 255
-img = (base[None, None, :] * (1 - lum[..., None]) * 0.9 + hi[None, None, :] * lum[..., None]) * 255
+if LIGHT:
+    # Warm sandstone by day: pale stones, darker mortar joints.
+    base = np.array([168, 150, 120], np.float32) / 255
+    hi = np.array([242, 232, 210], np.float32) / 255
+    img = (base[None, None, :] * (1 - lum[..., None]) + hi[None, None, :] * lum[..., None]) * 255
+else:
+    # Ink-blue stone colour.
+    base = np.array([46, 56, 80], np.float32) / 255
+    hi = np.array([96, 106, 128], np.float32) / 255
+    img = (base[None, None, :] * (1 - lum[..., None]) * 0.9 + hi[None, None, :] * lum[..., None]) * 255
 
 # Runes (Elder Futhark-like strokes in a 0..1 box).
 RUNES = {
@@ -99,18 +108,26 @@ for i, (x, y, bw, rh) in enumerate(chosen):
 
 g = np.asarray(groove.filter(ImageFilter.GaussianBlur(1.2)), np.float32) / 255
 g_shift = np.roll(g, 3, axis=0)
-img = img * (1 - g[..., None] * 0.45) + np.array([110, 120, 140]) * np.clip(g_shift - g, 0, 1)[..., None] * 0.3
-
 core = np.asarray(glow.filter(ImageFilter.GaussianBlur(1.5)), np.float32) / 255
 halo = np.asarray(glow.filter(ImageFilter.GaussianBlur(18)), np.float32) / 255
-cyan = np.array([69, 227, 207], np.float32)
-img = img * (1 - core[..., None] * 0.7) + cyan * core[..., None] * 0.7
-img = img + cyan * np.clip(halo * 1.4, 0, 1)[..., None] * 0.28
-
-# Vignette and a darker middle band so menus stay readable.
 yy, xx = np.mgrid[0:H, 0:W]
 v = 1 - 0.55 * (((xx - W / 2) / (W * 0.75)) ** 2 + ((yy - H * 0.45) / (H * 0.7)) ** 2)
-img = img * np.clip(v, 0.25, 1)[..., None] * 0.7
+
+if LIGHT:
+    # Carved runes: dark grooves with a sunlit lower edge; the lit ones glow in deep teal.
+    img = img * (1 - g[..., None] * 0.55) + np.array([255, 248, 232]) * np.clip(g_shift - g, 0, 1)[..., None] * 0.35
+    teal = np.array([15, 138, 124], np.float32)
+    img = img * (1 - core[..., None] * 0.8) + teal * core[..., None] * 0.8
+    img = img * (1 - np.clip(halo * 1.4, 0, 1)[..., None] * 0.22) + teal * np.clip(halo * 1.4, 0, 1)[..., None] * 0.22
+    # Soft vignette only (the page lays a thin layer of daylight over it so menus stay readable).
+    img = img * (0.82 + 0.18 * np.clip(v, 0, 1))[..., None]
+else:
+    img = img * (1 - g[..., None] * 0.45) + np.array([110, 120, 140]) * np.clip(g_shift - g, 0, 1)[..., None] * 0.3
+    cyan = np.array([69, 227, 207], np.float32)
+    img = img * (1 - core[..., None] * 0.7) + cyan * core[..., None] * 0.7
+    img = img + cyan * np.clip(halo * 1.4, 0, 1)[..., None] * 0.28
+    # Vignette and a darker middle band so menus stay readable.
+    img = img * np.clip(v, 0.25, 1)[..., None] * 0.7
 
 out = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8))
 out.save(sys.argv[1], 'WEBP', quality=68, method=6)

@@ -26,6 +26,16 @@
 - Live-Adresse https://gridrune.d-reich91.workers.dev aus der Cloud-Entwicklungsumgebung nicht erreichbar (Netzwerkregel) – nach Änderungen auf
   dem Gerät prüfen.
 
+## Runenmauer auch im hellen Modus (01.12.)
+
+- Neue helle Variante der Hintergrund-Mauer: `src/assets/stone-wall-light.webp` (51 kB), erzeugt mit
+  `python3 scripts/gen-stone-wall.py src/assets/stone-wall-light.webp vorschau.png --light` – gleicher Zufallswert, also
+  dieselben Steine und Runen wie die dunkle Mauer, in Sandstein; leuchtende Runen in dunklem Türkis. Im hellen Modus mit
+  dünnem Lichtschleier (Menüs lesbar). Ein im Admin veröffentlichtes Seitenbild ersetzt die Mauer weiterhin.
+- Geprüft: dunkle Mauer neu erzeugt und mit der bisherigen verglichen – pixelgleich (Generator unverändert für dunkel).
+  Browser (iPhone-Größe, Handy hell): Start, Spielen, Mehr, Shop, Duell – Mauer mit Runen sichtbar, Texte lesbar,
+  keine Fehler. Die helle Mauer wird nur im hellen Modus geladen. 445 Tests grün.
+
 ## Darstellung automatisch wie das Handy (01.12.)
 
 - „Mehr“ → „Darstellung“: Automatisch (Standard) / Hell / Dunkel, pro Gerät (`src/game/theme.ts`, Schlüssel

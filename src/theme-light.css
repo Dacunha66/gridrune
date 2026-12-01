@@ -22,13 +22,17 @@ html.theme-light {
   color-scheme: light;
 }
 
-/* Page: the stone wall shows through a layer of warm daylight. */
+/* Page: the same rune wall as in the dark look, in sandstone (src/assets/stone-wall-light.webp, made by
+   scripts/gen-stone-wall.py --light), under a thin layer of daylight so menus stay readable. */
 html.theme-light .app {
   background:
-    linear-gradient(rgba(246, 238, 222, 0.86), rgba(240, 230, 210, 0.9)),
-    url('./assets/stone-wall.webp') center top / cover no-repeat,
+    radial-gradient(120% 55% at 50% 0%, rgba(250, 244, 230, 0.55) 0%, transparent 65%),
+    linear-gradient(rgba(248, 241, 226, 0.28), rgba(248, 241, 226, 0.28)),
+    url('./assets/stone-wall-light.webp') center top / cover no-repeat,
     var(--bg);
 }
+/* A page picture published in the admin (Spielfeld-Designer) replaces the wall, as in the dark look. */
+html.theme-light .app.has-page-art { background: transparent; }
 
 /* The gold button keeps real gold leaf (its light top colour was the --gold-light variable). */
 html.theme-light .btn-primary {
