@@ -26,6 +26,18 @@
 - Live-Adresse https://gridrune.d-reich91.workers.dev aus der Cloud-Entwicklungsumgebung nicht erreichbar (Netzwerkregel) – nach Änderungen auf
   dem Gerät prüfen.
 
+## Entwicklungswerkzeuge aktualisiert (04.12.)
+
+- Vite 6.0.7 → 6.4.6, Vitest 2.1.8 → 4.1.12 (esbuild 0.24 → 0.25). `npm audit`: vorher 6 Lücken (2 kritisch, nur
+  Entwicklungswerkzeuge), jetzt **0**. React, Supabase und alle anderen Spiel-Bibliotheken unverändert.
+- Sperrdatei neu erzeugt (npm 10.9.9 stürzte beim Aktualisieren mit „edgesOut“ ab – npm-Fehler; erzeugt mit npm 11).
+  Geprüft, dass `npm ci` mit npm 10 (wie GitHub/Cloudflare/Netlify) damit funktioniert.
+- Typprüfung, 445 Tests, `build` und `build:single` grün; Service-Worker-Liste wird weiter eingetragen. Zwei lange
+  Ranglisten-Simulationen (3000 Matches, schon vorher knapp an 5 s) haben jetzt 60 s Zeitgrenze wie die Arena-Simulation.
+- Server-Regeln: Der neue esbuild packt `engine.ts` anders (anderer Dateiname). Alter und neuer Bündel verglichen:
+  gleiche 88 Exporte, identische Ergebnisse (Erfolge, Abenteuer-/Ranglisten-Start, Booster, Turm, Events). Die
+  veröffentlichte Datei `engine-003a5fa9ef2b.js` bleibt – keine Neuveröffentlichung nötig.
+
 ## Altlasten aufgeräumt (04.12.)
 
 - `legacy-replit/` gelöscht (19 MB, alte Replit-Fassung inkl. ZIP; nirgends verwendet, bleibt in der Git-Historie).

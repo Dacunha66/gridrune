@@ -136,7 +136,7 @@ Schreib Claude einfach im Chat, was dir gefällt oder was anders sein soll, zum 
 
 ## Technik (für Entwickler)
 
-- TypeScript 5.6, React 18, Vite 6, Vitest 2; Backend: **Supabase** (Postgres mit RLS, Auth, Storage, Realtime, Edge Functions, `pg_cron`).
+- TypeScript 5.6, React 18, Vite 6.4, Vitest 4; Backend: **Supabase** (Postgres mit RLS, Auth, Storage, Realtime, Edge Functions, `pg_cron`).
 - Spiellogik ohne UI in `src/game/` (u. a. Kampfregeln `battle.ts`, Effekte `effects.ts`, Computergegner `ai.ts`, Runen
   `runes.ts`, Arenen `arenas.ts`, Kampagne `campaign*.ts`, Turm `tower.ts`, Rangliste `league.ts`/`ladder.ts`, Online
   `pvp.ts`/`draft.ts`, Raid `raid.ts`, Quests `quests.ts`, Events `puzzles.ts`, Schmiede `forge.ts`, Shop `shop.ts`,
@@ -192,7 +192,9 @@ nicht mehr benutzen.
 
 Die Server-Funktionen (`supabase/functions/*`) laden die Spielregeln als eine gebündelte Datei (`public/server/engine-<hash>.js`). **Alle Funktionen müssen immer auf dieselbe Datei zeigen** – sonst gelten Regeländerungen nicht überall gleich.
 
-1. `npm run build:engine` – baut die Regeln neu (neuer Dateiname, wenn sich etwas geändert hat).
+1. `npm run build:engine` – baut die Regeln neu (neuer Dateiname, wenn sich etwas geändert hat). Hinweis: Seit dem
+   Werkzeug-Update vom 04.12.2026 (esbuild 0.25) ergibt der nächste Lauf auch ohne Regeländerung einen neuen Namen
+   (anders gepackt, gleiches Verhalten – geprüft); dann einfach die Schritte 2–5 durchgehen.
 2. Committen und pushen (die Datei muss im Commit liegen).
 3. `node scripts/set-engine.mjs` – trägt den aktuellen Commit in **allen** Funktionen ein und listet sie auf.
 4. `npm test` – `tests/engineBundle.test.ts` prüft: genau eine Engine, alle Funktionen auf demselben Stand, jede importierte Funktion vorhanden, die Regeln laden echte Inhalte ohne Absturz (`tests/fixtures/content-sample.json`).

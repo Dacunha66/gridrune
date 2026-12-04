@@ -197,8 +197,8 @@ Planung, Rechtliches und Tests auf echten Geräten.
   wirkungslos notiert). **Bleibt bewusst:** der Lauf-Code (Entscheidung 07.11.: für ein späteres Minispiel; steckt auch in
   der Server-Prüfung). **Noch zu tun (Dashboard):** die abgeschalteten Server-Funktionen `import-images` und `maintenance`
   in Supabase → Edge Functions löschen; danach `supabase/functions/maintenance` aus dem Repo entfernen.
-- **Entwicklungswerkzeuge veraltet:** Vite 6.0 / Vitest 2.1 mit bekannten Lücken (betrifft nur den lokalen
-  Entwicklungsserver, nicht das Spiel). Update auf Vite 6.4 / aktuelles Vitest empfohlen.
+- ~~Entwicklungswerkzeuge veraltet~~ → **erledigt 04.12.:** Vite 6.4.6, Vitest 4.1.12, `npm audit` 0 Lücken.
+  Nächster `build:engine` ergibt einen neuen Dateinamen (gleiches Verhalten) → README-Ablauf befolgen.
 - **Keine automatischen Oberflächen-Tests im Repo:** Die Browser-Durchläufe (auch die Hell/Dunkel-Prüfung mit
   simuliertem Konto) laufen nur in Sitzungen. Ein kleiner Playwright-Rauchtest in der CI würde Fehler früher finden.
 - Supabase-Hinweise ohne Handlungsbedarf: 10 Tabellen „RLS ohne Policy“ (gewollt, nur Server), 3 öffentliche

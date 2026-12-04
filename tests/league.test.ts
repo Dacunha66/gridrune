@@ -102,7 +102,7 @@ describe('Felsfeld', () => {
     expect(firstWins / N).toBeGreaterThan(0.4);
     expect(firstWins / N).toBeLessThan(0.6);
     expect(firstWinsNoRock / N).toBeLessThan(0.3);
-  });
+  }, 60000); // long simulation (3000 matches), like the arena fairness test
 });
 
 describe('Match-Format: 2 Runden, bei 1:1 Entscheidungsduell', () => {
@@ -152,7 +152,7 @@ describe('Match-Format: 2 Runden, bei 1:1 Entscheidungsduell', () => {
     expect(deciders).toBeGreaterThan(300);
     expect(deciderStarterWins / deciders).toBeGreaterThan(0.4);
     expect(deciderStarterWins / deciders).toBeLessThan(0.6);
-  });
+  }, 60000); // long simulation (3000 matches), like the arena fairness test
 });
 
 describe('Faire Runner-Angebote mit Match-Code', () => {
