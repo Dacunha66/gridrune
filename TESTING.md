@@ -40,6 +40,20 @@
   `netlify.toml` als TOML gelesen. Nicht prüfbar: echter Netlify-Build (Guthaben aufgebraucht), Weitergabe von
   `?hell` (macht Netlify standardmäßig, im Test-Server nicht nachgebaut).
 
+## Browser-Test erweitert: Kampagne, Rangliste, Turm (04.12.)
+
+- `e2e/modes.spec.ts` (4 Tests) zusätzlich zu `e2e/smoke.spec.ts` (5), gemeinsame Schritte in `e2e/helpers.ts`:
+  - Kampagne: Weltenliste → Flüsterwald (Mission 2 gesperrt) → Mission 1 → Briefing → Duell → Karte gelegt, Gegner
+    antwortet → Aufgeben führt zurück zum Briefing.
+  - Rangliste: Ligen-Hinweis → Liga-Deck 20/20 → Match-Seite → Duell mit genau einem Fels → Karte gelegt.
+  - Turm als Gast: „Nur mit Konto“ mit Anmelden-Knopf.
+  - Turm mit (nachgebildetem) Konto: Etagen 1–2 „geschafft“, 3 „aktuelle Etage“, 4 „gesperrt“; Etage 3 → „Kampf
+    starten“ aktiv; Etage 4 → „Gesperrt“ deaktiviert. Etagen aus `supabase/content/turm-t001-t010.json`.
+- `playOneCard` für alle Duelle: Münzwurf falls gezeigt, Tutorial-Vorgaben (vorgegebene Karte/Feld), Gegner beginnt.
+- Supabase im Test auch für Live-Verbindungen (WebSocket) gesperrt bzw. im Test beantwortet.
+- Lokal 4× hintereinander 9/9 grün (je ca. 20 s). Ein echter Turm-Kampf (Server-Ticket, Nachspielen) ist nicht dabei –
+  das prüfen die Server-Tests in `tests/towerServer.test.ts`.
+
 ## Frost-Raid und Event „Wintersonnenwende“ als Entwurf (04.12.)
 
 - Raid `raid03` „Herz des Ewigen Winters“ (Boss Eiskönigin Vaelora, Frost), 06.12.–20.12.2026, 12.000 LP, 5 Angriffe/Tag,
