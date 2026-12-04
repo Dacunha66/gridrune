@@ -26,7 +26,7 @@ Letzter Commit: `5331897` „Töne ohne Glocken: Stein, Wind und Hauch statt Tel
 | Frontend | TypeScript 5.6, React 18, Vite 6, eigene CSS (`src/styles.css`), PWA (`public/sw.js`, Manifest) |
 | Tests | Vitest 2 (`tests/*.test.ts`), Fake-DB `tests/fakeDb.ts`, Fixture `tests/fixtures/content-sample.json` |
 | Backend | Supabase (Projekt `bhnqniqgxmkshicdkrmm`, EU): Postgres + RLS, Auth, Storage `game-images`, Realtime (Chat, PvP), Edge Functions (Deno), `pg_cron` |
-| Hosting | **Cloudflare Workers** (`wrangler.jsonc`, seit 31.10.2026): **https://gridrune.d-reich91.workers.dev** (vom Besitzer bestätigt). Netlify (`netlify.toml`) ist stillgelegt und zeigt einen alten Stand |
+| Hosting | **Cloudflare Workers** (`wrangler.jsonc`, seit 31.10.2026): **https://gridrune.d-reich91.workers.dev** (vom Besitzer bestätigt). Netlify wird zur Weiterleitung auf Cloudflare (vorbereitet 04.12., wirksam mit dem nächsten Netlify-Build) |
 | CI | GitHub Actions `.github/workflows/ci.yml`: `npm ci`, `npm test`, `npm run build` (Node 22) |
 
 ### Verzeichnisse
@@ -157,6 +157,12 @@ Geprüft: Code (445 Tests, Build, Typen, Abhängigkeiten), Supabase (Sicherheit,
 Funktionsstände), alle Inhalte mit den Prüfungen des Spiels (Karten, Kampagne, Turm, Arenen, Raids, Events, Runen,
 Einstellungen), Dokumentation. Ergebnis: technisch stabil, Inhalte ohne Fehler; die offenen Punkte sind vor allem
 Planung, Rechtliches und Tests auf echten Geräten.
+
+### Netlify (04.12.)
+- Netlify-Guthaben aufgebraucht (Netlify baute bei jedem Push weiter mit, obwohl das Spiel auf Cloudflare läuft).
+  Vorbereitet: gridrune.netlify.app wird zur Weiterleitung auf Cloudflare (`netlify.toml`, `netlify-redirect/`).
+  **Du:** Netlify-Builds NICHT stoppen, bis die Weiterleitung einmal veröffentlicht ist (nächster Abrechnungszeitraum
+  oder „Trigger deploy“); danach dürfen sie aus. Prüfen: gridrune.netlify.app öffnen → landet bei workers.dev.
 
 ### A. Dringend (diese Woche)
 - ~~Raid und Event laufen am 06.12. aus~~ → **Nachfolger als Entwurf angelegt (04.12.):** Frost-Raid „Herz des Ewigen

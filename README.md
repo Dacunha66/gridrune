@@ -189,8 +189,12 @@ Zweig `claude/project-card-rush-dev-84c1jl` (`npm run build`, dann `npx wrangler
 (Site URL/Redirect) zeigt auf diese Adresse. Dieselbe Adresse steht im Code als Rückfall-Adresse
 (`src/game/account.ts`, `src/screens/Online.tsx`).
 
-**Netlify** (https://gridrune.netlify.app, `netlify.toml`) ist stillgelegt (keine Credits mehr) und zeigt einen alten Stand –
-nicht mehr benutzen.
+**Netlify** (https://gridrune.netlify.app) ist nur noch eine **Weiterleitung** auf die Cloudflare-Adresse (vorbereitet
+04.12.2026, `netlify.toml` + Ordner `netlify-redirect/`): jede Adresse leitet dauerhaft (301) weiter; `netlify-redirect/sw.js`
+ist eine Abschalt-Version, die auf Geräten gespeicherte alte Netlify-Versionen löscht und offene Fenster zur neuen
+Adresse schickt. Netlify baut das Spiel nicht mehr und baut überhaupt nur, wenn sich `netlify.toml` oder
+`netlify-redirect/` ändern (spart Guthaben). Wirksam ab dem nächsten Netlify-Build (Guthaben war am 04.12. aufgebraucht;
+im neuen Abrechnungszeitraum automatisch beim nächsten Push, sonst im Netlify-Dashboard „Trigger deploy“).
 
 ## Server-Funktionen veröffentlichen (Spielregeln)
 

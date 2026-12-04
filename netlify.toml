@@ -1,13 +1,23 @@
-# Netlify: builds the game from this repository (npm run build) and serves the dist folder.
+# Netlify (gridrune.netlify.app) ist nur noch eine Weiterleitung: Das Spiel läuft auf Cloudflare
+# (https://gridrune.d-reich91.workers.dev, siehe wrangler.jsonc). Netlify baut das Spiel nicht mehr.
+#
+# - Jede Adresse auf gridrune.netlify.app leitet dauerhaft (301) auf dieselbe Adresse bei Cloudflare weiter.
+# - Ausnahme /sw.js: eine Abschalt-Version, die alte, auf Geräten gespeicherte Netlify-Versionen entfernt.
+# - Gebaut wird nur, wenn sich diese Datei oder der Ordner netlify-redirect/ ändert (spart Netlify-Guthaben).
+
 [build]
-  command = "npm ci && npm run build"
-  publish = "dist"
+  command = "echo 'GridRune läuft auf Cloudflare – Netlify veröffentlicht nur die Weiterleitung.'"
+  publish = "netlify-redirect"
+  # exit 0 = Build überspringen: nur bauen, wenn sich die Weiterleitung selbst geändert hat.
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- netlify.toml netlify-redirect/"
 
-[build.environment]
-  NODE_VERSION = "22"
+# Dateien, die es hier gibt (nur sw.js), werden ausgeliefert; alles andere wird weitergeleitet.
+[[redirects]]
+  from = "/*"
+  to = "https://gridrune.d-reich91.workers.dev/:splat"
+  status = 301
 
-# Program files have a fingerprint in their name: browsers may keep them for a year (faster start).
 [[headers]]
-  for = "/assets/*"
+  for = "/sw.js"
   [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
+    Cache-Control = "no-cache"

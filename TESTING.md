@@ -26,6 +26,20 @@
 - Live-Adresse https://gridrune.d-reich91.workers.dev aus der Cloud-Entwicklungsumgebung nicht erreichbar (Netzwerkregel) – nach Änderungen auf
   dem Gerät prüfen.
 
+## Netlify wird Weiterleitung auf Cloudflare (04.12.)
+
+- Anlass: Netlify meldete aufgebrauchtes Guthaben – gridrune.netlify.app baute bei jedem Push das ganze Spiel mit
+  (Stand von heute war online), obwohl das Spiel auf Cloudflare läuft.
+- `netlify.toml`: kein Spiel-Build mehr; veröffentlicht nur `netlify-redirect/` (eine Datei: `sw.js`); alles andere →
+  301 auf `https://gridrune.d-reich91.workers.dev/:splat`; `ignore`: gebaut wird nur bei Änderungen an der Weiterleitung.
+- `netlify-redirect/sw.js`: Abschalt-Service-Worker (löscht alle Caches, meldet sich ab, schickt offene Fenster zur
+  neuen Adresse).
+- Geprüft mit nachgebautem Netlify (lokaler Server, erst Spiel, dann Weiterleitung; Ziel lokal ersetzt): Spieler mit
+  installierter alter Version (Service Worker, 46 gespeicherte Dateien) → nach Update-Prüfung auf der neuen Adresse,
+  alte Adresse ohne Service Worker und ohne gespeicherte Dateien; Lesezeichen und neue Besucher → neue Adresse.
+  `netlify.toml` als TOML gelesen. Nicht prüfbar: echter Netlify-Build (Guthaben aufgebraucht), Weitergabe von
+  `?hell` (macht Netlify standardmäßig, im Test-Server nicht nachgebaut).
+
 ## Frost-Raid und Event „Wintersonnenwende“ als Entwurf (04.12.)
 
 - Raid `raid03` „Herz des Ewigen Winters“ (Boss Eiskönigin Vaelora, Frost), 06.12.–20.12.2026, 12.000 LP, 5 Angriffe/Tag,
