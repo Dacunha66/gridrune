@@ -152,6 +152,72 @@ legacy-replit/       alte Replit-Fassung (nur Archiv)
 
 ---
 
+## 5a. Gesamtcheck vom 04.12.2026
+
+Geprüft: Code (445 Tests, Build, Typen, Abhängigkeiten), Supabase (Sicherheit, Leistung, Zeitpläne, Fehlersammlung,
+Funktionsstände), alle Inhalte mit den Prüfungen des Spiels (Karten, Kampagne, Turm, Arenen, Raids, Events, Runen,
+Einstellungen), Dokumentation. Ergebnis: technisch stabil, Inhalte ohne Fehler; die offenen Punkte sind vor allem
+Planung, Rechtliches und Tests auf echten Geräten.
+
+### A. Dringend (diese Woche)
+- **Raid „Zorn des Aschefürsten“ endet am 06.12. 00:00 UTC, Puzzle-Event „Mondfinsternis“ am 06.12. 22:59 UTC** –
+  danach gibt es weder Raid noch Event. Nächsten Raid und nächstes Event planen (Admin → Raids / Puzzle-Events).
+- **Ranglisten-Saisonwechsel November → Dezember** ist noch nie live gelaufen: Er passiert beim nächsten Öffnen der
+  Rangliste. Bitte öffnen und prüfen, ob die Saisonbelohnung ins Postfach kommt und die neue Saison startet.
+
+### B. Vor einer öffentlichen Freigabe
+- **Impressum fehlt** (nur Datenschutz-Seite vorhanden). Für eine öffentlich erreichbare Website in Deutschland in der
+  Regel nötig – rechtlich klären lassen.
+- **Echtgeld (Runenstein-Pakete)** ist vorbereitet, aber aus. Vor dem Einschalten: Zahlungsanbieter, AGB,
+  Widerrufsbelehrung, Preisangaben – und Booster mit Zufallsinhalt, die indirekt mit Echtgeld bezahlt werden, gelten
+  als „Lootboxen“ (Jugendschutz/USK-Kennzeichnung, in manchen Ländern verboten). Rechtlich prüfen lassen.
+- **E-Mail-Versand der Anmeldung:** Supabase verschickt mit dem eingebauten Absender nur sehr wenige E-Mails pro Stunde.
+  Bei mehr Spielern eigenen SMTP-Dienst eintragen (Supabase → Authentication → SMTP).
+- **Supabase-Tarif prüfen:** Im kostenlosen Tarif wird ein Projekt nach einer Woche ohne Nutzung pausiert, und es gibt
+  keine herunterladbaren Datenbank-Sicherungen – die Spielstände (`player_saves`) sind nur über Supabase gesichert
+  (die wöchentliche Sicherung des Spiels umfasst nur die Inhalte).
+- **„Leaked Password Protection“** in Supabase Auth einschalten (Dashboard, ein Schalter).
+
+### C. Inhalte überarbeiten (Admin)
+- **Zwei Karten heißen „Fluchmotte“:** c04 (ungewöhnlich, Kettenübernahme) und c228 (gewöhnlich, Schwächender Blick).
+  Eine umbenennen.
+- **33 Karten liegen außerhalb der Werte-Spanne ihrer Seltenheit** (z. B. Goldtitan, Tiefseedrache, Dornendrache, Alba –
+  mystisch Σ28 statt 29–32; Speerfeder, Sturmwicht, Ascheratte, Kristallzauberin – gewöhnlich Σ12 statt 13–16). Teils
+  gewollt (starke Fähigkeit) – im Admin-Reiter „Balancing“ (⚠️-Markierung) durchsehen.
+- **251 von 252 Karten ohne Beschreibung** (Flavor-Text) – optional, wird in der großen Kartenansicht gezeigt.
+- **Editionen ed02–ed04** (Blutmond, Schattenmond, Totale Finsternis) werden von keinem Event mehr benutzt und gehören
+  niemandem (ersetzt durch ed05–ed07) – können bleiben oder im Admin aufgeräumt werden.
+- Einstellungen, die noch auf Standardwerten laufen (nie im Admin gespeichert): Erfolge/Quests, Runensteine/Shop-Angebote,
+  Runenschmiede, Albtraum – bewusst so lassen oder einmal prüfen und speichern.
+
+### D. Technik (kann ich umsetzen)
+- **Service Worker sammelt alte Programmdateien:** Bei jedem Update kommen neue Dateien in den Gerätespeicher, alte
+  werden nie gelöscht (`public/sw.js`, ein Cache für alles). Auf Dauer wächst der Speicher; aufräumen beim Update.
+- **Altlasten:** `legacy-replit/` (19 MB, u. a. eine ZIP-Datei) im Repo; der Lauf (Runner) ist seit 07.11. abgeschaltet,
+  Code und Admin-Reiter „Lauf“ sind noch da; die zwei Server-Funktionen `import-images` und `maintenance` sind
+  abgeschaltete Hüllen (können im Supabase-Dashboard gelöscht werden).
+- **Entwicklungswerkzeuge veraltet:** Vite 6.0 / Vitest 2.1 mit bekannten Lücken (betrifft nur den lokalen
+  Entwicklungsserver, nicht das Spiel). Update auf Vite 6.4 / aktuelles Vitest empfohlen.
+- **Keine automatischen Oberflächen-Tests im Repo:** Die Browser-Durchläufe (auch die Hell/Dunkel-Prüfung mit
+  simuliertem Konto) laufen nur in Sitzungen. Ein kleiner Playwright-Rauchtest in der CI würde Fehler früher finden.
+- Supabase-Hinweise ohne Handlungsbedarf: 10 Tabellen „RLS ohne Policy“ (gewollt, nur Server), 3 öffentliche
+  Funktionen (`name_available`, `report_client_error`, `pvp_ping` – gewollt, mit Begrenzung).
+
+### E. Auf echten Geräten testen (nur du kannst das)
+- iPhone/iPad (Safari und als App vom Home-Bildschirm): Start, Duell (Wischen, Fächer-Hand), Hell/Dunkel automatisch
+  und beim Umstellen des Handys, Töne/Musik (Stummschalter), Startbild.
+- Android (falls Spieler es nutzen): dasselbe, plus App-Installation.
+- Mit **zwei echten Konten/Geräten:** Online-Duell und Draft, Community-Chat live, Clan gründen/beitreten.
+- **Konto löschen** mit einem Testkonto; **Registrierung** mit Bestätigungs-E-Mail und „Passwort vergessen“.
+- Raid-Kampf bis zum Ergebnis (neue Überschrift ohne Schatten), Turm-Etage mit Belohnung, Postfach abholen.
+- Saisonwechsel der Rangliste (siehe A).
+
+### F. Ohne Befund
+Kampagne (7 Welten, 70 Missionen), Turm (100 Etagen, alle mit Gegner-Karte), 10 Ranglisten-Arenen fair, Raids und
+Event ohne Prüffehler, alle 252 Karten mit Bild, Runen-Freischaltungen gültig, 33 Avatare mit Bild, Datenschutz-Angaben
+ausgefüllt, Fehlersammlung leer (30 Tage), Zeitpläne ohne Fehlschlag, Server-Funktionen auf dem Stand des Repos,
+Spiel-Bibliotheken ohne bekannte Sicherheitslücken.
+
 ## 6. Befehle
 
 ```bash
