@@ -86,7 +86,10 @@
   Schaden (Simulation ~370) → für einen fleißigen Spieler schaffbar.
 - In der Datenbank als Entwurf gespeichert (status draft) – mit dem Spieler-Schlüssel abgefragt: unsichtbar.
 - Offen (Admin): Boss-Bild hochladen (1024 × 1024), optional eigene Bilder für die Editionen; Raid veröffentlichen und
-  „Starten“, Event veröffentlichen.
+  „Starten“.
+- **Event veröffentlicht (04.12.):** Status „published“; mit den Server-Regeln und dem Spieler-Zugang geprüft: am 04.12.
+  und 06.12. nur „Mondfinsternis“ sichtbar, ab 07.12. 00:00 UTC „Wintersonnenwende“ aktiv (4 Stufen, 6 Aufgaben,
+  46 Fragmente), nach dem 04.01. beendet.
 
 ## Automatischer Browser-Test bei jedem Push (04.12.)
 

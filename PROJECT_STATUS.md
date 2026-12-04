@@ -166,8 +166,8 @@ Planung, Rechtliches und Tests auf echten Geräten.
 
 ### A. Dringend (diese Woche)
 - ~~Raid und Event laufen am 06.12. aus~~ → **Nachfolger als Entwurf angelegt (04.12.):** Frost-Raid „Herz des Ewigen
-  Winters“ (06.–20.12., 12.000 LP) und Event „Wintersonnenwende“ (07.12.–04.01.). **Du:** im Admin Boss-Bild hochladen,
-  Raid veröffentlichen + starten, Event veröffentlichen (Details TESTING.md).
+  Winters“ (06.–20.12., 12.000 LP) und Event „Wintersonnenwende“ (07.12.–04.01.). **Event veröffentlicht (04.12.)** –
+  erscheint automatisch am 07.12. 00:00 UTC. **Du:** im Admin Boss-Bild hochladen, Raid veröffentlichen + starten.
 - **Ranglisten-Saisonwechsel November → Dezember** ist noch nie live gelaufen: Er passiert beim nächsten Öffnen der
   Rangliste. Bitte öffnen und prüfen, ob die Saisonbelohnung ins Postfach kommt und die neue Saison startet.
 
