@@ -46,7 +46,6 @@ supabase/
                      save-sync, sign-in, stats
   content/           JSON-Kopien von Inhalten (Welten w03–w07, Raid 2, Turm-Etagen)
 scripts/             build-engine.mjs, set-engine.mjs, check-layout.cjs, render-icons.cjs, gen-stone-wall.py
-legacy-replit/       alte Replit-Fassung (nur Archiv)
 ```
 
 ### Wichtige Prinzipien
@@ -193,9 +192,11 @@ Planung, Rechtliches und Tests auf echten Geräten.
 ### D. Technik (kann ich umsetzen)
 - ~~Service Worker sammelt alte Programmdateien~~ → **erledigt 04.12.:** Der Build trägt die aktuellen Dateien in
   `dist/sw.js` ein, beim Update werden ältere gelöscht (`scripts/sw-asset-list.mjs`).
-- **Altlasten:** `legacy-replit/` (19 MB, u. a. eine ZIP-Datei) im Repo; der Lauf (Runner) ist seit 07.11. abgeschaltet,
-  Code und Admin-Reiter „Lauf“ sind noch da; die zwei Server-Funktionen `import-images` und `maintenance` sind
-  abgeschaltete Hüllen (können im Supabase-Dashboard gelöscht werden).
+- **Altlasten – aufgeräumt 04.12.:** `legacy-replit/` (19 MB) gelöscht (bleibt in der Git-Historie). Admin-Reiter „Lauf“
+  heißt jetzt „Ranglisten-Karten“ – er steuert die Seltenheit der Karte nach einem Ranglisten-Sieg (war fälschlich als
+  wirkungslos notiert). **Bleibt bewusst:** der Lauf-Code (Entscheidung 07.11.: für ein späteres Minispiel; steckt auch in
+  der Server-Prüfung). **Noch zu tun (Dashboard):** die abgeschalteten Server-Funktionen `import-images` und `maintenance`
+  in Supabase → Edge Functions löschen; danach `supabase/functions/maintenance` aus dem Repo entfernen.
 - **Entwicklungswerkzeuge veraltet:** Vite 6.0 / Vitest 2.1 mit bekannten Lücken (betrifft nur den lokalen
   Entwicklungsserver, nicht das Spiel). Update auf Vite 6.4 / aktuelles Vitest empfohlen.
 - **Keine automatischen Oberflächen-Tests im Repo:** Die Browser-Durchläufe (auch die Hell/Dunkel-Prüfung mit

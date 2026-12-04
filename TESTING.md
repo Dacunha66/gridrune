@@ -26,6 +26,16 @@
 - Live-Adresse https://gridrune.d-reich91.workers.dev aus der Cloud-Entwicklungsumgebung nicht erreichbar (Netzwerkregel) – nach Änderungen auf
   dem Gerät prüfen.
 
+## Altlasten aufgeräumt (04.12.)
+
+- `legacy-replit/` gelöscht (19 MB, alte Replit-Fassung inkl. ZIP; nirgends verwendet, bleibt in der Git-Historie).
+- Admin-Reiter „Lauf“ → „Ranglisten-Karten“: Texte beschreiben jetzt, was er wirklich steuert (Seltenheit der neuen
+  Karte nach einem Ranglisten-Sieg, `SETTINGS.discoveryShares`, nur Karten mit „Kann als Ranglisten-Belohnung
+  erscheinen“). Nur Beschriftung, Logik unverändert. Screenshot mit simuliertem Admin geprüft.
+- Bleibt: Lauf-Code (für ein späteres Minispiel, auch Teil der Server-Prüfung). Abgeschaltete Server-Funktionen
+  `import-images`/`maintenance` können nur im Supabase-Dashboard gelöscht werden.
+- 445 Tests grün, Build ok, Engine unverändert.
+
 ## Offline-Speicher räumt alte Programmdateien auf (04.12.)
 
 - Fehler: Der Service Worker legte jede Programmdatei im Gerätespeicher ab und löschte nie etwas – mit jedem Update

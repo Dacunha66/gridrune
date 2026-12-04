@@ -57,7 +57,7 @@ interface Props {
 }
 
 type Tab = 'cards' | 'balance' | 'runner' | 'arenas' | 'designs' | 'campaign' | 'tower' | 'runes' | 'raids' | 'quests' | 'events' | 'avatars' | 'shop' | 'community' | 'inbox' | 'login' | 'stats' | 'errors' | 'cardstyle';
-const TAB_LABEL: Record<Tab, string> = { cards: 'Karten', balance: 'Balancing', runner: 'Lauf', arenas: 'Arenen', designs: 'Spielfeld-Designer', campaign: 'Kampagnen-Editor', tower: 'Turm', runes: 'Runen', raids: 'Raids', quests: 'Erfolge', events: 'Puzzle-Events', avatars: 'Avatare', shop: 'Shop', community: 'Community', inbox: 'Postfach', login: 'Login-Kalender', stats: 'Statistik', errors: 'Fehler', cardstyle: 'Kartendesign' };
+const TAB_LABEL: Record<Tab, string> = { cards: 'Karten', balance: 'Balancing', runner: 'Ranglisten-Karten', arenas: 'Arenen', designs: 'Spielfeld-Designer', campaign: 'Kampagnen-Editor', tower: 'Turm', runes: 'Runen', raids: 'Raids', quests: 'Erfolge', events: 'Puzzle-Events', avatars: 'Avatare', shop: 'Shop', community: 'Community', inbox: 'Postfach', login: 'Login-Kalender', stats: 'Statistik', errors: 'Fehler', cardstyle: 'Kartendesign' };
 /** Tab to come back to (e.g. after testing a mission). */
 let lastTab: Tab = 'cards';
 

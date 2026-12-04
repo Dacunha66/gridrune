@@ -96,7 +96,7 @@ Freigabe im Admin-Reiter **Runen**: „Aus“, „Nur Admin (Test)“ oder „Al
 Liga-Deck bauen (20 Karten, max. 2 gleiche, max. 1 legendäre, 1 mystische, 4 epische), dann ein Match: 2 Runden mit getauschtem Start, bei 1:1 ein Entscheidungsduell. In jedem Duell blockiert ein **Fels** ein Feld (fair, kein Unentschieden). Der Computer spiegelt die Seltenheiten deines Liga-Decks; Stufen und Saison-Belohnungen der Rangliste sind Einstellungen in der Datenbank (`settings/ladder`). Mit Konto prüft der Server jedes Match; ein Sieg schenkt eine fehlende Karte (höchstens 3 neue Karten pro Tag, Computer- und Online-Siege zusammen), sonst 50 Münzen. Gegen denselben Online-Gegner zählen höchstens 3 Spiele in 24 Stunden. Gäste spielen ohne Belohnung. Hintergründe: [BALANCING.md](BALANCING.md).
 
 ### Karten verwalten (Admin-Dashboard)
-Für Admin-Konten erscheint der Knopf **🛠️ Kartenverwaltung** (Reiter: Karten, Balancing, Lauf, Arenen, Spielfeld-Designer, Kartendesign, Kampagnen-Editor, Turm, Runen, Raids, Erfolge, Puzzle-Events, Avatare, Shop, Community, Postfach, Login-Kalender, Statistik, Fehler). Normale Spieler sehen ihn nicht.
+Für Admin-Konten erscheint der Knopf **🛠️ Kartenverwaltung** (Reiter: Karten, Balancing, Ranglisten-Karten, Arenen, Spielfeld-Designer, Kartendesign, Kampagnen-Editor, Turm, Runen, Raids, Erfolge, Puzzle-Events, Avatare, Shop, Community, Postfach, Login-Kalender, Statistik, Fehler). Normale Spieler sehen ihn nicht.
 
 **Neue Karte anlegen**
 1. **＋ Neue Karte** tippen. Die Karten-ID (k001, k002 …) wird automatisch vergeben.
@@ -110,7 +110,7 @@ Für Admin-Konten erscheint der Knopf **🛠️ Kartenverwaltung** (Reiter: Kart
 
 **Balancing (Reiter „Balancing“)**: Übersicht aller Karten mit Gesamtpunktzahl Σ, sortierbar nach Stärke, Seltenheit oder Abweichung. ⚠️ markiert Karten, die 3+ Punkte stärker/schwächer sind als der Schnitt ihrer Seltenheit. Mit **⏸ Aus dem Spiel nehmen** pausierst du eine Karte, ohne sie zu löschen.
 
-**Lauf (Reiter „Lauf“, derzeit ohne Wirkung, weil der Lauf abgeschaltet ist)**: Wie oft jede Seltenheit im Finaltor erscheint (Gewichte + Prozentanzeige, „Standardwerte“ setzt alles zurück). Pro Karte stellst du im Editor ein, ob sie im Lauf erscheinen darf und ob sie **nur durch Belohnung** (nicht in Booster-Packs) zu bekommen ist.
+**Ranglisten-Karten (Reiter „Ranglisten-Karten“, früher „Lauf“)**: Welche Seltenheit die neue Karte nach einem Ranglisten-Sieg hat (Gewichte + Prozentanzeige, „Standardwerte“ setzt alles zurück). Pro Karte stellst du im Editor ein, ob sie **als Ranglisten-Belohnung** erscheinen darf und ob sie **nur durch Belohnung** (nicht in Booster-Packs) zu bekommen ist.
 
 **Arenen (Reiter „Arenen“)**: Vorlagen mit 16 Feldern. Gelände wählen und Felder antippen. „Rangliste“ geht nur, wenn die Arena fair ist (spiegelgleich, kein Gelände nur einmal, höchstens 8 Geländefelder). Abenteuer-Duelle nutzen eine zufällige aktive Arena, Liga-Runden eine Ranglisten-Arena – für beide Spieler dieselbe. Die 6 Standard-Arenen kannst du ändern oder deaktivieren; „↺ Standard wiederherstellen“ macht das rückgängig.
 
@@ -130,7 +130,7 @@ Das Originalbild wird nie verändert; gespeichert werden Ausschnitt und Einstell
 - Admin ist, wessen Konto in der Supabase-Tabelle `admins` steht (die Datenbank prüft jede Änderung selbst). Weitere Admins trägt ein Entwickler dort ein.
 
 ### Feedback geben
-Schreib Claude einfach im Chat, was dir gefällt oder was anders sein soll, zum Beispiel: „Der Lauf ist zu langsam“ oder „Ich möchte mehr legendäre Karten“. Screenshots helfen.
+Schreib Claude einfach im Chat, was dir gefällt oder was anders sein soll, zum Beispiel: „Das Duell ist zu schwer“ oder „Ich möchte mehr legendäre Karten“. Screenshots helfen.
 
 ---
 

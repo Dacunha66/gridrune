@@ -113,7 +113,7 @@ export function BalanceView({ records, db, onToast, onOpen }: {
                   </span>
                   <span className="flag-chips">
                     {b.flag && <span className={`chip-mini warn`}>⚠️ {b.flag === 'strong' ? 'auffällig stark' : 'auffällig schwach'}</span>}
-                    {!r.inRunner && <span className="chip-mini">🚫 nicht im Lauf</span>}
+                    {!r.inRunner && <span className="chip-mini">🚫 keine Ranglisten-Belohnung</span>}
                     {r.rewardOnly && <span className="chip-mini">🏆 nur Belohnung</span>}
                     {r.status !== 'active' && <span className={`chip-mini status-${r.status}`}>{STATUS_LABEL[r.status]}</span>}
                   </span>
@@ -155,7 +155,6 @@ export function RunnerSettingsView({ records, db, saved, onToast, onSaved }: {
   const rewardOnly = active.filter((r) => r.rewardOnly).length;
   const unobtainable = active.filter((r) => r.rewardOnly && !r.inRunner);
   // Rough chance for at least one card of a rarity among the 3 new cards of the final gate.
-  const perRun = (r: Rarity) => Math.round((1 - Math.pow(1 - percents[r] / 100, 3)) * 1000) / 10;
 
   async function save() {
     if (allZero || busy) return;
@@ -164,7 +163,7 @@ export function RunnerSettingsView({ records, db, saved, onToast, onSaved }: {
     try {
       await saveGameSettings(db, next);
       onSaved(next);
-      onToast('Lauf-Einstellungen gespeichert ✓');
+      onToast('Ranglisten-Karten gespeichert ✓');
     } catch (e) {
       onToast(describeError(e));
     } finally {
@@ -175,9 +174,9 @@ export function RunnerSettingsView({ records, db, saved, onToast, onSaved }: {
   return (
     <div className="scroll admin-runner">
       <section className="runner-info">
-        <h2>So läuft ein Lauf</h2>
-        <p>8 Tore: In <b>Tor 1–7</b> wählt der Spieler Karten aus seinem <b>Deck</b>. Im <b>Finaltor (Tor 8)</b> erscheinen <b>3 neue Karten</b> – die gewählte bekommt er nur bei einem <b>Sieg</b>.</p>
-        <p className="muted small">Hier stellst du ein, wie oft welche Seltenheit im Finaltor vorkommt. Die Zahlen sind Gewichte: doppelt so hoch = doppelt so häufig.</p>
+        <h2>Karte für einen Ranglisten-Sieg</h2>
+        <p>Gewinnt ein Spieler ein Ranglisten-Match, bekommt er <b>eine Karte, die er noch nicht hat</b> (höchstens 3 pro Tag, danach Münzen). Welche Seltenheit es wird, bestimmen diese Anteile.</p>
+        <p className="muted small">Die Zahlen sind Gewichte: doppelt so hoch = doppelt so häufig. Infrage kommen nur Karten mit „Kann als Ranglisten-Belohnung erscheinen“ (Karten-Editor). Fehlen einem Spieler alle Karten einer Seltenheit, wird aus den übrigen gezogen.</p>
       </section>
 
       <section className="share-list" aria-label="Häufigkeit je Seltenheit">
@@ -204,7 +203,7 @@ export function RunnerSettingsView({ records, db, saved, onToast, onSaved }: {
               />
             </div>
             <small className={shares[r] > 0 && eligible[r] === 0 ? 'field-warn' : 'muted'}>
-              {eligible[r]} {eligible[r] === 1 ? 'Karte' : 'Karten'} im Lauf erlaubt · pro Lauf ca. {fmt(perRun(r))} % Chance auf mind. eine
+              {eligible[r]} {eligible[r] === 1 ? 'Karte' : 'Karten'} als Ranglisten-Belohnung erlaubt
               {shares[r] > 0 && eligible[r] === 0 ? ' – keine Karte verfügbar, dieser Anteil fällt weg' : ''}
             </small>
           </div>
@@ -215,10 +214,10 @@ export function RunnerSettingsView({ records, db, saved, onToast, onSaved }: {
       <section className="runner-info">
         <h2>Karten-Regeln</h2>
         <ul className="plain-list">
-          <li>🚫 <b>{notInRunner}</b> aktive Karten erscheinen nicht als neue Karte im Lauf.</li>
+          <li>🚫 <b>{notInRunner}</b> aktive Karten gibt es nicht als Ranglisten-Belohnung.</li>
           <li>🏆 <b>{rewardOnly}</b> aktive Karten gibt es nur als Belohnung (nicht in Booster-Packs).</li>
           {unobtainable.length > 0 && (
-            <li className="field-warn">⚠️ {unobtainable.length} Karte(n) sind „nur Belohnung“, dürfen aber nicht in den Lauf – Spieler können sie so nie bekommen: {unobtainable.map((r) => r.name).join(', ')}</li>
+            <li className="field-warn">⚠️ {unobtainable.length} Karte(n) sind „nur Belohnung“ und keine Ranglisten-Belohnung – Spieler bekommen sie nur über Kampagnen-, Raid- oder Erfolgs-Belohnungen: {unobtainable.map((r) => r.name).join(', ')}</li>
           )}
         </ul>
         <p className="muted small">Diese Einstellungen änderst du pro Karte im Karten-Editor oder im Reiter „Balancing“ (Karte antippen).</p>
