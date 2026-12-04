@@ -191,8 +191,9 @@ Planung, Rechtliches und Tests auf echten Geräten.
   mystisch Σ28 statt 29–32; Speerfeder, Sturmwicht, Ascheratte, Kristallzauberin – gewöhnlich Σ12 statt 13–16). Teils
   gewollt (starke Fähigkeit) – im Admin-Reiter „Balancing“ (⚠️-Markierung) durchsehen.
 - **251 von 252 Karten ohne Beschreibung** (Flavor-Text) – optional, wird in der großen Kartenansicht gezeigt.
-- **Editionen ed02–ed04** (Blutmond, Schattenmond, Totale Finsternis) werden von keinem Event mehr benutzt und gehören
-  niemandem (ersetzt durch ed05–ed07) – können bleiben oder im Admin aufgeräumt werden.
+- ~~Editionen ed02–ed04 ungenutzt~~ → **aufgeräumt 04.12.:** aus der Datenbank entfernt (Kopie:
+  `supabase/content/editions-ed02-ed04-entfernt.json`), eingebaute Bilder dazu aus dem Spiel entfernt (gleiche Motive
+  liegen als hochgeladene Bilder bei ed05–ed07).
 - Einstellungen, die noch auf Standardwerten laufen (nie im Admin gespeichert): Erfolge/Quests, Runensteine/Shop-Angebote,
   Runenschmiede, Albtraum – bewusst so lassen oder einmal prüfen und speichern.
 

@@ -1,0 +1,6 @@
+{
+ "_hinweis": "Am 04.12.2026 aus content_docs (Sammlung editions) entfernt: von keinem Event benutzt, niemand besaß sie; ersetzt durch ed05–ed07 (gleiche Karten und Bilder). Wiederherstellen: jeden Eintrag als content_docs (collection 'editions', id, data) einfügen; die Bilder lagen im Spiel unter src/assets/editions/ (Git-Historie).",
+ "ed02": {"name": "Blutmond", "frame": "ember", "image": null, "cardId": "e09", "updatedAt": "2026-11-10T06:15:01Z"},
+ "ed03": {"name": "Schattenmond", "frame": "gold", "image": null, "cardId": "l04", "updatedAt": "2026-11-10T06:15:01Z"},
+ "ed04": {"name": "Totale Finsternis", "frame": "moon", "image": null, "cardId": "m02", "updatedAt": "2026-11-10T06:15:01Z"}
+}

@@ -40,6 +40,15 @@
   `netlify.toml` als TOML gelesen. Nicht prüfbar: echter Netlify-Build (Guthaben aufgebraucht), Weitergabe von
   `?hell` (macht Netlify standardmäßig, im Test-Server nicht nachgebaut).
 
+## Editionen ed02–ed04 aufgeräumt (04.12.)
+
+- Vorher geprüft: in keinem Spielstand, keinem Event, keinem Postfach-Eintrag und keinem Puzzle-Beleg verwendet.
+  Die eingebauten Bilder (Vampirgraf, Nachtwolf, Mondweberin) mit den hochgeladenen Bildern von ed05–ed07 verglichen:
+  dieselben Motive (mittlere Abweichung < 1 %) – es geht keine Grafik verloren.
+- Datenbank: drei Einträge gelöscht (Absicherung im Befehl: nur unveränderte Einträge, nur wenn nirgends benutzt);
+  Kopie in `supabase/content/editions-ed02-ed04-entfernt.json`. Spiel: Bilder und Verweise in `src/game/editionArt.ts`
+  entfernt (ca. 850 kB weniger im Build). Beide Events finden alle ihre Editionen (ed01, ed05–ed11). 445 Tests grün.
+
 ## Karte umbenannt: c228 „Fluchmotte“ → „Dämmermotte“ (04.12.)
 
 - Zwei verschiedene Karten hießen „Fluchmotte“ (c04 ungewöhnlich, c228 gewöhnlich). c228 in der Datenbank umbenannt
