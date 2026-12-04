@@ -40,6 +40,12 @@
   `netlify.toml` als TOML gelesen. Nicht prüfbar: echter Netlify-Build (Guthaben aufgebraucht), Weitergabe von
   `?hell` (macht Netlify standardmäßig, im Test-Server nicht nachgebaut).
 
+## Karte umbenannt: c228 „Fluchmotte“ → „Dämmermotte“ (04.12.)
+
+- Zwei verschiedene Karten hießen „Fluchmotte“ (c04 ungewöhnlich, c228 gewöhnlich). c228 in der Datenbank umbenannt
+  (nur `name`, Kennung bleibt – Decks, Gegner-Decks und Spielstände verweisen über die Kennung). Mit dem
+  Spieler-Schlüssel geprüft: neuer Name sichtbar, unter 252 Karten keine doppelten Namen mehr.
+
 ## Browser-Test erweitert: Kampagne, Rangliste, Turm (04.12.)
 
 - `e2e/modes.spec.ts` (4 Tests) zusätzlich zu `e2e/smoke.spec.ts` (5), gemeinsame Schritte in `e2e/helpers.ts`:

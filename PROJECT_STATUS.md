@@ -185,8 +185,8 @@ Planung, Rechtliches und Tests auf echten Geräten.
 - **„Leaked Password Protection“** in Supabase Auth einschalten (Dashboard, ein Schalter).
 
 ### C. Inhalte überarbeiten (Admin)
-- **Zwei Karten heißen „Fluchmotte“:** c04 (ungewöhnlich, Kettenübernahme) und c228 (gewöhnlich, Schwächender Blick).
-  Eine umbenennen.
+- ~~Zwei Karten heißen „Fluchmotte“~~ → **erledigt 04.12.:** c228 (gewöhnlich, Schwächender Blick) heißt jetzt
+  „Dämmermotte“; c04 bleibt „Fluchmotte“. Keine doppelten Kartennamen mehr.
 - **33 Karten liegen außerhalb der Werte-Spanne ihrer Seltenheit** (z. B. Goldtitan, Tiefseedrache, Dornendrache, Alba –
   mystisch Σ28 statt 29–32; Speerfeder, Sturmwicht, Ascheratte, Kristallzauberin – gewöhnlich Σ12 statt 13–16). Teils
   gewollt (starke Fähigkeit) – im Admin-Reiter „Balancing“ (⚠️-Markierung) durchsehen.
