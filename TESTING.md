@@ -87,6 +87,10 @@
 - In der Datenbank als Entwurf gespeichert (status draft) – mit dem Spieler-Schlüssel abgefragt: unsichtbar.
 - Offen (Admin): Boss-Bild hochladen (1024 × 1024), optional eigene Bilder für die Editionen; Raid veröffentlichen und
   „Starten“.
+- **Raid veröffentlicht und gestartet (04.12.):** Status „published“ und Lebenspunkte angelegt (raid_state 12.000/12.000,
+  wie Admin „Starten“). Mit der Auswahl-Regel des Servers (aktiver Raid zuerst, dann neuester Start) geprüft: bis
+  05.12. sehen Spieler den Feuer-Raid, ab 06.12. 00:00 UTC den Frost-Raid, nach dem 20.12. abgelaufen. Boss-Bild fehlt
+  noch (Raid zeigt solange das Raid-Symbol).
 - **Event veröffentlicht (04.12.):** Status „published“; mit den Server-Regeln und dem Spieler-Zugang geprüft: am 04.12.
   und 06.12. nur „Mondfinsternis“ sichtbar, ab 07.12. 00:00 UTC „Wintersonnenwende“ aktiv (4 Stufen, 6 Aufgaben,
   46 Fragmente), nach dem 04.01. beendet.
