@@ -191,8 +191,8 @@ Planung, Rechtliches und Tests auf echten Geräten.
   Runenschmiede, Albtraum – bewusst so lassen oder einmal prüfen und speichern.
 
 ### D. Technik (kann ich umsetzen)
-- **Service Worker sammelt alte Programmdateien:** Bei jedem Update kommen neue Dateien in den Gerätespeicher, alte
-  werden nie gelöscht (`public/sw.js`, ein Cache für alles). Auf Dauer wächst der Speicher; aufräumen beim Update.
+- ~~Service Worker sammelt alte Programmdateien~~ → **erledigt 04.12.:** Der Build trägt die aktuellen Dateien in
+  `dist/sw.js` ein, beim Update werden ältere gelöscht (`scripts/sw-asset-list.mjs`).
 - **Altlasten:** `legacy-replit/` (19 MB, u. a. eine ZIP-Datei) im Repo; der Lauf (Runner) ist seit 07.11. abgeschaltet,
   Code und Admin-Reiter „Lauf“ sind noch da; die zwei Server-Funktionen `import-images` und `maintenance` sind
   abgeschaltete Hüllen (können im Supabase-Dashboard gelöscht werden).

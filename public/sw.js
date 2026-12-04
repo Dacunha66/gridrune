@@ -3,6 +3,22 @@
 // server live and is never answered from the cache.
 const CACHE = 'gridrune-v1';
 const SHELL = ['./', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
+// The program files of this release (file names under assets/), written in at build time (vite.config.ts). Saved
+// files of earlier releases that are not on this list are removed when this version takes over – otherwise every
+// update would add files to the device and nothing would ever be freed. null = not filled in (then nothing is removed).
+const BUILD_ASSETS = null;
+
+/** Removes saved program files that belong to no current release (only under assets/; page and icons stay). */
+async function pruneOldAssets() {
+  if (!Array.isArray(BUILD_ASSETS) || BUILD_ASSETS.length === 0) return;
+  const keep = new Set(BUILD_ASSETS);
+  const cache = await caches.open(CACHE);
+  for (const req of await cache.keys()) {
+    const path = new URL(req.url).pathname;
+    const i = path.lastIndexOf('/assets/');
+    if (i >= 0 && !keep.has(path.slice(i + '/assets/'.length))) await cache.delete(req);
+  }
+}
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -12,6 +28,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(keys.filter((k) => k.startsWith('gridrune-') && k !== CACHE).map((k) => caches.delete(k))))
+      .then(() => pruneOldAssets().catch(() => {}))
       .then(() => self.clients.claim()),
   );
 });

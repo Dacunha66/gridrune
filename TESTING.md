@@ -26,6 +26,18 @@
 - Live-Adresse https://gridrune.d-reich91.workers.dev aus der Cloud-Entwicklungsumgebung nicht erreichbar (Netzwerkregel) – nach Änderungen auf
   dem Gerät prüfen.
 
+## Offline-Speicher räumt alte Programmdateien auf (04.12.)
+
+- Fehler: Der Service Worker legte jede Programmdatei im Gerätespeicher ab und löschte nie etwas – mit jedem Update
+  wuchs der Speicher. Jetzt schreibt der Build die Liste der aktuellen Dateien in `dist/sw.js` (`BUILD_ASSETS`,
+  Vite-Plugin `scripts/sw-asset-list.mjs`); beim Update entfernt der neue Service Worker alle gespeicherten Dateien
+  unter `assets/`, die nicht auf der Liste stehen. Seite, Manifest und Symbole bleiben. Ohne Liste wird nichts gelöscht.
+- Geprüft: Liste = alle 75 Dateien in `dist/assets` (keine fehlt, keine zu viel). Browser (Chromium, `vite preview`):
+  nach Start und Vorladen 42 Programmdateien gespeichert; zwei „alte“ Dateien hineingelegt; neue Service-Worker-Version
+  eingespielt → die zwei alten weg, die 42 aktuellen bleiben; Spiel startet normal, auch offline. Keine Fehler.
+  445 Tests grün; `build:single` (ohne Service Worker) unverändert.
+- Nicht geprüft: echtes Gerät (iOS räumt den Speicher von Web-Apps ohnehin nach längerer Nichtnutzung).
+
 ## Startbild hell im hellen Modus (01.12.)
 
 - `index.html` entscheidet Hell/Dunkel schon vor dem ersten Bild (kleines Skript im Kopf, gleiche Regel wie
