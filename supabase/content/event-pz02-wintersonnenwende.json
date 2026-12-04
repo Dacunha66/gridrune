@@ -1,0 +1,152 @@
+{
+ "puzzle": {
+  "pz02": {
+   "run": {
+    "id": "r1",
+    "startsAt": "2026-12-07T00:00:00.000Z",
+    "endsAt": "2027-01-04T22:59:00.000Z"
+   },
+   "name": "Wintersonnenwende",
+   "cols": 3,
+   "rows": 3,
+   "pieces": 9,
+   "image": null,
+   "tasks": [
+    {
+     "id": "tday",
+     "steps": [
+      4,
+      6
+     ],
+     "title": "",
+     "metric": "wins",
+     "period": "daily",
+     "target": 2,
+     "fragments": 1,
+     "description": ""
+    },
+    {
+     "id": "tweek",
+     "steps": [
+      25,
+      50
+     ],
+     "title": "",
+     "metric": "wins",
+     "period": "weekly",
+     "target": 10,
+     "fragments": 2,
+     "description": ""
+    },
+    {
+     "id": "tonce",
+     "steps": [
+      3,
+      5,
+      10
+     ],
+     "title": "",
+     "metric": "big_wins",
+     "period": "once",
+     "target": 1,
+     "fragments": 1,
+     "description": ""
+    },
+    {
+     "id": "t4",
+     "steps": [
+      10
+     ],
+     "title": "",
+     "metric": "runes_used",
+     "period": "daily",
+     "target": 5,
+     "fragments": 1,
+     "description": ""
+    },
+    {
+     "id": "tgames",
+     "steps": [
+      6,
+      10
+     ],
+     "title": "",
+     "metric": "games",
+     "period": "daily",
+     "target": 3,
+     "fragments": 1,
+     "description": ""
+    },
+    {
+     "id": "tcap",
+     "steps": [
+      30
+     ],
+     "title": "",
+     "metric": "captures",
+     "period": "daily",
+     "target": 15,
+     "fragments": 1,
+     "description": ""
+    }
+   ],
+   "reward": {
+    "type": "edition",
+    "editionId": "ed08"
+   },
+   "stages": [
+    {
+     "cols": 3,
+     "rows": 3,
+     "pieces": 9,
+     "editionId": "ed09"
+    },
+    {
+     "cols": 3,
+     "rows": 4,
+     "pieces": 12,
+     "editionId": "ed10"
+    },
+    {
+     "cols": 4,
+     "rows": 4,
+     "pieces": 16,
+     "editionId": "ed11"
+    }
+   ],
+   "status": "draft",
+   "updatedAt": "2026-12-04T07:00:00.000Z",
+   "description": "In der längsten Nacht des Jahres leuchten die Runen im Eis. Sammle Fragmente und schalte Stufe für Stufe die Frost-Editionen frei – vom Frostbär „Raureif“ bis zum Aurorariesen „Wintersonnenwende“."
+  }
+ },
+ "editions": {
+  "ed08": {
+   "cardId": "r11",
+   "name": "Raureif",
+   "image": null,
+   "frame": "frost",
+   "updatedAt": "2026-12-04T07:00:00.000Z"
+  },
+  "ed09": {
+   "cardId": "c217",
+   "name": "Polarlicht",
+   "image": null,
+   "frame": "frost",
+   "updatedAt": "2026-12-04T07:00:00.000Z"
+  },
+  "ed10": {
+   "cardId": "c221",
+   "name": "Eisnacht",
+   "image": null,
+   "frame": "frost",
+   "updatedAt": "2026-12-04T07:00:00.000Z"
+  },
+  "ed11": {
+   "cardId": "c222",
+   "name": "Wintersonnenwende",
+   "image": null,
+   "frame": "frost",
+   "updatedAt": "2026-12-04T07:00:00.000Z"
+  }
+ }
+}

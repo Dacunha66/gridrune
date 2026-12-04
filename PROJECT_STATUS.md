@@ -159,8 +159,9 @@ Einstellungen), Dokumentation. Ergebnis: technisch stabil, Inhalte ohne Fehler; 
 Planung, Rechtliches und Tests auf echten Geräten.
 
 ### A. Dringend (diese Woche)
-- **Raid „Zorn des Aschefürsten“ endet am 06.12. 00:00 UTC, Puzzle-Event „Mondfinsternis“ am 06.12. 22:59 UTC** –
-  danach gibt es weder Raid noch Event. Nächsten Raid und nächstes Event planen (Admin → Raids / Puzzle-Events).
+- ~~Raid und Event laufen am 06.12. aus~~ → **Nachfolger als Entwurf angelegt (04.12.):** Frost-Raid „Herz des Ewigen
+  Winters“ (06.–20.12., 12.000 LP) und Event „Wintersonnenwende“ (07.12.–04.01.). **Du:** im Admin Boss-Bild hochladen,
+  Raid veröffentlichen + starten, Event veröffentlichen (Details TESTING.md).
 - **Ranglisten-Saisonwechsel November → Dezember** ist noch nie live gelaufen: Er passiert beim nächsten Öffnen der
   Rangliste. Bitte öffnen und prüfen, ob die Saisonbelohnung ins Postfach kommt und die neue Saison startet.
 

@@ -26,6 +26,25 @@
 - Live-Adresse https://gridrune.d-reich91.workers.dev aus der Cloud-Entwicklungsumgebung nicht erreichbar (Netzwerkregel) – nach Änderungen auf
   dem Gerät prüfen.
 
+## Frost-Raid und Event „Wintersonnenwende“ als Entwurf (04.12.)
+
+- Raid `raid03` „Herz des Ewigen Winters“ (Boss Eiskönigin Vaelora, Frost), 06.12.–20.12.2026, 12.000 LP, 5 Angriffe/Tag,
+  Phasen Schneetreiben (Normal, Gletscherspalte a27, Verdrehung) → Eissturm < 70 % (Schwer, Eisschlucht a25, Fluch) →
+  Ewige Nacht < 30 % (Albtraum, Herz des Winters a28, Nachhall); Bossdecks nur Frostkarten (8 je Phase).
+  Schadensziele 1.000/2.500/5.000/8.000/11.000, Gemeinschaft 25/50/75/100 % wie beim Feuer-Raid.
+  Kopie: `supabase/content/raid03-frost.json`.
+- Event `pz02` „Wintersonnenwende“, 07.12.2026–04.01.2027, 4 Stufen (9/9/12/16 = 46 Fragmente), Aufgaben wie
+  „Mondfinsternis“; Editionen mit Frost-Rahmen: ed08 „Raureif“ (Frostbär, selten), ed09 „Polarlicht“ (Schneeleopard,
+  episch), ed10 „Eisnacht“ (Arktiswächter, legendär), ed11 „Wintersonnenwende“ (Aurorariese, mystisch).
+  Kopie: `supabase/content/event-pz02-wintersonnenwende.json`.
+- Geprüft mit den Prüfungen des Spiels (raidProblems, puzzleProblems, Editionen/Karten vorhanden): keine Befunde.
+  Raid-Simulation (Admin-Rechnung, schwache Zufallsspieler): Feuer-Raid 25.000 LP wäre selbst mit 3 Spielern nicht
+  gefallen; Frost-Raid 12.000 LP: 2 Spieler Tag 9, 3 Spieler Tag 6; echte Angriffe lagen beim Feuer-Raid bei ~920
+  Schaden (Simulation ~370) → für einen fleißigen Spieler schaffbar.
+- In der Datenbank als Entwurf gespeichert (status draft) – mit dem Spieler-Schlüssel abgefragt: unsichtbar.
+- Offen (Admin): Boss-Bild hochladen (1024 × 1024), optional eigene Bilder für die Editionen; Raid veröffentlichen und
+  „Starten“, Event veröffentlichen.
+
 ## Automatischer Browser-Test bei jedem Push (04.12.)
 
 - `e2e/smoke.spec.ts` (Playwright 1.63, `@playwright/test` fest auf die vorinstallierte Version), `playwright.config.ts`:
