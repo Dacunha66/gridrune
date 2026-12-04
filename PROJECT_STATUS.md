@@ -199,8 +199,8 @@ Planung, Rechtliches und Tests auf echten Geräten.
   in Supabase → Edge Functions löschen; danach `supabase/functions/maintenance` aus dem Repo entfernen.
 - ~~Entwicklungswerkzeuge veraltet~~ → **erledigt 04.12.:** Vite 6.4.6, Vitest 4.1.12, `npm audit` 0 Lücken.
   Nächster `build:engine` ergibt einen neuen Dateinamen (gleiches Verhalten) → README-Ablauf befolgen.
-- **Keine automatischen Oberflächen-Tests im Repo:** Die Browser-Durchläufe (auch die Hell/Dunkel-Prüfung mit
-  simuliertem Konto) laufen nur in Sitzungen. Ein kleiner Playwright-Rauchtest in der CI würde Fehler früher finden.
+- ~~Keine automatischen Oberflächen-Tests~~ → **erledigt 04.12.:** `e2e/smoke.spec.ts` läuft bei jedem Push
+  (Start, Karten, Shop, Hell/Dunkel, Duell; ohne Supabase). Ausbaubar: Kampagne, Turm, Rangliste.
 - Supabase-Hinweise ohne Handlungsbedarf: 10 Tabellen „RLS ohne Policy“ (gewollt, nur Server), 3 öffentliche
   Funktionen (`name_available`, `report_client_error`, `pvp_ping` – gewollt, mit Begrenzung).
 

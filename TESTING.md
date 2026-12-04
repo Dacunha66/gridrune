@@ -26,6 +26,18 @@
 - Live-Adresse https://gridrune.d-reich91.workers.dev aus der Cloud-Entwicklungsumgebung nicht erreichbar (Netzwerkregel) – nach Änderungen auf
   dem Gerät prüfen.
 
+## Automatischer Browser-Test bei jedem Push (04.12.)
+
+- `e2e/smoke.spec.ts` (Playwright 1.63, `@playwright/test` fest auf die vorinstallierte Version), `playwright.config.ts`:
+  das gebaute Spiel (`vite preview`) in Chromium, iPhone-13-Größe, Touch. 5 Tests: Start als Gast; Karten (Sammlung,
+  Deck 20/20); Shop (alle 4 Bereiche, kein „Lädt …“); Darstellung (Automatisch folgt dem Handy, Hell/Dunkel);
+  Duell (Einfaches Spiel, Münzwurf, Karte legen, Gegner antwortet). Jeder Test schlägt bei einem JavaScript-Fehler fehl.
+- Supabase ist im Test gesperrt → eingebaute Karten, keine Abhängigkeit vom Server, nie ein Schreibzugriff.
+- CI: nach Tests und Build `npx playwright install --with-deps chromium` und `npm run e2e`; bei Fehlern werden die
+  Ergebnisse als Artefakt angehängt. Lokal 4× hintereinander grün (je ca. 23 s).
+- Unterwegs gelernt: `isVisible()` wartet nicht (Münzwurf/Tutorial jetzt mit echtem Warten); das Duell nimmt erst
+  einen Zug an, wenn wirklich der Spieler dran ist (nach „Du beginnst!“) – der Test wiederholt Wählen+Legen bis es klappt.
+
 ## Entwicklungswerkzeuge aktualisiert (04.12.)
 
 - Vite 6.0.7 → 6.4.6, Vitest 2.1.8 → 4.1.12 (esbuild 0.24 → 0.25). `npm audit`: vorher 6 Lücken (2 kritisch, nur

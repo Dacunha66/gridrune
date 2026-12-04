@@ -156,12 +156,16 @@ npm ci
 npm run dev           # Entwicklungsserver
 npm test              # automatische Tests (Stand 30.11.: 445 Tests in 42 Dateien)
 npm run typecheck     # nur Typprüfung
+npm run e2e           # Browser-Test (vorher npm run build): Start, Karten, Shop, Hell/Dunkel, ein Duell
 npm run build         # Typprüfung + Build nach dist/
 npm run build:engine  # Server-Regeln neu bündeln
 npm run build:single  # alles in EINER HTML-Datei (dist-single/index.html)
 ```
 
-Bei jedem Push laufen Tests und Build automatisch über GitHub Actions (`.github/workflows/ci.yml`).
+Bei jedem Push laufen Tests, Build und der Browser-Test (`e2e/smoke.spec.ts`, Playwright/Chromium in iPhone-Größe)
+automatisch über GitHub Actions (`.github/workflows/ci.yml`). Der Browser-Test sperrt Supabase (Spiel mit eingebauten
+Karten) – er schreibt nie in die echte Datenbank. Schlägt er fehl, hängt GitHub die Bilder/Protokolle als
+„browser-test-ergebnis“ an den Lauf.
 
 ### Inhalte und Kartendatenbank
 - Alle Spielinhalte (Karten, Arenen, Designs, Runen, Kampagne, Turm, Raids, Events, Avatare, Einstellungen) liegen in

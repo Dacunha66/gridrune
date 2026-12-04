@@ -14,3 +14,12 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      # Automatischer Browser-Test (e2e/smoke.spec.ts): das gebaute Spiel in Chromium, iPhone-Größe, ohne Supabase.
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-test-ergebnis
+          path: test-results/
+          retention-days: 7
