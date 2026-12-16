@@ -49,12 +49,16 @@
 - Geprüft: Prüfungen des Spiels (raidProblems) für alle 16 ohne Befund; jede Deckkarte gehört zum Element; alle Runen
   vorhanden. Raid-Simulation (schwache Zufallsspieler): Runde 1 mit 2 Spielern ca. Tag 7–8 besiegt, Runde 2 mit
   3 Spielern Tag 8–9, Runde 3 mit 3 Spielern Tag 11–12 (bewusst schwer; echte Spieler machen ~2,5× so viel Schaden).
-- Gestartet: nur raid04 (Schatten 1). Mit der Server-Regel geprüft: bis 19.12. Frost-Raid, ab 20.12. Nyxara.
-- Nicht veröffentlicht (Auto-Modus hat das Ersetzen der Server-Funktion blockiert): die verbesserte Auswahl-Regel,
-  mit der alle Bosse im Voraus gestartet werden könnten – liegt als `supabase/pending/raid-current-rotation.patch`.
-- Bekannte Schwäche (schon vorher): Gemeinschafts-Belohnungen eines Raids landen beim Öffnen der Raid-Übersicht im
-  Postfach, solange dieser Raid angezeigt wird; wer erst nach dem Wechsel zum nächsten Boss wieder hineinschaut, bekommt
-  offene Belohnungen des vorigen Raids nicht mehr.
+- Server-Funktion `raid` (Version 23) mit neuer Auswahl-Regel: laufender Raid → zuletzt begonnener → nächster geplanter.
+  Damit sind **alle 16 Bosse gestartet** (raid_state angelegt, volle LP); Reihenfolge anhand der Live-Daten geprüft:
+  bis 19.12. Frost-Raid, ab 20.12. Nyxara, ab 03.01. Valdrin … ab 18.07.2027 Eldwyn; ein früh besiegter Boss bleibt bis
+  zum nächsten Start sichtbar.
+- Server-Funktion `inbox` (Version 10): beim Öffnen des Spiels werden offene Raid-Belohnungen aller Raids, an denen man
+  teilgenommen hat und die höchstens 30 Tage vorbei sind, ins Postfach gelegt (über `raid_to_inbox`, nichts doppelt).
+  Behebt die frühere Schwäche, dass Belohnungen des vorigen Raids nach dem Wechsel verloren gingen. Postfach-Einträge
+  verfallen nach 30 Tagen (nächtliche Aufräumung).
+- Beide Funktionen antworten (ohne Anmeldung 401 „not_signed_in“). Noch nicht mit Konto geprüft: nach dem Wechsel am
+  20.12. Postfach öffnen → Belohnungen des Frost-Raids da?
 
 ## Editionen ed02–ed04 aufgeräumt (04.12.)
 

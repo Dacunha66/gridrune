@@ -70,7 +70,7 @@ scripts/             build-engine.mjs, set-engine.mjs, check-layout.cjs, render-
 | Turm der Prüfungen | 100 Etagen (Endboss Etage 100), Fortschritt ohne Überspringen, Belohnung je Etage einmal | `game` (`tower-*`), Migration 034 |
 | Rangliste / Collection League | Liga-Deck (Limits je Seltenheit), Fels-Feld, Best-of-3, Saison-Bestenliste, max. 3 gewertete Spiele/Gegner/24 h | `game`, `pvp` |
 | Online-Duell (PvP) | Einladungscode oder Zufallsgegner, Live-Züge, Draft-Modus | `pvp` (Realtime) |
-| Weltboss-Raid | gemeinsamer Boss, Phasen, Tagesangriffe, Belohnungen ins Postfach; aktuell „Zorn des Aschefürsten“ (24.11.–06.12.) | `raid` |
+| Weltboss-Raid | gemeinsamer Boss, Phasen, Tagesangriffe, Belohnungen ins Postfach; Rotation alle 2 Wochen, aktuell „Herz des Ewigen Winters“ (bis 19.12.), geplant bis 01.08.2027 | `raid` |
 | Puzzle-Events | Event „Mondfinsternis“ mit gestaffelten Aufgaben, Editionen | `events` |
 
 ### Weitere Funktionen
@@ -166,9 +166,9 @@ Planung, Rechtliches und Tests auf echten Geräten.
 
 ### Raid-Boss-Rotation (16.12.)
 - 16 Bosse raid04–raid19 veröffentlicht (Rotation Feuer → Frost → Schatten → Magier → Krieger → Natur, 3 Runden, bis
-  01.08.2027). raid04 gestartet. **Offen:** entweder die Server-Regel einspielen (`supabase/pending/`, braucht Freigabe)
-  und dann alle Bosse auf einmal starten – oder alle 2 Wochen den nächsten Boss im Admin starten (03.01. Magier 1).
-  Boss-Bilder für alle 16 fehlen (Raid zeigt solange das Raid-Symbol). Nach dem 01.08.2027 neue Runde anlegen.
+  01.08.2027). **Alle gestartet**, wechseln von selbst (Server-Regel `raid` v23). Belohnungen kommen über `inbox` v10
+  auch nach dem Wechsel ins Postfach (30 Tage). **Offen:** Boss-Bilder für alle 16 (fügt der Besitzer ein; solange
+  Raid-Symbol). Nach dem 01.08.2027 neue Runde anlegen. Am 20.12. mit Konto prüfen: Frost-Belohnungen im Postfach.
 
 ### A. Dringend (diese Woche)
 - ~~Raid und Event laufen am 06.12. aus~~ → **Nachfolger als Entwurf angelegt (04.12.):** Frost-Raid „Herz des Ewigen

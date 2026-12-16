@@ -228,8 +228,13 @@ Krieger → Natur**, dann wieder von vorn mit dem nächsten Boss je Element (3 R
 15.000 / 18.000 LP, stärkere Bossdecks). Feuer 1 (Aschefürst, raid02) und Frost 1 (Eiskönigin, raid03) waren die ersten;
 die übrigen 16 (raid04–raid19, 20.12.2026–01.08.2027) sind veröffentlicht, Kopien in `supabase/content/raid-rotation/`
 (erzeugt mit einem Skript: Decks nur aus Karten des Elements, Arenen mit passendem Gelände). Ein Raid erscheint, wenn er
-gestartet ist (Lebenspunkte angelegt, Admin → Raids → „Starten“) und sein Zeitraum läuft. Mit der heute veröffentlichten
-Server-Regel darf immer nur der **nächste** Boss im Voraus gestartet sein (siehe `supabase/pending/README.md`).
+gestartet ist (Lebenspunkte angelegt, Admin → Raids → „Starten“) und sein Zeitraum läuft. **Alle Bosse bis raid19 sind
+schon gestartet** und wechseln von selbst. Auswahl-Regel der Server-Funktion `raid`: zuerst der laufende Raid, sonst der
+zuletzt begonnene (ein besiegter Boss bleibt sichtbar, bis der nächste beginnt), sonst der nächste geplante.
+
+**Belohnungen nach dem Wechsel:** Offene Raid-Belohnungen (Schadensziele, Gemeinschaftsstufen, Boss besiegt) legt die
+Funktion `inbox` beim Öffnen des Spiels ins Postfach – auch für frühere Raids, an denen man teilgenommen hat, bis 30 Tage
+nach deren Ende. Im Postfach liegen sie 30 Tage; wer sie nicht abholt, verpasst sie.
 
 ## Layout-Prüfung für kleine Handys
 

@@ -1,9 +1,11 @@
-// Postfach: rewards waiting for the player (raid rewards, gifts from the admin), kept 30 days. "list" shows them,
+// Postfach: rewards waiting for the player (raid rewards, gifts from the admin), kept 30 days. "list" shows them –
+// and first puts raid rewards still owed from the raids of the last 30 days into the Postfach (also after the next
+// boss has taken over), so nobody misses them by not opening the raid page in time.
 // "claim" collects some or all (paid into the save with the game's own rules – packs are opened here – and marked
 // collected in one step, never twice). Admin: "admin-send" puts a gift into the Postfach of one player or of everyone.
 import { createClient } from 'jsr:@supabase/supabase-js@2';
 // The game's rules, bundled by scripts/build-engine.mjs (public/server/engine-<hash>.js), loaded from this exact commit.
-import { checkGift, inboxClaimServer, loadContent } from 'https://cdn.jsdelivr.net/gh/Dacunha66/gridrune@539798f6b27dc7dd1bc9d497261d95d96605f20c/public/server/engine-003a5fa9ef2b.js';
+import { checkGift, inboxClaimServer, loadContent, parseRaid, raidOwedServer } from 'https://cdn.jsdelivr.net/gh/Dacunha66/gridrune@539798f6b27dc7dd1bc9d497261d95d96605f20c/public/server/engine-003a5fa9ef2b.js';
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -60,7 +62,40 @@ Deno.serve(async (req) => {
     }));
   }
 
-  if (body.action === 'list') return json({ ok: true, items: await list() });
+  /**
+   * Raid rewards earned and not given yet (damage goals, community goals) from the raids this player fought in, while
+   * the raid ran or ended at most RAID_REWARD_DAYS ago, go into the Postfach (once each – raid_to_inbox writes a claim
+   * per reward). There they stay 30 days like every item; a player who comes back later misses them.
+   */
+  const RAID_REWARD_DAYS = 30;
+  async function deliverRaidRewards() {
+    const { data: mine } = await db.from('raid_player_stats').select('instance, total_damage, attacks').eq('player_id', uid).gt('attacks', 0);
+    if (!mine?.length) return;
+    const { data: states } = await db.from('raid_state').select('id, raid_id, status, current_hp, defeated_at').in('id', mine.map((m: Row) => m.instance)).neq('status', 'archived');
+    if (!states?.length) return;
+    const { data: rows } = await contentDocs(db);
+    const t = Date.now();
+    for (const st of states) {
+      const doc = (rows ?? []).find((r: Row) => r.collection === 'raids' && r.id === st.raid_id);
+      const c = doc ? parseRaid(doc.id, doc.data) : null;
+      if (!c) continue;
+      const endedAt = Math.min(Date.parse(c.endsAt), st.defeated_at ? Date.parse(st.defeated_at) : Infinity);
+      if (t - endedAt > RAID_REWARD_DAYS * 86400_000) continue;
+      const m = mine.find((x: Row) => x.instance === st.id)!;
+      const { data: claims } = await db.from('raid_reward_claims').select('reward_key').eq('instance', st.id).eq('player_id', uid);
+      const owed = raidOwedServer(c, { totalDamage: Number(m.total_damage), attacks: m.attacks }, st.current_hp, (claims ?? []).map((x: Row) => x.reward_key));
+      if (owed.length) await db.rpc('raid_to_inbox', { p_instance: st.id, p_player: uid, p_items: owed });
+    }
+  }
+
+  if (body.action === 'list') {
+    try {
+      await deliverRaidRewards();
+    } catch {
+      // Delivering raid rewards must never break the Postfach; the next look tries again.
+    }
+    return json({ ok: true, items: await list() });
+  }
 
   // Deletes one collected message of this player (open gifts stay until collected or expired).
   if (body.action === 'delete') {

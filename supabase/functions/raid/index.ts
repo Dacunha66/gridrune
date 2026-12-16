@@ -82,7 +82,12 @@ Deno.serve(async (req) => {
   const stateOf = async (raidId: string): Promise<Row | null> =>
     (await db.from('raid_state').select('*').eq('raid_id', raidId).eq('scope', 'global').maybeSingle()).data;
 
-  /** The raid shown to players: the given one, else the newest published raid with a live state (not archived). */
+  /**
+   * The raid shown to players: the given one, else among the published raids with a state (not archived):
+   * 1. the one that can be attacked now, 2. else the one that began last (e.g. defeated early – it stays on show
+   * until the next one starts), 3. else the next one to come. Raids planned far ahead (the boss rotation) thus never
+   * push in front of the current one.
+   */
   async function current(raidId: unknown) {
     if (typeof raidId === 'string') {
       const c = configOf(raidId);
@@ -92,9 +97,13 @@ Deno.serve(async (req) => {
     const { data: states } = await db.from('raid_state').select('*').eq('scope', 'global').neq('status', 'archived');
     const list = (states ?? []).map((st: Row) => ({ c: configOf(st.raid_id), st })).filter((x: { c: unknown }) => x.c) as { c: NonNullable<ReturnType<typeof configOf>>; st: Row }[];
     const now = Date.now();
+    const rank = (x: typeof list[number]) =>
+      raidOpen(x.c, x.st.current_hp, now) === 'active' && x.st.status === 'active' ? 0 : Date.parse(x.c.startsAt) <= now ? 1 : 2;
     list.sort((a, b) => {
-      const live = (x: typeof a) => (raidOpen(x.c, x.st.current_hp, now) === 'active' && x.st.status === 'active' ? 1 : 0);
-      return live(b) - live(a) || Date.parse(b.c.startsAt) - Date.parse(a.c.startsAt);
+      const ra = rank(a), rb = rank(b);
+      if (ra !== rb) return ra - rb;
+      const sa = Date.parse(a.c.startsAt), sb = Date.parse(b.c.startsAt);
+      return ra === 2 ? sa - sb : sb - sa; // upcoming: the soonest first; otherwise the newest start first
     });
     return list[0] ?? null;
   }
