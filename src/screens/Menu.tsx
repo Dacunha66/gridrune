@@ -15,7 +15,7 @@ import type { AiLevel } from '../game/ai';
 import { aiCoins } from '../game/rewards';
 import type { EventView } from '../game/puzzleApi';
 import { timeLeftText } from '../game/puzzles';
-import { PuzzleBoard, activeStage, rewardPicture, stageEvent, stagesOf } from './Events';
+import { PuzzleBoard, activeStage, rewardPicture, stageEvent, stageHave, stagesOf } from './Events';
 import type { RaidInfo, RaidMe } from '../game/raidApi';
 import { DesignImage } from '../components/DesignArt';
 import { imageUrl } from '../game/catalog';
@@ -75,6 +75,8 @@ interface Props {
   nextSteps?: NextStep[];
   /** Puzzle-Event shown on the start screen (signed in). */
   eventCard?: EventView | null;
+  /** Puzzle pieces of that event won but not put in place yet (badge on the card and on „Start“). */
+  eventNewPieces?: readonly number[];
   /** Weltboss-Raid running or about to start: shown under the event, a tap opens the raid. */
   raidCard?: { raid: RaidInfo; me: RaidMe | null } | null;
   onEvents?: () => void;
@@ -99,17 +101,19 @@ export type MenuTab = 'start' | 'cards' | 'more';
 export type TabBarItem = MenuTab | 'shop' | 'quests' | 'community';
 
 /** The bottom bar of the main menu – also under Shop and Erfolge, so it never disappears there. */
-export function MenuTabBar({ active, onTab, questsReady = 0, showQuests, shopReady = false, chatNew = 0 }: {
+export function MenuTabBar({ active, onTab, questsReady = 0, showQuests, shopReady = false, chatNew = 0, eventNew = 0 }: {
   active: TabBarItem | null; onTab: (t: TabBarItem) => void; questsReady?: number; showQuests: boolean;
   /** Shop: the free coins can be collected now (dot on the button). */
   shopReady?: boolean;
   /** Community: new chat messages since the player last looked (number on the button). */
   chatNew?: number;
+  /** Start: new puzzle pieces waiting in the event (number on the button). */
+  eventNew?: number;
 }) {
   const cls = (t: TabBarItem) => `menu-tab ${active === t ? 'on' : ''}`;
   return (
     <nav className="menu-tabs" aria-label="Bereiche">
-      <button type="button" className={cls('start')} aria-current={active === 'start' ? 'page' : undefined} onClick={() => onTab('start')}><GameIcon name="play" /><span>Start</span></button>
+      <button type="button" className={cls('start')} aria-current={active === 'start' ? 'page' : undefined} onClick={() => onTab('start')}><GameIcon name="play" /><span>Start</span>{eventNew > 0 && active !== 'start' && <b className="menu-tab-badge" aria-label={`${eventNew} neue Puzzleteile`}>{eventNew}</b>}</button>
       <button type="button" className={cls('cards')} aria-current={active === 'cards' ? 'page' : undefined} onClick={() => onTab('cards')}><GameIcon name="cards" /><span>Karten</span></button>
       <button type="button" className={cls('shop')} aria-current={active === 'shop' ? 'page' : undefined} onClick={() => onTab('shop')}><GameIcon name="shop" /><span>Shop</span>{shopReady && active !== 'shop' && <b className="menu-tab-badge dot" aria-label="Gratis-Münzen bereit" />}</button>
       {showQuests && (
@@ -155,7 +159,8 @@ export function MenuTop({ coins, stones = null, account = null, avatar = null, o
   );
 }
 
-export function Menu({ save, saveOk, isAdmin, onPlay, onNavigate, onToggleReducedMotion, runes, equippedRune = null, account = null, onAccount, sync = null, notice = '', onNotice, onOnline, onDraft, onRaid, onTower, playOpen = false, onPlayOpen, questsReady = 0, shopReady = false, chatNew = 0, onQuests, nextSteps = [], eventCard = null, raidCard = null, onEvents, onCommunity, inbox = null, onInbox, avatar = null, tab: tabProp, onTab, onAvatars }: Props) {
+export function Menu({ save, saveOk, isAdmin, onPlay, onNavigate, onToggleReducedMotion, runes, equippedRune = null, account = null, onAccount, sync = null, notice = '', onNotice, onOnline, onDraft, onRaid, onTower, playOpen = false, onPlayOpen, questsReady = 0, shopReady = false, chatNew = 0, onQuests, nextSteps = [], eventCard = null, eventNewPieces = [], raidCard = null, onEvents, onCommunity, inbox = null, onInbox, avatar = null, tab: tabProp, onTab, onAvatars }: Props) {
+  const eventNew = eventNewPieces.length;
   const equipped = findRune(equippedRune);
   const themeChoice = useThemeChoice();
   const [chooseLevel, setChooseLevel] = useState(false);
@@ -235,20 +240,24 @@ export function Menu({ save, saveOk, isAdmin, onPlay, onNavigate, onToggleReduce
               </button>
             </section>
             {onEvents && (
-              <button type="button" className="menu-event" onClick={onEvents}>
+              <button type="button" className={`menu-event ${eventCard && eventNew > 0 ? 'has-new' : ''}`} onClick={onEvents}>
                 {eventCard ? (() => {
                   const stages = stagesOf(eventCard);
-                  const st = activeStage(eventCard);
+                  const first = eventNewPieces.length ? Math.min(...eventNewPieces) : -1;
+                  const st = stages.find((x) => first >= x.offset && first < x.offset + x.pieces) ?? activeStage(eventCard);
                   const ev = stageEvent(eventCard, st);
                   const allDone = stages.every((x) => x.done);
                   return (
                     <>
-                      <span className="menu-event-art"><PuzzleBoard picture={rewardPicture(ev)} cols={ev.cols} rows={ev.rows} pieces={ev.pieces} have={ev.have} /></span>
+                      <span className="menu-event-art"><PuzzleBoard picture={rewardPicture(ev)} cols={ev.cols} rows={ev.rows} pieces={ev.pieces} have={ev.have} newOnes={stageHave(st, eventNewPieces)} /></span>
+                      {eventNew > 0 && <b className="new-badge" aria-label={`${eventNew} neue Puzzleteile`}>{eventNew}</b>}
                       <span className="menu-event-text">
                         <small>Event · noch {timeLeftText(eventCard.run.endsAt)}</small>
                         <b>{eventCard.name}</b>
                         <span className="event-bar"><i style={{ width: `${Math.round((ev.have.length / ev.pieces) * 100)}%` }} /></span>
-                        <small>{allDone ? '✓ Alle Karten freigeschaltet' : `${stages.length > 1 ? `Stufe ${st.index + 1}/${stages.length} · ` : ''}${ev.have.length} / ${ev.pieces} Fragmente`}</small>
+                        {eventNew > 0
+                          ? <small className="menu-event-new">✦ {eventNew === 1 ? 'Neues Puzzleteil' : `${eventNew} neue Puzzleteile`} – antippen und einsetzen!</small>
+                          : <small>{allDone ? '✓ Alle Karten freigeschaltet' : `${stages.length > 1 ? `Stufe ${st.index + 1}/${stages.length} · ` : ''}${ev.have.length} / ${ev.pieces} Fragmente`}</small>}
                       </span>
                     </>
                   );
@@ -334,7 +343,7 @@ export function Menu({ save, saveOk, isAdmin, onPlay, onNavigate, onToggleReduce
         )}
       </div>
 
-      <MenuTabBar active={playOpen ? 'start' : tab} questsReady={questsReady} shopReady={shopReady} chatNew={chatNew} showQuests={!!onQuests} onTab={(t) => {
+      <MenuTabBar active={playOpen ? 'start' : tab} questsReady={questsReady} shopReady={shopReady} chatNew={chatNew} eventNew={eventNew} showQuests={!!onQuests} onTab={(t) => {
         if (t === 'shop') return onNavigate('shop');
         if (t === 'quests') return onQuests?.();
         if (t === 'community') return onCommunity?.();

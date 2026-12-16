@@ -11,6 +11,7 @@ import { CloudSave } from '../game/cloudSave';
 import { EventView, NewCard, StageView, fetchEvents } from '../game/puzzleApi';
 import { EditionDef, PERIOD_LABEL, PHASE_LABEL, findEdition, timeLeftText } from '../game/puzzles';
 import { editionImage } from '../game/editionArt';
+import { markSeen, noteEvents, unseenPieces } from '../game/eventSeen';
 import { RARITY_COLORS } from '../components/rarityColors';
 
 /** Picture of an event's reward (edition picture, else the card picture). */
@@ -45,16 +46,20 @@ export function stageEvent(ev: EventView, st: StageView): EventView {
 }
 
 /** The card picture as a puzzle: collected pieces show the picture, missing ones are dark with a rune. */
-export function PuzzleBoard({ picture, cols, rows, pieces, have, fresh = [], big = false, assemble = false }: {
+export function PuzzleBoard({ picture, cols, rows, pieces, have, fresh = [], newOnes = [], onPlace, big = false, assemble = false }: {
   picture?: string; cols: number; rows: number; pieces: number; have: readonly number[]; fresh?: readonly number[]; big?: boolean; assemble?: boolean;
+  /** Pieces won but not put in place yet: they glow; with `onPlace` a tap puts them in. */
+  newOnes?: readonly number[]; onPlace?: (piece: number) => void;
 }) {
   const own = new Set(have);
+  const waiting = new Set(newOnes);
   return (
     <div className={`puzzle-board ${big ? 'big' : ''} ${assemble ? 'assemble' : ''}`} style={{ '--cols': cols, '--rows': rows } as CSSProperties}
       role="img" aria-label={`Puzzle: ${have.length} von ${pieces} Teilen gesammelt`}>
       {Array.from({ length: cols * rows }, (_, i) => {
         const inPuzzle = i < pieces;
-        const shown = !inPuzzle || own.has(i);
+        const isNew = inPuzzle && waiting.has(i);
+        const shown = !inPuzzle || (own.has(i) && !isNew);
         const x = i % cols;
         const y = Math.floor(i / cols);
         const style = {
@@ -63,9 +68,16 @@ export function PuzzleBoard({ picture, cols, rows, pieces, have, fresh = [], big
           backgroundPosition: `${cols > 1 ? (x / (cols - 1)) * 100 : 0}% ${rows > 1 ? (y / (rows - 1)) * 100 : 0}%`,
           '--i': i, '--dx': x - (cols - 1) / 2, '--dy': y - (rows - 1) / 2,
         } as CSSProperties;
+        if (isNew && onPlace) {
+          return (
+            <button key={i} type="button" className="puzzle-piece off new" style={style} onClick={() => onPlace(i)} aria-label="Neues Puzzleteil einsetzen">
+              <span className="puzzle-lock puzzle-new-mark" aria-hidden="true">✦</span>
+            </button>
+          );
+        }
         return (
-          <span key={i} className={`puzzle-piece ${shown ? 'on' : 'off'} ${fresh.includes(i) ? 'fresh' : ''}`} style={style}>
-            {!shown && <span className="puzzle-lock" aria-hidden="true">ᚱ</span>}
+          <span key={i} className={`puzzle-piece ${shown ? 'on' : 'off'} ${isNew ? 'new' : ''} ${fresh.includes(i) ? 'fresh' : ''}`} style={style}>
+            {!shown && <span className={`puzzle-lock ${isNew ? 'puzzle-new-mark' : ''}`} aria-hidden="true">{isNew ? '✦' : 'ᚱ'}</span>}
           </span>
         );
       })}
@@ -113,9 +125,10 @@ export function UnlockReveal({ ev, reducedMotion, onCard, onInbox, onClose }: {
   );
 }
 
-function EventTile({ ev: full, onOpen }: { ev: EventView; onOpen: () => void }) {
+function EventTile({ ev: full, owner, onOpen }: { ev: EventView; owner?: string; onOpen: () => void }) {
   const stages = stagesOf(full);
-  const st = activeStage(full);
+  const unseen = owner ? unseenPieces(owner, full) : [];
+  const st = unseen.length ? stages.find((x) => unseen.some((i) => i >= x.offset && i < x.offset + x.pieces)) ?? activeStage(full) : activeStage(full);
   const ev = stageEvent(full, st);
   const rarity = rewardRarity(ev);
   const done = stages.every((x) => x.done);
@@ -123,7 +136,8 @@ function EventTile({ ev: full, onOpen }: { ev: EventView; onOpen: () => void }) 
   return (
     <article className={`event-tile rarity-edge-${rarity} ${done ? 'done' : ''}`}>
       <button type="button" className="event-tile-art" onClick={onOpen} aria-label={`${ev.name} öffnen`}>
-        <PuzzleBoard picture={rewardPicture(ev)} cols={ev.cols} rows={ev.rows} pieces={ev.pieces} have={ev.have} />
+        <PuzzleBoard picture={rewardPicture(ev)} cols={ev.cols} rows={ev.rows} pieces={ev.pieces} have={ev.have} newOnes={stageHave(st, unseen)} />
+        {unseen.length > 0 && <b className="new-badge" aria-label={`${unseen.length} neue Puzzleteile`}>{unseen.length}</b>}
       </button>
       <div className="event-tile-body">
         <h3>{ev.name}</h3>
@@ -133,22 +147,39 @@ function EventTile({ ev: full, onOpen }: { ev: EventView; onOpen: () => void }) 
         <p className="event-meta">{ev.phase === 'active' ? <><GameIcon name="hourglass" /> noch {timeLeftText(ev.run.endsAt)}</> : PHASE_LABEL[ev.phase]}</p>
         <div className="event-bar" aria-hidden="true"><i style={{ width: `${pct}%` }} /></div>
         <p className="event-count">{done ? '✓ Alle Karten freigeschaltet' : `${stages.length > 1 ? `Stufe ${st.index + 1}/${stages.length} · ` : ''}${ev.have.length} / ${ev.pieces} Fragmente`}</p>
-        <button type="button" className="btn btn-primary btn-small" onClick={onOpen}>Puzzle ansehen</button>
+        {unseen.length > 0 && <p className="event-new-hint">✦ {unseen.length === 1 ? 'Ein neues Teil' : `${unseen.length} neue Teile`} – einsetzen!</p>}
+        <button type="button" className="btn btn-primary btn-small" onClick={onOpen}>{unseen.length > 0 ? 'Teile einsetzen' : 'Puzzle ansehen'}</button>
       </div>
     </article>
   );
 }
 
-export function EventDetail({ ev: full, reducedMotion, onBack, onCard, onInbox, test = false }: {
+export function EventDetail({ ev: full, owner, reducedMotion, onBack, onCard, onInbox, test = false }: {
   ev: EventView; reducedMotion: boolean; onBack: () => void; onCard: (cardId: string, editionId: string) => void; onCollection?: () => void; onInbox?: () => void; test?: boolean;
+  /** Account whose seen pieces are remembered on this device (without it: the pieces given with this answer are new). */
+  owner?: string;
 }) {
   const stages = stagesOf(full);
-  // Stages completed with this visit (newest first): their unlock is shown once each.
-  const fresh = stages.filter((st) => st.done && stageHave(st, full.gained).length > 0).reverse();
-  const [reveals, setReveals] = useState(fresh.map((st) => st.index));
-  const [pick, setPick] = useState(activeStage(full).index);
+  // Pieces won but not put in place yet: the player taps them in; a stage's unlock follows its last piece.
+  const [unseen, setUnseen] = useState<number[]>(() => (owner ? unseenPieces(owner, full) : [...full.gained]));
+  const [placed, setPlaced] = useState<number[]>([]);
+  const [reveals, setReveals] = useState<number[]>([]);
+  const stageOf = (piece: number) => stages.find((x) => piece >= x.offset && piece < x.offset + x.pieces);
+  const firstNew = unseen.length ? stageOf(Math.min(...unseen)) : undefined;
+  const [pick, setPick] = useState((firstNew ?? activeStage(full)).index);
   const st = stages[pick] ?? activeStage(full);
   const ev = stageEvent(full, st);
+  const stageNew = stageHave(st, unseen);
+  const place = (pieces: number[]) => {
+    if (!pieces.length) return;
+    const left = unseen.filter((i) => !pieces.includes(i));
+    setUnseen(left);
+    setPlaced((p) => [...p, ...pieces]);
+    if (owner && !test) markSeen(owner, full.id, pieces);
+    // The last new piece of a completed stage: the card comes together.
+    const finished = stages.filter((x) => x.done && pieces.some((i) => stageOf(i) === x) && stageHave(x, left).length === 0).map((x) => x.index);
+    if (finished.length) setTimeout(() => setReveals((r) => [...r, ...finished]), reducedMotion ? 0 : 950);
+  };
   const done = st.done;
   const allDone = stages.every((x) => x.done);
   const locked = !done && st.index > activeStage(full).index;
@@ -174,19 +205,27 @@ export function EventDetail({ ev: full, reducedMotion, onBack, onCard, onInbox, 
                 <button key={x.index} type="button" role="tab" aria-selected={pick === x.index} className={`stage-chip rarity-edge-${r} ${pick === x.index ? 'active' : ''} ${x.done ? 'done' : ''} ${future ? 'future' : ''}`}
                   onClick={() => setPick(x.index)} aria-label={`Stufe ${x.index + 1}: ${RARITY_LABEL[r]}${x.done ? ', freigeschaltet' : future ? ', noch gesperrt' : ''}`}>
                   {x.reward && <span className="stage-card"><Card id={x.reward.cardId} size="xs" edition={x.reward.editionId} /></span>}
+                  {stageHave(x, unseen).length > 0 && <b className="new-badge" aria-label="neue Teile">{stageHave(x, unseen).length}</b>}
                   <span className={`stage-label rarity-text rarity-${r}`}>{x.done ? '✓ ' : future ? '🔒 ' : ''}{RARITY_LABEL[r]}</span>
                 </button>
               );
             })}
           </div>
         )}
-        <PuzzleBoard picture={rewardPicture(ev)} cols={ev.cols} rows={ev.rows} pieces={ev.pieces} have={ev.have} fresh={ev.gained} big />
+        {stageNew.length > 0 && (
+          <div className="event-new-banner" role="status">
+            <b>✦ {stageNew.length === 1 ? 'Du hast ein neues Puzzleteil!' : `Du hast ${stageNew.length} neue Puzzleteile!`}</b>
+            <span>Tippe auf die leuchtenden Felder, um sie einzusetzen.</span>
+            {stageNew.length > 1 && <button type="button" className="btn btn-small" onClick={() => place(stageNew.map((i) => i + st.offset))}>Alle einsetzen</button>}
+          </div>
+        )}
+        <PuzzleBoard picture={rewardPicture(ev)} cols={ev.cols} rows={ev.rows} pieces={ev.pieces} have={ev.have} fresh={reducedMotion ? [] : stageHave(st, placed)}
+          newOnes={stageNew} onPlace={(i) => place([i + st.offset])} big />
         <div className="event-progress">
           <b>{stages.length > 1 ? `Stufe ${st.index + 1}: ` : ''}{ev.have.length} / {ev.pieces} Fragmente</b>
           <div className="event-bar" aria-hidden="true"><i style={{ width: `${Math.round((ev.have.length / ev.pieces) * 100)}%` }} /></div>
           <span className="muted small">{allDone ? '✓ Alle Karten freigeschaltet' : done ? '✓ Diese Karte ist freigeschaltet' : locked ? `Vorschau – wird frei, sobald Stufe ${st.index} geschafft ist` : full.phase === 'active' ? `Event endet in ${timeLeftText(full.run.endsAt)}` : 'Event beendet – dein Fortschritt bleibt, wenn es wiederkommt.'}</span>
         </div>
-        {ev.gained.length > 0 && !done && <p className="event-gained">+{ev.gained.length} neue{ev.gained.length === 1 ? 's' : ''} Fragment{ev.gained.length === 1 ? '' : 'e'}!</p>}
 
         <section className="event-reward">
           <h2 className="section-title">{stages.length > 1 ? `Belohnung Stufe ${st.index + 1}` : 'Belohnung'}</h2>
@@ -230,7 +269,9 @@ export function EventDetail({ ev: full, reducedMotion, onBack, onCard, onInbox, 
   );
 }
 
-export function Events({ reducedMotion, onAdopt, onBack, onCard, onCollection, onInbox, onNewCards }: {
+export function Events({ owner, reducedMotion, onAdopt, onBack, onCard, onCollection, onInbox, onNewCards }: {
+  /** The signed-in account (pieces it has seen are remembered on this device). */
+  owner: string;
   reducedMotion: boolean; onAdopt: (c: CloudSave) => void; onBack: () => void; onCard: (cardId: string, editionId: string) => void; onCollection: () => void;
   onInbox: () => void;
   /** Cards just sent to the Postfach that this screen does not show itself (the App shows them). */
@@ -245,9 +286,12 @@ export function Events({ reducedMotion, onAdopt, onBack, onCard, onCollection, o
       if (!alive) return;
       if (r === 'offline') return setData('offline');
       if (r.cloud) onAdopt(r.cloud);
+      noteEvents(owner, r.events);
       setData(r.events);
-      // A puzzle just completed: open it so the unlock is shown.
-      const fresh = r.events.find((e) => stagesOf(e).some((st) => st.done && stageHave(st, e.gained).length > 0));
+      // New pieces waiting (or a puzzle just completed): open that event so they can be put in place.
+      const fresh = r.events.find((e) => e.phase === 'active' && unseenPieces(owner, e).length > 0)
+        ?? r.events.find((e) => unseenPieces(owner, e).length > 0)
+        ?? r.events.find((e) => stagesOf(e).some((st) => st.done && stageHave(st, e.gained).length > 0));
       if (fresh) setOpen(fresh.id);
       // Cards sent now without a stage completed on this visit (e.g. completed earlier): shown by the App.
       const shown = new Set(r.events.flatMap((e) => stagesOf(e).filter((st) => st.done && stageHave(st, e.gained).length > 0).map((st) => `${e.id}:${st.index}`)));
@@ -260,7 +304,7 @@ export function Events({ reducedMotion, onAdopt, onBack, onCard, onCollection, o
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const ev = Array.isArray(data) ? data.find((e) => e.id === open) : null;
-  if (ev) return <EventDetail ev={ev} reducedMotion={reducedMotion} onBack={() => setOpen(null)} onCard={onCard} onCollection={onCollection} onInbox={onInbox} />;
+  if (ev) return <EventDetail key={ev.id} ev={ev} owner={owner} reducedMotion={reducedMotion} onBack={() => setOpen(null)} onCard={onCard} onCollection={onCollection} onInbox={onInbox} />;
   const list = Array.isArray(data) ? data.filter((e) => (tab === 'active' ? e.phase === 'active' : e.phase !== 'active')) : [];
   return (
     <main className="screen events">
@@ -275,7 +319,7 @@ export function Events({ reducedMotion, onAdopt, onBack, onCard, onCollection, o
         {Array.isArray(data) && list.length === 0 && (
           <p className="shop-note">{tab === 'active' ? 'Gerade läuft kein Event. Schau bald wieder vorbei!' : 'Noch keine vergangenen Events.'}</p>
         )}
-        <div className="event-list">{list.map((e) => <EventTile key={e.id} ev={e} onOpen={() => setOpen(e.id)} />)}</div>
+        <div className="event-list">{list.map((e) => <EventTile key={e.id} ev={e} owner={owner} onOpen={() => setOpen(e.id)} />)}</div>
       </div>
     </main>
   );

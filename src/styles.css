@@ -3107,3 +3107,26 @@ label.btn.disabled { opacity: .45; }
 .theme-seg { justify-content: center; }
 .theme-seg .seg { min-width: 96px; }
 .theme-pick-hint { margin: 0; text-align: center; }
+
+/* ---------- Puzzle-Events: new pieces waiting to be put in place ---------- */
+.new-badge { position: absolute; top: -6px; right: -6px; z-index: 2; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--glow); color: #0b1120;
+  font: 900 12px/20px var(--f-body); text-align: center; box-shadow: 0 0 10px var(--glow); animation: tab-dot-pulse 1.8s ease-in-out infinite; }
+.menu-event, .event-tile-art, .stage-chip { position: relative; }
+.menu-event.has-new { border-color: var(--glow); box-shadow: 0 0 22px rgba(69, 227, 207, 0.35); }
+.menu-event .new-badge { top: 4px; left: 62px; right: auto; }
+.menu-event-text small.menu-event-new { color: var(--glow); font-weight: 700; }
+.event-new-hint { margin: 4px 0; color: var(--glow); font-weight: 700; font-size: 13px; }
+.event-new-banner { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 0 auto 10px; padding: 10px 12px; max-width: 360px; text-align: center;
+  border-radius: var(--radius); border: 1px solid var(--glow); background: rgba(69, 227, 207, 0.1); box-shadow: 0 0 16px rgba(69, 227, 207, 0.2); }
+.event-new-banner b { color: var(--glow); font-size: 15px; }
+.event-new-banner span { font-size: 13px; color: var(--muted); }
+button.puzzle-piece { padding: 0; border: 0; cursor: pointer; font: inherit; }
+.puzzle-piece.new { background: radial-gradient(circle at 50% 45%, rgba(69, 227, 207, 0.55), rgba(20, 60, 80, 0.9) 70%) !important;
+  box-shadow: inset 0 0 0 2px var(--glow), 0 0 12px var(--glow); animation: piece-wait 1.4s ease-in-out infinite; z-index: 1; }
+.puzzle-new-mark { color: #eafffb; text-shadow: 0 0 10px var(--glow), 0 0 4px #fff; }
+@keyframes piece-wait { 50% { transform: scale(0.92); box-shadow: inset 0 0 0 2px #fff, 0 0 20px var(--glow); } }
+.puzzle-piece.fresh { animation: piece-place 0.9s cubic-bezier(.2, .9, .3, 1.3) both; }
+@keyframes piece-place { 0% { transform: translateY(-40%) scale(1.6) rotate(-10deg); opacity: 0; filter: brightness(2.5); box-shadow: 0 0 30px var(--glow); }
+  55% { transform: scale(0.95); opacity: 1; } 100% { transform: none; filter: none; box-shadow: none; } }
+.reduced-motion .puzzle-piece.new, .reduced-motion .new-badge, .reduced-motion .puzzle-piece.fresh { animation: none; }
+@media (prefers-reduced-motion: reduce) { .puzzle-piece.new, .new-badge, .puzzle-piece.fresh { animation: none; } }

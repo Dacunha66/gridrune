@@ -1077,3 +1077,10 @@ html.theme-light .menu-raid-art .gi:where(:not(.board *)) {
 html.theme-light .raid-hp-bar i:where(:not(.board *)) {
     background: linear-gradient(90deg, rgb(223, 172, 172), #f87171)
 }
+html.theme-light .puzzle-piece.new:where(:not(.board *)) {
+    background: radial-gradient(circle at 50% 45%, rgba(69, 227, 207, 0.55), rgba(236, 227, 208, 0.99) 70%) !important
+}
+html.theme-light .puzzle-new-mark:where(:not(.board *)) {
+    color: rgb(0, 73, 59);
+    text-shadow: 0 0 10px var(--glow), 0 0 4px rgba(128, 128, 128, 0.25)
+}

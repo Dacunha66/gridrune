@@ -30,6 +30,7 @@ import { equipEdition, setEditions, setPuzzles } from './game/puzzles';
 import { EventView, NewCard, fetchEvents, loadEditions, loadPuzzles } from './game/puzzleApi';
 import { setEquippedEditions, setEquippedFrame } from './game/editionArt';
 import { Events, NewCardNotice } from './screens/Events';
+import { noteEvents, unseenPieces } from './game/eventSeen';
 import { setPackLooks } from './game/shop';
 import { ACTIVE, Design, DesignState, setActiveDesigns } from './game/designs';
 import { PageArt } from './components/DesignArt';
@@ -309,8 +310,10 @@ export function App() {
     fetchEvents().then((r) => {
       if (!alive || r === 'offline') return;
       if (r.cloud) cloud.adoptServer(r.cloud);
+      if (cloud.uid) noteEvents(cloud.uid, r.events);
       const active = r.events.filter((e) => e.phase === 'active');
-      setEventCard(active.find((e) => !e.completedAt) ?? active[0] ?? null);
+      const fresh = cloud.uid ? active.find((e) => unseenPieces(cloud.uid!, e).length > 0) : undefined;
+      setEventCard(fresh ?? active.find((e) => !e.completedAt) ?? active[0] ?? null);
       // A puzzle card was finished (its fragments came in the background): show it and where it is.
       if (r.newCards.length) {
         setNewCards((c) => [...c, ...r.newCards]);
@@ -435,6 +438,9 @@ export function App() {
     const pending = pendingRecords.current;
     if (pending) setTimeout(() => applyRecords(pending), 0);
   }, [applyRecords]);
+  /** Puzzle pieces of the start screen's event won but not put in place yet (read on every render: the Events screen marks them). */
+  const eventNewPieces = eventCard && cloud.uid ? unseenPieces(cloud.uid, eventCard) : [];
+  const eventNew = eventNewPieces.length;
   /** Shared top line of the bottom-bar areas (Shop and Erfolge use it too). */
   const menuTop = (
     <MenuTop coins={save.coins} stones={account?.kind === 'signedIn' ? save.stones : null} account={account?.kind === 'signedIn' ? account.account.name : account?.kind === 'signedOut' ? 'guest' : null}
@@ -444,7 +450,7 @@ export function App() {
   );
   /** The menu's bottom bar under Shop and Erfolge (same tabs as in the menu). */
   const tabBar = (active: TabBarItem) => (
-    <MenuTabBar active={active} questsReady={questsReady} shopReady={shopReady} chatNew={chatNew} showQuests={!!account} onTab={(t) => {
+    <MenuTabBar active={active} questsReady={questsReady} shopReady={shopReady} chatNew={chatNew} eventNew={eventNew} showQuests={!!account} onTab={(t) => {
       if (t === 'shop') return setScreen({ name: 'shop' });
       if (t === 'quests') return setScreen({ name: 'quests' });
       if (t === 'community') return setScreen({ name: 'community' });
@@ -619,6 +625,7 @@ export function App() {
           onAvatars={account?.kind === 'signedIn' && cloud.uid ? () => setScreen({ name: 'avatars' }) : undefined}
           nextSteps={nextSteps}
           eventCard={eventCard}
+          eventNewPieces={eventNewPieces}
           raidCard={raidCard}
           onEvents={cloud.uid && cloud.phase === 'ready' ? () => setScreen({ name: 'events' }) : undefined}
           onCommunity={() => setScreen({ name: 'community' })}
@@ -645,7 +652,7 @@ export function App() {
         </main>
       )}
       {screen.name === 'events' && cloud.uid && (
-        <Events reducedMotion={reducedMotion} onAdopt={cloud.adoptServer} onBack={toMenu}
+        <Events owner={cloud.uid} reducedMotion={reducedMotion} onAdopt={cloud.adoptServer} onBack={toMenu}
           onCard={(cardId) => setScreen({ name: 'collection', focus: cardId })} onCollection={() => setScreen({ name: 'collection' })}
           onInbox={() => setScreen({ name: 'inbox' })} onNewCards={(c) => setNewCards((x) => [...x, ...c])} />
       )}

@@ -40,6 +40,19 @@
   `netlify.toml` als TOML gelesen. Nicht prüfbar: echter Netlify-Build (Guthaben aufgebraucht), Weitergabe von
   `?hell` (macht Netlify standardmäßig, im Test-Server nicht nachgebaut).
 
+## Events: neue Puzzleteile sichtbar machen (16.12.)
+
+- Ursache: Die Startseite fragt die Events im Hintergrund ab; dabei vergibt der Server verdiente Teile sofort. Die
+  Info „neu“ ging dabei verloren – beim Öffnen des Events war nichts mehr markiert.
+- Neu: Das Spiel merkt sich pro Konto und Event auf dem Gerät, welche Teile schon eingesetzt sind (`src/game/eventSeen.ts`).
+  Neue Teile: blaue Zahl auf der Event-Karte der Startseite (und auf „Start“ in der Leiste, wenn man woanders ist),
+  Text „Neues Puzzleteil – antippen und einsetzen!“. Events öffnet direkt das Event mit neuen Teilen; dort leuchten
+  die neuen Felder (✦), Antippen setzt das Teil mit Animation ein; bei mehreren gibt es „Alle einsetzen“. Ist eine
+  Stufe damit komplett, folgt danach die Freischalt-Animation. Stufen-Knöpfe und Event-Kacheln zeigen ebenfalls die Zahl.
+- Erstes Mal auf einem Gerät: nur die gerade vergebenen Teile gelten als neu (keine Flut alter Teile).
+- Geprüft: 445 Tests, neuer Browser-Test (Zahl auf der Startseite → Event → Teil antippen → 3/4, Zahl weg), hell und
+  dunkel angesehen. Nicht auf dem echten Handy geprüft. Nur Oberfläche – Server und Engine unverändert.
+
 ## Raid-Boss-Rotation: 16 neue Bosse (16.12.)
 
 - Reihenfolge Feuer → Frost → Schatten → Magier → Krieger → Natur, 3 Bosse je Element, je 2 Wochen. Vorhanden waren

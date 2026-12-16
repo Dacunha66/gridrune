@@ -71,7 +71,7 @@ const UID = '11111111-2222-4333-8444-555555555555';
  * A signed-in player without a real server: a made-up session and every Supabase request answered here (the tower
  * floors from supabase/content/turm-t001-t010.json). Nothing reaches the real database.
  */
-export async function mockAccount(page: Page, opts: { towerCleared?: number } = {}) {
+export async function mockAccount(page: Page, opts: { towerCleared?: number; events?: () => unknown[] } = {}) {
   const exp = Math.floor(Date.now() / 1000) + 7 * 86400;
   const user = { id: UID, aud: 'authenticated', role: 'authenticated', email: 'test@example.invalid', user_metadata: { display_name: 'Testspieler' }, app_metadata: {}, created_at: new Date().toISOString() };
   const session = { access_token: 'mock-token', token_type: 'bearer', expires_in: 604800, expires_at: exp, refresh_token: 'mock', user };
@@ -81,7 +81,7 @@ export async function mockAccount(page: Page, opts: { towerCleared?: number } = 
     if (name === 'game' && action === 'tower-status') return { ok: true, cleared: opts.towerCleared ?? 0, rewarded: [] };
     if (name === 'inbox') return { items: [] };
     if (name === 'raid') return { raid: null };
-    if (name === 'events') return { events: [], newCards: [] };
+    if (name === 'events') return { events: opts.events?.() ?? [], newCards: [] };
     if (name === 'save-sync') return { version: 2 };
     return { error: 'mock' };
   };

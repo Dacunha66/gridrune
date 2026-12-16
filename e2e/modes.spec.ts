@@ -72,3 +72,36 @@ test('Turm mit Konto: Etagenliste, Fortschritt, Etage öffnen, Kampf startbar', 
   await page.getByRole('button', { name: /^Etage 4: / }).click();
   await expect(page.getByRole('button', { name: /Gesperrt/ })).toBeDisabled();
 });
+
+test('Event: neues Puzzleteil – Zahl auf der Startseite, im Event antippen und einsetzen', async ({ page }) => {
+  // The server gives a piece with the first lookup (in the background on the start screen); later answers no longer say "gained".
+  let calls = 0;
+  const day = 86400_000;
+  await mockAccount(page, {
+    events: () => {
+      calls++;
+      return [{
+        id: 'pz99', name: 'Testevent', description: '', image: null, pieces: 4, cols: 2, rows: 2, phase: 'active',
+        run: { id: 'r1', startsAt: new Date(Date.now() - day).toISOString(), endsAt: new Date(Date.now() + 5 * day).toISOString() },
+        reward: { type: 'edition', editionId: 'ed01', cardId: 'c01', name: 'Testedition', image: null, frame: 'none' },
+        have: [0, 1, 2], completedAt: null, tasks: [], gained: calls === 1 ? [2] : [],
+      }];
+    },
+  });
+  await page.goto('/');
+  const card = page.locator('.menu-event');
+  await expect(card.getByLabel('1 neue Puzzleteile')).toBeVisible({ timeout: 20_000 });
+  await expect(card).toContainText('Neues Puzzleteil');
+  await card.click();
+  await expect(page.getByText('Du hast ein neues Puzzleteil!')).toBeVisible({ timeout: 15_000 });
+  await expect(page.locator('.puzzle-board.big .puzzle-piece.on')).toHaveCount(2);
+  await page.getByRole('button', { name: 'Neues Puzzleteil einsetzen' }).click();
+  await expect(page.getByText('Du hast ein neues Puzzleteil!')).toHaveCount(0);
+  await expect(page.locator('.puzzle-board.big .puzzle-piece.on')).toHaveCount(3);
+  // Back on the start screen the number is gone (also after the next lookup).
+  await page.getByRole('button', { name: /Zurück/ }).first().click();
+  await page.getByRole('button', { name: /Zurück/ }).first().click();
+  await expect(page.locator('.menu-play')).toBeVisible();
+  await expect(page.locator('.menu-event')).toContainText('3 / 4 Fragmente');
+  await expect(page.locator('.menu-event .new-badge')).toHaveCount(0);
+});
