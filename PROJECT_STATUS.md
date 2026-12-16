@@ -164,6 +164,12 @@ Planung, Rechtliches und Tests auf echten Geräten.
   **Du:** Netlify-Builds NICHT stoppen, bis die Weiterleitung einmal veröffentlicht ist (nächster Abrechnungszeitraum
   oder „Trigger deploy“); danach dürfen sie aus. Prüfen: gridrune.netlify.app öffnen → landet bei workers.dev.
 
+### Raid-Boss-Rotation (16.12.)
+- 16 Bosse raid04–raid19 veröffentlicht (Rotation Feuer → Frost → Schatten → Magier → Krieger → Natur, 3 Runden, bis
+  01.08.2027). raid04 gestartet. **Offen:** entweder die Server-Regel einspielen (`supabase/pending/`, braucht Freigabe)
+  und dann alle Bosse auf einmal starten – oder alle 2 Wochen den nächsten Boss im Admin starten (03.01. Magier 1).
+  Boss-Bilder für alle 16 fehlen (Raid zeigt solange das Raid-Symbol). Nach dem 01.08.2027 neue Runde anlegen.
+
 ### A. Dringend (diese Woche)
 - ~~Raid und Event laufen am 06.12. aus~~ → **Nachfolger als Entwurf angelegt (04.12.):** Frost-Raid „Herz des Ewigen
   Winters“ (06.–20.12., 12.000 LP) und Event „Wintersonnenwende“ (07.12.–04.01.). **Beide veröffentlicht, Raid

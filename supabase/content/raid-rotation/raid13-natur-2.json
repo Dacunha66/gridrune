@@ -1,0 +1,158 @@
+{
+ "cls": "natur",
+ "name": "Das Dornenlabyrinth",
+ "bossName": "Dornenkönig Thornak",
+ "image": null,
+ "maxHp": 15000,
+ "damage": {
+  "max": 1200,
+  "win": 500,
+  "draw": 300,
+  "loss": 100,
+  "perField": 100
+ },
+ "startsAt": "2027-04-25T00:00:00.000Z",
+ "endsAt": "2027-05-09T00:00:00.000Z",
+ "phases": [
+  {
+   "name": "Verschlungene Pfade",
+   "threshold": 100,
+   "level": "medium",
+   "rune": "rn05",
+   "prefer": [
+    "natur"
+   ],
+   "arenaId": "a12",
+   "mechanic": "Thornak stärkt die eigenen Naturkarten (Rune des Waldes). Gelände: Wald.",
+   "deck": [
+    "u07",
+    "c147",
+    "u09",
+    "u08",
+    "c151",
+    "c146",
+    "c163",
+    "r06"
+   ]
+  },
+  {
+   "name": "Dornenwände",
+   "threshold": 70,
+   "level": "hard",
+   "rune": "rn04",
+   "prefer": [
+    "natur"
+   ],
+   "arenaId": "a07",
+   "mechanic": "Thornak verflucht eine deiner Karten (Rune des Fluchs). Gelände: Wald.",
+   "deck": [
+    "c146",
+    "c163",
+    "r06",
+    "c153",
+    "c154",
+    "c159",
+    "c157",
+    "e05"
+   ]
+  },
+  {
+   "name": "Herz des Labyrinths",
+   "threshold": 30,
+   "level": "nightmare",
+   "rune": "rn05",
+   "prefer": [
+    "natur"
+   ],
+   "arenaId": "a20",
+   "mechanic": "Letzte Phase – Albtraum-Stärke: Thornak stärkt die eigenen Naturkarten (Rune des Waldes). Gelände: Wald.",
+   "deck": [
+    "c159",
+    "c157",
+    "e05",
+    "c162",
+    "l03",
+    "c155",
+    "c165",
+    "c164"
+   ]
+  }
+ ],
+ "status": "published",
+ "version": 1,
+ "updatedAt": "2026-12-16T08:00:00.000Z",
+ "dailyLimit": 5,
+ "milestones": [
+  {
+   "damage": 1200,
+   "reward": {
+    "type": "coins",
+    "amount": 150
+   }
+  },
+  {
+   "damage": 3000,
+   "reward": {
+    "type": "pack",
+    "amount": 1,
+    "packId": "abenteurer"
+   }
+  },
+  {
+   "damage": 6000,
+   "reward": {
+    "type": "coins",
+    "amount": 300
+   }
+  },
+  {
+   "damage": 10000,
+   "reward": {
+    "type": "pack",
+    "amount": 1,
+    "packId": "helden"
+   }
+  },
+  {
+   "damage": 13500,
+   "reward": {
+    "type": "stones",
+    "amount": 35
+   }
+  }
+ ],
+ "description": "Thornak hat den Wald in ein lebendes Labyrinth verwandelt. Wer sich verirrt, wird Teil seiner Dornen.",
+ "globalRewards": [
+  {
+   "reward": {
+    "type": "coins",
+    "amount": 75
+   },
+   "percent": 25
+  },
+  {
+   "reward": {
+    "type": "coins",
+    "amount": 150
+   },
+   "percent": 50
+  },
+  {
+   "reward": {
+    "type": "coins",
+    "amount": 200
+   },
+   "percent": 75
+  },
+  {
+   "reward": {
+    "type": "pack",
+    "amount": 1,
+    "packId": "helden"
+   },
+   "percent": 100
+  }
+ ],
+ "resumeMinutes": 30,
+ "minAttacksForGlobal": 1
+}

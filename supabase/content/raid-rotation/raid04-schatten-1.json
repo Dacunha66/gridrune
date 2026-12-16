@@ -1,0 +1,158 @@
+{
+ "cls": "schatten",
+ "name": "Die Nacht ohne Mond",
+ "bossName": "Schattenfürstin Nyxara",
+ "image": null,
+ "maxHp": 12000,
+ "damage": {
+  "max": 1200,
+  "win": 500,
+  "draw": 300,
+  "loss": 100,
+  "perField": 100
+ },
+ "startsAt": "2026-12-20T00:00:00.000Z",
+ "endsAt": "2027-01-03T00:00:00.000Z",
+ "phases": [
+  {
+   "name": "Dämmerung",
+   "threshold": 100,
+   "level": "medium",
+   "rune": "rn04",
+   "prefer": [
+    "schatten"
+   ],
+   "arenaId": "a05",
+   "mechanic": "Nyxara verflucht eine deiner Karten (Rune des Fluchs). Gelände: Schatten.",
+   "deck": [
+    "c231",
+    "c227",
+    "c229",
+    "c230",
+    "c23",
+    "c238",
+    "u24",
+    "c237"
+   ]
+  },
+  {
+   "name": "Mondlose Nacht",
+   "threshold": 70,
+   "level": "hard",
+   "rune": "rn01",
+   "prefer": [
+    "schatten"
+   ],
+   "arenaId": "a12",
+   "mechanic": "Nyxara dreht eine eigene Karte (Rune der Verdrehung). Gelände: Schatten.",
+   "deck": [
+    "u24",
+    "c237",
+    "c236",
+    "c240",
+    "r12",
+    "c241",
+    "c242",
+    "r03"
+   ]
+  },
+  {
+   "name": "Herz der Finsternis",
+   "threshold": 30,
+   "level": "nightmare",
+   "rune": "rn04",
+   "prefer": [
+    "schatten"
+   ],
+   "arenaId": "a30",
+   "mechanic": "Letzte Phase – Albtraum-Stärke: Nyxara verflucht eine deiner Karten (Rune des Fluchs). Gelände: Schatten.",
+   "deck": [
+    "c241",
+    "e06",
+    "c244",
+    "c247",
+    "e09",
+    "c248",
+    "l04",
+    "m02"
+   ]
+  }
+ ],
+ "status": "published",
+ "version": 1,
+ "updatedAt": "2026-12-16T08:00:00.000Z",
+ "dailyLimit": 5,
+ "milestones": [
+  {
+   "damage": 1000,
+   "reward": {
+    "type": "coins",
+    "amount": 100
+   }
+  },
+  {
+   "damage": 2500,
+   "reward": {
+    "type": "pack",
+    "amount": 1,
+    "packId": "abenteurer"
+   }
+  },
+  {
+   "damage": 5000,
+   "reward": {
+    "type": "coins",
+    "amount": 250
+   }
+  },
+  {
+   "damage": 8000,
+   "reward": {
+    "type": "pack",
+    "amount": 1,
+    "packId": "helden"
+   }
+  },
+  {
+   "damage": 11000,
+   "reward": {
+    "type": "stones",
+    "amount": 25
+   }
+  }
+ ],
+ "description": "Seit der Mond verschwunden ist, kriechen die Schatten aus dem Schattenreich in alle Welten. Nyxara nährt sich von der Dunkelheit – nur gemeinsam bringen die Runenträger das Licht zurück.",
+ "globalRewards": [
+  {
+   "reward": {
+    "type": "coins",
+    "amount": 50
+   },
+   "percent": 25
+  },
+  {
+   "reward": {
+    "type": "coins",
+    "amount": 100
+   },
+   "percent": 50
+  },
+  {
+   "reward": {
+    "type": "coins",
+    "amount": 150
+   },
+   "percent": 75
+  },
+  {
+   "reward": {
+    "type": "pack",
+    "amount": 1,
+    "packId": "helden"
+   },
+   "percent": 100
+  }
+ ],
+ "resumeMinutes": 30,
+ "minAttacksForGlobal": 1
+}

@@ -1,0 +1,158 @@
+{
+ "cls": "feuer",
+ "name": "Herz des Weltenbrands",
+ "bossName": "Flammenkaiserin Pyra",
+ "image": null,
+ "maxHp": 18000,
+ "damage": {
+  "max": 1200,
+  "win": 500,
+  "draw": 300,
+  "loss": 100,
+  "perField": 100
+ },
+ "startsAt": "2027-05-09T00:00:00.000Z",
+ "endsAt": "2027-05-23T00:00:00.000Z",
+ "phases": [
+  {
+   "name": "Glutwellen",
+   "threshold": 100,
+   "level": "hard",
+   "rune": "rn04",
+   "prefer": [
+    "feuer"
+   ],
+   "arenaId": "a37",
+   "mechanic": "Pyra verflucht eine deiner Karten (Rune des Fluchs). Gelände: Lava.",
+   "deck": [
+    "r07",
+    "c184",
+    "c186",
+    "c185",
+    "c192",
+    "e01",
+    "e13",
+    "c191"
+   ]
+  },
+  {
+   "name": "Flammenthron",
+   "threshold": 70,
+   "level": "hard",
+   "rune": "rn03",
+   "prefer": [
+    "feuer"
+   ],
+   "arenaId": "a17",
+   "mechanic": "Pyra stärkt die eigenen Feuerkarten (Rune der Glut). Gelände: Lava.",
+   "deck": [
+    "c184",
+    "c186",
+    "e01",
+    "e13",
+    "c193",
+    "c194",
+    "l05",
+    "m04"
+   ]
+  },
+  {
+   "name": "Weltenbrand",
+   "threshold": 30,
+   "level": "nightmare",
+   "rune": "rn02",
+   "prefer": [
+    "feuer"
+   ],
+   "arenaId": "a16",
+   "mechanic": "Letzte Phase – Albtraum-Stärke: Pyra lässt eine Karte ein zweites Mal zuschlagen (Rune des Nachhalls). Gelände: Lava.",
+   "deck": [
+    "e13",
+    "c191",
+    "c189",
+    "c194",
+    "l05",
+    "c193",
+    "c195",
+    "m04"
+   ]
+  }
+ ],
+ "status": "published",
+ "version": 1,
+ "updatedAt": "2026-12-16T08:00:00.000Z",
+ "dailyLimit": 5,
+ "milestones": [
+  {
+   "damage": 1500,
+   "reward": {
+    "type": "coins",
+    "amount": 200
+   }
+  },
+  {
+   "damage": 3500,
+   "reward": {
+    "type": "pack",
+    "amount": 1,
+    "packId": "abenteurer"
+   }
+  },
+  {
+   "damage": 7500,
+   "reward": {
+    "type": "coins",
+    "amount": 400
+   }
+  },
+  {
+   "damage": 12000,
+   "reward": {
+    "type": "pack",
+    "amount": 1,
+    "packId": "helden"
+   }
+  },
+  {
+   "damage": 16000,
+   "reward": {
+    "type": "stones",
+    "amount": 50
+   }
+  }
+ ],
+ "description": "Die Flammenkaiserin hat das Herz des Weltenbrands entzündet. Wird es nicht gelöscht, brennen alle Welten.",
+ "globalRewards": [
+  {
+   "reward": {
+    "type": "coins",
+    "amount": 100
+   },
+   "percent": 25
+  },
+  {
+   "reward": {
+    "type": "coins",
+    "amount": 200
+   },
+   "percent": 50
+  },
+  {
+   "reward": {
+    "type": "stones",
+    "amount": 20
+   },
+   "percent": 75
+  },
+  {
+   "reward": {
+    "type": "pack",
+    "amount": 1,
+    "packId": "helden"
+   },
+   "percent": 100
+  }
+ ],
+ "resumeMinutes": 30,
+ "minAttacksForGlobal": 1
+}

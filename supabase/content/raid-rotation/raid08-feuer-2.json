@@ -1,0 +1,158 @@
+{
+ "cls": "feuer",
+ "name": "Das Erwachen des Vulkans",
+ "bossName": "Magmawyrm Ignarok",
+ "image": null,
+ "maxHp": 15000,
+ "damage": {
+  "max": 1200,
+  "win": 500,
+  "draw": 300,
+  "loss": 100,
+  "perField": 100
+ },
+ "startsAt": "2027-02-14T00:00:00.000Z",
+ "endsAt": "2027-02-28T00:00:00.000Z",
+ "phases": [
+  {
+   "name": "Rauchsäulen",
+   "threshold": 100,
+   "level": "medium",
+   "rune": "rn03",
+   "prefer": [
+    "feuer"
+   ],
+   "arenaId": "a24",
+   "mechanic": "Ignarok stärkt die eigenen Feuerkarten (Rune der Glut). Gelände: Lava.",
+   "deck": [
+    "c179",
+    "c181",
+    "c177",
+    "c173",
+    "c186",
+    "c185",
+    "c182",
+    "c180"
+   ]
+  },
+  {
+   "name": "Lavafluss",
+   "threshold": 70,
+   "level": "hard",
+   "rune": "rn04",
+   "prefer": [
+    "feuer"
+   ],
+   "arenaId": "a09",
+   "mechanic": "Ignarok verflucht eine deiner Karten (Rune des Fluchs). Gelände: Lava.",
+   "deck": [
+    "c185",
+    "c182",
+    "c180",
+    "c187",
+    "c191",
+    "c189",
+    "c190",
+    "c192"
+   ]
+  },
+  {
+   "name": "Feuersturm",
+   "threshold": 30,
+   "level": "nightmare",
+   "rune": "rn02",
+   "prefer": [
+    "feuer"
+   ],
+   "arenaId": "a21",
+   "mechanic": "Letzte Phase – Albtraum-Stärke: Ignarok lässt eine Karte ein zweites Mal zuschlagen (Rune des Nachhalls). Gelände: Lava.",
+   "deck": [
+    "c189",
+    "c190",
+    "c192",
+    "c193",
+    "c194",
+    "l05",
+    "c195",
+    "m04"
+   ]
+  }
+ ],
+ "status": "published",
+ "version": 1,
+ "updatedAt": "2026-12-16T08:00:00.000Z",
+ "dailyLimit": 5,
+ "milestones": [
+  {
+   "damage": 1200,
+   "reward": {
+    "type": "coins",
+    "amount": 150
+   }
+  },
+  {
+   "damage": 3000,
+   "reward": {
+    "type": "pack",
+    "amount": 1,
+    "packId": "abenteurer"
+   }
+  },
+  {
+   "damage": 6000,
+   "reward": {
+    "type": "coins",
+    "amount": 300
+   }
+  },
+  {
+   "damage": 10000,
+   "reward": {
+    "type": "pack",
+    "amount": 1,
+    "packId": "helden"
+   }
+  },
+  {
+   "damage": 13500,
+   "reward": {
+    "type": "stones",
+    "amount": 35
+   }
+  }
+ ],
+ "description": "Tief unter dem Glutgebirge regt sich der Magmawyrm. Jeder seiner Atemzüge lässt Lava aus dem Boden steigen.",
+ "globalRewards": [
+  {
+   "reward": {
+    "type": "coins",
+    "amount": 75
+   },
+   "percent": 25
+  },
+  {
+   "reward": {
+    "type": "coins",
+    "amount": 150
+   },
+   "percent": 50
+  },
+  {
+   "reward": {
+    "type": "coins",
+    "amount": 200
+   },
+   "percent": 75
+  },
+  {
+   "reward": {
+    "type": "pack",
+    "amount": 1,
+    "packId": "helden"
+   },
+   "percent": 100
+  }
+ ],
+ "resumeMinutes": 30,
+ "minAttacksForGlobal": 1
+}

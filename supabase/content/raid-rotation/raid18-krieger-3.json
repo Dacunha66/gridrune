@@ -1,0 +1,158 @@
+{
+ "cls": "krieger",
+ "name": "Die Letzte Schlacht",
+ "bossName": "Titanenkönig Varrok",
+ "image": null,
+ "maxHp": 18000,
+ "damage": {
+  "max": 1200,
+  "win": 500,
+  "draw": 300,
+  "loss": 100,
+  "perField": 100
+ },
+ "startsAt": "2027-07-04T00:00:00.000Z",
+ "endsAt": "2027-07-18T00:00:00.000Z",
+ "phases": [
+  {
+   "name": "Aufmarsch",
+   "threshold": 100,
+   "level": "hard",
+   "rune": "rn06",
+   "prefer": [
+    "krieger"
+   ],
+   "arenaId": "a14",
+   "mechanic": "Varrok tauscht die eigene Hand aus (Rune der Hand). Gelände: Schlachtfeld.",
+   "deck": [
+    "r13",
+    "r04",
+    "c112",
+    "r20",
+    "e14",
+    "c116",
+    "c117",
+    "e08"
+   ]
+  },
+  {
+   "name": "Titanenschritt",
+   "threshold": 70,
+   "level": "hard",
+   "rune": "rn04",
+   "prefer": [
+    "krieger"
+   ],
+   "arenaId": "a10",
+   "mechanic": "Varrok verflucht eine deiner Karten (Rune des Fluchs). Gelände: Schlachtfeld.",
+   "deck": [
+    "r04",
+    "c112",
+    "c116",
+    "c117",
+    "l08",
+    "c119",
+    "c120",
+    "c121"
+   ]
+  },
+  {
+   "name": "Die Letzte Schlacht",
+   "threshold": 30,
+   "level": "nightmare",
+   "rune": "rn02",
+   "prefer": [
+    "krieger"
+   ],
+   "arenaId": "a19",
+   "mechanic": "Letzte Phase – Albtraum-Stärke: Varrok lässt eine Karte ein zweites Mal zuschlagen (Rune des Nachhalls). Gelände: Schlachtfeld.",
+   "deck": [
+    "c117",
+    "e08",
+    "e03",
+    "c119",
+    "c120",
+    "l08",
+    "m03",
+    "c121"
+   ]
+  }
+ ],
+ "status": "published",
+ "version": 1,
+ "updatedAt": "2026-12-16T08:00:00.000Z",
+ "dailyLimit": 5,
+ "milestones": [
+  {
+   "damage": 1500,
+   "reward": {
+    "type": "coins",
+    "amount": 200
+   }
+  },
+  {
+   "damage": 3500,
+   "reward": {
+    "type": "pack",
+    "amount": 1,
+    "packId": "abenteurer"
+   }
+  },
+  {
+   "damage": 7500,
+   "reward": {
+    "type": "coins",
+    "amount": 400
+   }
+  },
+  {
+   "damage": 12000,
+   "reward": {
+    "type": "pack",
+    "amount": 1,
+    "packId": "helden"
+   }
+  },
+  {
+   "damage": 16000,
+   "reward": {
+    "type": "stones",
+    "amount": 50
+   }
+  }
+ ],
+ "description": "Varrok ruft alle Heere zur letzten Schlacht. Wer jetzt nicht kämpft, kämpft nie wieder.",
+ "globalRewards": [
+  {
+   "reward": {
+    "type": "coins",
+    "amount": 100
+   },
+   "percent": 25
+  },
+  {
+   "reward": {
+    "type": "coins",
+    "amount": 200
+   },
+   "percent": 50
+  },
+  {
+   "reward": {
+    "type": "stones",
+    "amount": 20
+   },
+   "percent": 75
+  },
+  {
+   "reward": {
+    "type": "pack",
+    "amount": 1,
+    "packId": "helden"
+   },
+   "percent": 100
+  }
+ ],
+ "resumeMinutes": 30,
+ "minAttacksForGlobal": 1
+}

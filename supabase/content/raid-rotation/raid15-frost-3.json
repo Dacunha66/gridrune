@@ -1,0 +1,158 @@
+{
+ "cls": "frost",
+ "name": "Die Ewige Eiszeit",
+ "bossName": "Gletschergott Kryos",
+ "image": null,
+ "maxHp": 18000,
+ "damage": {
+  "max": 1200,
+  "win": 500,
+  "draw": 300,
+  "loss": 100,
+  "perField": 100
+ },
+ "startsAt": "2027-05-23T00:00:00.000Z",
+ "endsAt": "2027-06-06T00:00:00.000Z",
+ "phases": [
+  {
+   "name": "Klirrende Kälte",
+   "threshold": 100,
+   "level": "hard",
+   "rune": "rn01",
+   "prefer": [
+    "frost"
+   ],
+   "arenaId": "a25",
+   "mechanic": "Kryos dreht eine eigene Karte (Rune der Verdrehung). Gelände: Eis.",
+   "deck": [
+    "r14",
+    "c214",
+    "c213",
+    "r08",
+    "c216",
+    "c218",
+    "c219",
+    "c220"
+   ]
+  },
+  {
+   "name": "Gletscherherz",
+   "threshold": 70,
+   "level": "hard",
+   "rune": "rn02",
+   "prefer": [
+    "frost"
+   ],
+   "arenaId": "a27",
+   "mechanic": "Kryos lässt eine Karte ein zweites Mal zuschlagen (Rune des Nachhalls). Gelände: Eis.",
+   "deck": [
+    "c214",
+    "c213",
+    "c218",
+    "c219",
+    "l06",
+    "c221",
+    "l01",
+    "c223"
+   ]
+  },
+  {
+   "name": "Ewige Eiszeit",
+   "threshold": 30,
+   "level": "nightmare",
+   "rune": "rn06",
+   "prefer": [
+    "frost"
+   ],
+   "arenaId": "a28",
+   "mechanic": "Letzte Phase – Albtraum-Stärke: Kryos tauscht die eigene Hand aus (Rune der Hand). Gelände: Eis.",
+   "deck": [
+    "c219",
+    "c220",
+    "e02",
+    "c221",
+    "l01",
+    "l06",
+    "c222",
+    "c223"
+   ]
+  }
+ ],
+ "status": "published",
+ "version": 1,
+ "updatedAt": "2026-12-16T08:00:00.000Z",
+ "dailyLimit": 5,
+ "milestones": [
+  {
+   "damage": 1500,
+   "reward": {
+    "type": "coins",
+    "amount": 200
+   }
+  },
+  {
+   "damage": 3500,
+   "reward": {
+    "type": "pack",
+    "amount": 1,
+    "packId": "abenteurer"
+   }
+  },
+  {
+   "damage": 7500,
+   "reward": {
+    "type": "coins",
+    "amount": 400
+   }
+  },
+  {
+   "damage": 12000,
+   "reward": {
+    "type": "pack",
+    "amount": 1,
+    "packId": "helden"
+   }
+  },
+  {
+   "damage": 16000,
+   "reward": {
+    "type": "stones",
+    "amount": 50
+   }
+  }
+ ],
+ "description": "Kryos ist erwacht und mit ihm die Ewige Eiszeit. Selbst das Feuer gefriert in seiner Nähe.",
+ "globalRewards": [
+  {
+   "reward": {
+    "type": "coins",
+    "amount": 100
+   },
+   "percent": 25
+  },
+  {
+   "reward": {
+    "type": "coins",
+    "amount": 200
+   },
+   "percent": 50
+  },
+  {
+   "reward": {
+    "type": "stones",
+    "amount": 20
+   },
+   "percent": 75
+  },
+  {
+   "reward": {
+    "type": "pack",
+    "amount": 1,
+    "packId": "helden"
+   },
+   "percent": 100
+  }
+ ],
+ "resumeMinutes": 30,
+ "minAttacksForGlobal": 1
+}

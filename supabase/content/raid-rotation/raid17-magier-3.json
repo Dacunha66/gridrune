@@ -1,0 +1,158 @@
+{
+ "cls": "magier",
+ "name": "Das Ende der Zeit",
+ "bossName": "Chronarch Aeon",
+ "image": null,
+ "maxHp": 18000,
+ "damage": {
+  "max": 1200,
+  "win": 500,
+  "draw": 300,
+  "loss": 100,
+  "perField": 100
+ },
+ "startsAt": "2027-06-20T00:00:00.000Z",
+ "endsAt": "2027-07-04T00:00:00.000Z",
+ "phases": [
+  {
+   "name": "Stillstand",
+   "threshold": 100,
+   "level": "hard",
+   "rune": "rn01",
+   "prefer": [
+    "magier"
+   ],
+   "arenaId": "a39",
+   "mechanic": "Aeon dreht eine eigene Karte (Rune der Verdrehung). Gelände: Runenfeld.",
+   "deck": [
+    "c140",
+    "c136",
+    "c135",
+    "c139",
+    "e11",
+    "e10",
+    "e07",
+    "e04"
+   ]
+  },
+  {
+   "name": "Zeitsplitter",
+   "threshold": 70,
+   "level": "hard",
+   "rune": "rn06",
+   "prefer": [
+    "magier"
+   ],
+   "arenaId": "a32",
+   "mechanic": "Aeon tauscht die eigene Hand aus (Rune der Hand). Gelände: Runenfeld.",
+   "deck": [
+    "c136",
+    "c135",
+    "e10",
+    "e07",
+    "l02",
+    "l07",
+    "c143",
+    "k001"
+   ]
+  },
+  {
+   "name": "Das Ende der Zeit",
+   "threshold": 30,
+   "level": "nightmare",
+   "rune": "rn02",
+   "prefer": [
+    "magier"
+   ],
+   "arenaId": "a22",
+   "mechanic": "Letzte Phase – Albtraum-Stärke: Aeon lässt eine Karte ein zweites Mal zuschlagen (Rune des Nachhalls). Gelände: Runenfeld.",
+   "deck": [
+    "e07",
+    "e04",
+    "e12",
+    "l07",
+    "c143",
+    "l02",
+    "m01",
+    "k001"
+   ]
+  }
+ ],
+ "status": "published",
+ "version": 1,
+ "updatedAt": "2026-12-16T08:00:00.000Z",
+ "dailyLimit": 5,
+ "milestones": [
+  {
+   "damage": 1500,
+   "reward": {
+    "type": "coins",
+    "amount": 200
+   }
+  },
+  {
+   "damage": 3500,
+   "reward": {
+    "type": "pack",
+    "amount": 1,
+    "packId": "abenteurer"
+   }
+  },
+  {
+   "damage": 7500,
+   "reward": {
+    "type": "coins",
+    "amount": 400
+   }
+  },
+  {
+   "damage": 12000,
+   "reward": {
+    "type": "pack",
+    "amount": 1,
+    "packId": "helden"
+   }
+  },
+  {
+   "damage": 16000,
+   "reward": {
+    "type": "stones",
+    "amount": 50
+   }
+  }
+ ],
+ "description": "Der Chronarch hat die Zeit angehalten. Nur die Runenträger bewegen sich noch – und nur gemeinsam können sie die Uhr wieder in Gang setzen.",
+ "globalRewards": [
+  {
+   "reward": {
+    "type": "coins",
+    "amount": 100
+   },
+   "percent": 25
+  },
+  {
+   "reward": {
+    "type": "coins",
+    "amount": 200
+   },
+   "percent": 50
+  },
+  {
+   "reward": {
+    "type": "stones",
+    "amount": 20
+   },
+   "percent": 75
+  },
+  {
+   "reward": {
+    "type": "pack",
+    "amount": 1,
+    "packId": "helden"
+   },
+   "percent": 100
+  }
+ ],
+ "resumeMinutes": 30,
+ "minAttacksForGlobal": 1
+}

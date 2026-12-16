@@ -1,0 +1,158 @@
+{
+ "cls": "krieger",
+ "name": "Belagerung der Königsfeste",
+ "bossName": "Feldherr Brakkus",
+ "image": null,
+ "maxHp": 15000,
+ "damage": {
+  "max": 1200,
+  "win": 500,
+  "draw": 300,
+  "loss": 100,
+  "perField": 100
+ },
+ "startsAt": "2027-04-11T00:00:00.000Z",
+ "endsAt": "2027-04-25T00:00:00.000Z",
+ "phases": [
+  {
+   "name": "Vor den Mauern",
+   "threshold": 100,
+   "level": "medium",
+   "rune": "rn04",
+   "prefer": [
+    "krieger"
+   ],
+   "arenaId": "a33",
+   "mechanic": "Brakkus verflucht eine deiner Karten (Rune des Fluchs). Gelände: Schlachtfeld.",
+   "deck": [
+    "c111",
+    "u20",
+    "c110",
+    "u22",
+    "c112",
+    "r20",
+    "c115",
+    "c114"
+   ]
+  },
+  {
+   "name": "Sturm auf das Tor",
+   "threshold": 70,
+   "level": "hard",
+   "rune": "rn06",
+   "prefer": [
+    "krieger"
+   ],
+   "arenaId": "a19",
+   "mechanic": "Brakkus tauscht die eigene Hand aus (Rune der Hand). Gelände: Schlachtfeld.",
+   "deck": [
+    "r20",
+    "c115",
+    "c114",
+    "r01",
+    "e08",
+    "e03",
+    "c118",
+    "e14"
+   ]
+  },
+  {
+   "name": "Der Feldherr",
+   "threshold": 30,
+   "level": "nightmare",
+   "rune": "rn02",
+   "prefer": [
+    "krieger"
+   ],
+   "arenaId": "a34",
+   "mechanic": "Letzte Phase – Albtraum-Stärke: Brakkus lässt eine Karte ein zweites Mal zuschlagen (Rune des Nachhalls). Gelände: Schlachtfeld.",
+   "deck": [
+    "e03",
+    "c118",
+    "e14",
+    "l08",
+    "c119",
+    "c120",
+    "m03",
+    "c121"
+   ]
+  }
+ ],
+ "status": "published",
+ "version": 1,
+ "updatedAt": "2026-12-16T08:00:00.000Z",
+ "dailyLimit": 5,
+ "milestones": [
+  {
+   "damage": 1200,
+   "reward": {
+    "type": "coins",
+    "amount": 150
+   }
+  },
+  {
+   "damage": 3000,
+   "reward": {
+    "type": "pack",
+    "amount": 1,
+    "packId": "abenteurer"
+   }
+  },
+  {
+   "damage": 6000,
+   "reward": {
+    "type": "coins",
+    "amount": 300
+   }
+  },
+  {
+   "damage": 10000,
+   "reward": {
+    "type": "pack",
+    "amount": 1,
+    "packId": "helden"
+   }
+  },
+  {
+   "damage": 13500,
+   "reward": {
+    "type": "stones",
+    "amount": 35
+   }
+  }
+ ],
+ "description": "Brakkus belagert die Königsfeste mit allem, was er hat. Hält die Mauer, hält das Reich.",
+ "globalRewards": [
+  {
+   "reward": {
+    "type": "coins",
+    "amount": 75
+   },
+   "percent": 25
+  },
+  {
+   "reward": {
+    "type": "coins",
+    "amount": 150
+   },
+   "percent": 50
+  },
+  {
+   "reward": {
+    "type": "coins",
+    "amount": 200
+   },
+   "percent": 75
+  },
+  {
+   "reward": {
+    "type": "pack",
+    "amount": 1,
+    "packId": "helden"
+   },
+   "percent": 100
+  }
+ ],
+ "resumeMinutes": 30,
+ "minAttacksForGlobal": 1
+}

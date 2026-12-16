@@ -1,0 +1,158 @@
+{
+ "cls": "natur",
+ "name": "Zorn des Urwalds",
+ "bossName": "Wurzelmutter Ylvara",
+ "image": null,
+ "maxHp": 12000,
+ "damage": {
+  "max": 1200,
+  "win": 500,
+  "draw": 300,
+  "loss": 100,
+  "perField": 100
+ },
+ "startsAt": "2027-01-31T00:00:00.000Z",
+ "endsAt": "2027-02-14T00:00:00.000Z",
+ "phases": [
+  {
+   "name": "Raschelndes Laub",
+   "threshold": 100,
+   "level": "medium",
+   "rune": "rn05",
+   "prefer": [
+    "natur"
+   ],
+   "arenaId": "a02",
+   "mechanic": "Ylvara stärkt die eigenen Naturkarten (Rune des Waldes). Gelände: Wald.",
+   "deck": [
+    "c06",
+    "c08",
+    "c19",
+    "c11",
+    "c01",
+    "c148",
+    "u06",
+    "c149"
+   ]
+  },
+  {
+   "name": "Dornendickicht",
+   "threshold": 70,
+   "level": "hard",
+   "rune": "rn01",
+   "prefer": [
+    "natur"
+   ],
+   "arenaId": "a23",
+   "mechanic": "Ylvara dreht eine eigene Karte (Rune der Verdrehung). Gelände: Wald.",
+   "deck": [
+    "u06",
+    "c149",
+    "u14",
+    "u07",
+    "c150",
+    "c156",
+    "c160",
+    "c151"
+   ]
+  },
+  {
+   "name": "Zorn der Wurzeln",
+   "threshold": 30,
+   "level": "nightmare",
+   "rune": "rn02",
+   "prefer": [
+    "natur"
+   ],
+   "arenaId": "a08",
+   "mechanic": "Letzte Phase – Albtraum-Stärke: Ylvara lässt eine Karte ein zweites Mal zuschlagen (Rune des Nachhalls). Gelände: Wald.",
+   "deck": [
+    "c156",
+    "e05",
+    "c158",
+    "c161",
+    "c154",
+    "c155",
+    "c162",
+    "c165"
+   ]
+  }
+ ],
+ "status": "published",
+ "version": 1,
+ "updatedAt": "2026-12-16T08:00:00.000Z",
+ "dailyLimit": 5,
+ "milestones": [
+  {
+   "damage": 1000,
+   "reward": {
+    "type": "coins",
+    "amount": 100
+   }
+  },
+  {
+   "damage": 2500,
+   "reward": {
+    "type": "pack",
+    "amount": 1,
+    "packId": "abenteurer"
+   }
+  },
+  {
+   "damage": 5000,
+   "reward": {
+    "type": "coins",
+    "amount": 250
+   }
+  },
+  {
+   "damage": 8000,
+   "reward": {
+    "type": "pack",
+    "amount": 1,
+    "packId": "helden"
+   }
+  },
+  {
+   "damage": 11000,
+   "reward": {
+    "type": "stones",
+    "amount": 25
+   }
+  }
+ ],
+ "description": "Der Flüsterwald ist erwacht – und er ist wütend. Die Wurzelmutter lässt Dornen über alle Wege wachsen, bis ihr jemand Einhalt gebietet.",
+ "globalRewards": [
+  {
+   "reward": {
+    "type": "coins",
+    "amount": 50
+   },
+   "percent": 25
+  },
+  {
+   "reward": {
+    "type": "coins",
+    "amount": 100
+   },
+   "percent": 50
+  },
+  {
+   "reward": {
+    "type": "coins",
+    "amount": 150
+   },
+   "percent": 75
+  },
+  {
+   "reward": {
+    "type": "pack",
+    "amount": 1,
+    "packId": "helden"
+   },
+   "percent": 100
+  }
+ ],
+ "resumeMinutes": 30,
+ "minAttacksForGlobal": 1
+}

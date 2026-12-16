@@ -1,0 +1,158 @@
+{
+ "cls": "magier",
+ "name": "Die Sternenflut",
+ "bossName": "Sternenweberin Celestra",
+ "image": null,
+ "maxHp": 15000,
+ "damage": {
+  "max": 1200,
+  "win": 500,
+  "draw": 300,
+  "loss": 100,
+  "perField": 100
+ },
+ "startsAt": "2027-03-28T00:00:00.000Z",
+ "endsAt": "2027-04-11T00:00:00.000Z",
+ "phases": [
+  {
+   "name": "Sternschnuppen",
+   "threshold": 100,
+   "level": "medium",
+   "rune": "rn06",
+   "prefer": [
+    "magier"
+   ],
+   "arenaId": "a14",
+   "mechanic": "Celestra tauscht die eigene Hand aus (Rune der Hand). Gelände: Runenfeld.",
+   "deck": [
+    "c133",
+    "u13",
+    "u19",
+    "c134",
+    "c135",
+    "c139",
+    "c137",
+    "r02"
+   ]
+  },
+  {
+   "name": "Himmelsgewebe",
+   "threshold": 70,
+   "level": "hard",
+   "rune": "rn01",
+   "prefer": [
+    "magier"
+   ],
+   "arenaId": "a22",
+   "mechanic": "Celestra dreht eine eigene Karte (Rune der Verdrehung). Gelände: Runenfeld.",
+   "deck": [
+    "c139",
+    "c137",
+    "r02",
+    "r05",
+    "e04",
+    "e12",
+    "c142",
+    "e11"
+   ]
+  },
+  {
+   "name": "Die Sternenflut",
+   "threshold": 30,
+   "level": "nightmare",
+   "rune": "rn02",
+   "prefer": [
+    "magier"
+   ],
+   "arenaId": "a31",
+   "mechanic": "Letzte Phase – Albtraum-Stärke: Celestra lässt eine Karte ein zweites Mal zuschlagen (Rune des Nachhalls). Gelände: Runenfeld.",
+   "deck": [
+    "e12",
+    "c142",
+    "e11",
+    "l02",
+    "l07",
+    "c143",
+    "m01",
+    "k001"
+   ]
+  }
+ ],
+ "status": "published",
+ "version": 1,
+ "updatedAt": "2026-12-16T08:00:00.000Z",
+ "dailyLimit": 5,
+ "milestones": [
+  {
+   "damage": 1200,
+   "reward": {
+    "type": "coins",
+    "amount": 150
+   }
+  },
+  {
+   "damage": 3000,
+   "reward": {
+    "type": "pack",
+    "amount": 1,
+    "packId": "abenteurer"
+   }
+  },
+  {
+   "damage": 6000,
+   "reward": {
+    "type": "coins",
+    "amount": 300
+   }
+  },
+  {
+   "damage": 10000,
+   "reward": {
+    "type": "pack",
+    "amount": 1,
+    "packId": "helden"
+   }
+  },
+  {
+   "damage": 13500,
+   "reward": {
+    "type": "stones",
+    "amount": 35
+   }
+  }
+ ],
+ "description": "Celestra webt die Sterne zu neuen Bildern – und lässt sie auf die Welten herabregnen.",
+ "globalRewards": [
+  {
+   "reward": {
+    "type": "coins",
+    "amount": 75
+   },
+   "percent": 25
+  },
+  {
+   "reward": {
+    "type": "coins",
+    "amount": 150
+   },
+   "percent": 50
+  },
+  {
+   "reward": {
+    "type": "coins",
+    "amount": 200
+   },
+   "percent": 75
+  },
+  {
+   "reward": {
+    "type": "pack",
+    "amount": 1,
+    "packId": "helden"
+   },
+   "percent": 100
+  }
+ ],
+ "resumeMinutes": 30,
+ "minAttacksForGlobal": 1
+}

@@ -1,0 +1,158 @@
+{
+ "cls": "natur",
+ "name": "Der Weltenbaum blutet",
+ "bossName": "Weltenhüterin Eldwyn",
+ "image": null,
+ "maxHp": 18000,
+ "damage": {
+  "max": 1200,
+  "win": 500,
+  "draw": 300,
+  "loss": 100,
+  "perField": 100
+ },
+ "startsAt": "2027-07-18T00:00:00.000Z",
+ "endsAt": "2027-08-01T00:00:00.000Z",
+ "phases": [
+  {
+   "name": "Welkes Laub",
+   "threshold": 100,
+   "level": "hard",
+   "rune": "rn05",
+   "prefer": [
+    "natur"
+   ],
+   "arenaId": "a23",
+   "mechanic": "Eldwyn stärkt die eigenen Naturkarten (Rune des Waldes). Gelände: Wald.",
+   "deck": [
+    "c156",
+    "c160",
+    "c151",
+    "c146",
+    "e05",
+    "c158",
+    "c161",
+    "c154"
+   ]
+  },
+  {
+   "name": "Blutende Rinde",
+   "threshold": 70,
+   "level": "hard",
+   "rune": "rn02",
+   "prefer": [
+    "natur"
+   ],
+   "arenaId": "a20",
+   "mechanic": "Eldwyn lässt eine Karte ein zweites Mal zuschlagen (Rune des Nachhalls). Gelände: Wald.",
+   "deck": [
+    "c160",
+    "c151",
+    "c158",
+    "c161",
+    "c162",
+    "l03",
+    "c155",
+    "c164"
+   ]
+  },
+  {
+   "name": "Wurzel der Welten",
+   "threshold": 30,
+   "level": "nightmare",
+   "rune": "rn02",
+   "prefer": [
+    "natur"
+   ],
+   "arenaId": "a08",
+   "mechanic": "Letzte Phase – Albtraum-Stärke: Eldwyn lässt eine Karte ein zweites Mal zuschlagen (Rune des Nachhalls). Gelände: Wald.",
+   "deck": [
+    "c161",
+    "c154",
+    "c159",
+    "l03",
+    "c155",
+    "c162",
+    "c165",
+    "c164"
+   ]
+  }
+ ],
+ "status": "published",
+ "version": 1,
+ "updatedAt": "2026-12-16T08:00:00.000Z",
+ "dailyLimit": 5,
+ "milestones": [
+  {
+   "damage": 1500,
+   "reward": {
+    "type": "coins",
+    "amount": 200
+   }
+  },
+  {
+   "damage": 3500,
+   "reward": {
+    "type": "pack",
+    "amount": 1,
+    "packId": "abenteurer"
+   }
+  },
+  {
+   "damage": 7500,
+   "reward": {
+    "type": "coins",
+    "amount": 400
+   }
+  },
+  {
+   "damage": 12000,
+   "reward": {
+    "type": "pack",
+    "amount": 1,
+    "packId": "helden"
+   }
+  },
+  {
+   "damage": 16000,
+   "reward": {
+    "type": "stones",
+    "amount": 50
+   }
+  }
+ ],
+ "description": "Der Weltenbaum ist verwundet, und seine Hüterin kennt keine Gnade mehr. Heilt den Baum – oder stellt euch ihr.",
+ "globalRewards": [
+  {
+   "reward": {
+    "type": "coins",
+    "amount": 100
+   },
+   "percent": 25
+  },
+  {
+   "reward": {
+    "type": "coins",
+    "amount": 200
+   },
+   "percent": 50
+  },
+  {
+   "reward": {
+    "type": "stones",
+    "amount": 20
+   },
+   "percent": 75
+  },
+  {
+   "reward": {
+    "type": "pack",
+    "amount": 1,
+    "packId": "helden"
+   },
+   "percent": 100
+  }
+ ],
+ "resumeMinutes": 30,
+ "minAttacksForGlobal": 1
+}

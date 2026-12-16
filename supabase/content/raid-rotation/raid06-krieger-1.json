@@ -1,0 +1,158 @@
+{
+ "cls": "krieger",
+ "name": "Der Eiserne Feldzug",
+ "bossName": "Kriegskönig Gorran",
+ "image": null,
+ "maxHp": 12000,
+ "damage": {
+  "max": 1200,
+  "win": 500,
+  "draw": 300,
+  "loss": 100,
+  "perField": 100
+ },
+ "startsAt": "2027-01-17T00:00:00.000Z",
+ "endsAt": "2027-01-31T00:00:00.000Z",
+ "phases": [
+  {
+   "name": "Vorhut",
+   "threshold": 100,
+   "level": "medium",
+   "rune": "rn01",
+   "prefer": [
+    "krieger"
+   ],
+   "arenaId": "a40",
+   "mechanic": "Gorran dreht eine eigene Karte (Rune der Verdrehung). Gelände: Schlachtfeld.",
+   "deck": [
+    "c107",
+    "c104",
+    "c105",
+    "c108",
+    "c16",
+    "u21",
+    "u01",
+    "u16"
+   ]
+  },
+  {
+   "name": "Schildwall",
+   "threshold": 70,
+   "level": "hard",
+   "rune": "rn04",
+   "prefer": [
+    "krieger"
+   ],
+   "arenaId": "a10",
+   "mechanic": "Gorran verflucht eine deiner Karten (Rune des Fluchs). Gelände: Schlachtfeld.",
+   "deck": [
+    "u01",
+    "u16",
+    "u05",
+    "c111",
+    "r19",
+    "r13",
+    "r04",
+    "c112"
+   ]
+  },
+  {
+   "name": "Königsgarde",
+   "threshold": 30,
+   "level": "nightmare",
+   "rune": "rn02",
+   "prefer": [
+    "krieger"
+   ],
+   "arenaId": "a34",
+   "mechanic": "Letzte Phase – Albtraum-Stärke: Gorran lässt eine Karte ein zweites Mal zuschlagen (Rune des Nachhalls). Gelände: Schlachtfeld.",
+   "deck": [
+    "r13",
+    "e14",
+    "c116",
+    "c117",
+    "e08",
+    "c120",
+    "l08",
+    "m03"
+   ]
+  }
+ ],
+ "status": "published",
+ "version": 1,
+ "updatedAt": "2026-12-16T08:00:00.000Z",
+ "dailyLimit": 5,
+ "milestones": [
+  {
+   "damage": 1000,
+   "reward": {
+    "type": "coins",
+    "amount": 100
+   }
+  },
+  {
+   "damage": 2500,
+   "reward": {
+    "type": "pack",
+    "amount": 1,
+    "packId": "abenteurer"
+   }
+  },
+  {
+   "damage": 5000,
+   "reward": {
+    "type": "coins",
+    "amount": 250
+   }
+  },
+  {
+   "damage": 8000,
+   "reward": {
+    "type": "pack",
+    "amount": 1,
+    "packId": "helden"
+   }
+  },
+  {
+   "damage": 11000,
+   "reward": {
+    "type": "stones",
+    "amount": 25
+   }
+  }
+ ],
+ "description": "Vom Schlachtfeld der Könige marschiert Gorrans eiserne Armee los. Nur wer zusammensteht, hält den Kriegskönig auf.",
+ "globalRewards": [
+  {
+   "reward": {
+    "type": "coins",
+    "amount": 50
+   },
+   "percent": 25
+  },
+  {
+   "reward": {
+    "type": "coins",
+    "amount": 100
+   },
+   "percent": 50
+  },
+  {
+   "reward": {
+    "type": "coins",
+    "amount": 150
+   },
+   "percent": 75
+  },
+  {
+   "reward": {
+    "type": "pack",
+    "amount": 1,
+    "packId": "helden"
+   },
+   "percent": 100
+  }
+ ],
+ "resumeMinutes": 30,
+ "minAttacksForGlobal": 1
+}

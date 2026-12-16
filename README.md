@@ -221,6 +221,16 @@ Daten: `supabase/content/turm-*.json`. Jede Etage ist ein Duell mit dem eigenen 
 (`tower_rewards`). Admin: Testmodus (alles offen, nichts gespeichert), Abschnitt auf einmal veröffentlichen und eigenen
 Fortschritt zurücksetzen (`tower-reset`, nur das eigene Konto). Migration 034.
 
+## Raid-Boss-Rotation
+
+Die Weltbosse wechseln alle 2 Wochen in fester Reihenfolge der Elemente: **Feuer → Frost → Schatten → Magier →
+Krieger → Natur**, dann wieder von vorn mit dem nächsten Boss je Element (3 Runden, jede etwas schwerer: 12.000 /
+15.000 / 18.000 LP, stärkere Bossdecks). Feuer 1 (Aschefürst, raid02) und Frost 1 (Eiskönigin, raid03) waren die ersten;
+die übrigen 16 (raid04–raid19, 20.12.2026–01.08.2027) sind veröffentlicht, Kopien in `supabase/content/raid-rotation/`
+(erzeugt mit einem Skript: Decks nur aus Karten des Elements, Arenen mit passendem Gelände). Ein Raid erscheint, wenn er
+gestartet ist (Lebenspunkte angelegt, Admin → Raids → „Starten“) und sein Zeitraum läuft. Mit der heute veröffentlichten
+Server-Regel darf immer nur der **nächste** Boss im Voraus gestartet sein (siehe `supabase/pending/README.md`).
+
 ## Layout-Prüfung für kleine Handys
 
 `node scripts/check-layout.cjs [Adresse] [Breite] [Höhe]` öffnet (bei laufendem `npx vite --port 4196`) die wichtigsten Bildschirme als Gast in iPhone-SE-Größe (375 × 667) und meldet Knöpfe, die man nicht erreichen kann, und Seiten, die breiter als der Bildschirm sind. Für sehr kleine Geräte: `… 320 480`.

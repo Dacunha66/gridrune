@@ -40,6 +40,22 @@
   `netlify.toml` als TOML gelesen. Nicht prüfbar: echter Netlify-Build (Guthaben aufgebraucht), Weitergabe von
   `?hell` (macht Netlify standardmäßig, im Test-Server nicht nachgebaut).
 
+## Raid-Boss-Rotation: 16 neue Bosse (16.12.)
+
+- Reihenfolge Feuer → Frost → Schatten → Magier → Krieger → Natur, 3 Bosse je Element, je 2 Wochen. Vorhanden waren
+  Feuer 1 (raid02) und Frost 1 (raid03); neu raid04–raid19 (20.12.2026–01.08.2027), alle veröffentlicht.
+  Runde 1: 12.000 LP, Runde 2: 15.000, Runde 3: 18.000; Bossdecks je Phase nur aus Karten des Elements, mit Runde und
+  Phase stärker (Runde 3 Phase 1 schon „Schwer“); Arenen mit passendem Gelände; Runen passend (Glut/Wald für Feuer/Natur).
+- Geprüft: Prüfungen des Spiels (raidProblems) für alle 16 ohne Befund; jede Deckkarte gehört zum Element; alle Runen
+  vorhanden. Raid-Simulation (schwache Zufallsspieler): Runde 1 mit 2 Spielern ca. Tag 7–8 besiegt, Runde 2 mit
+  3 Spielern Tag 8–9, Runde 3 mit 3 Spielern Tag 11–12 (bewusst schwer; echte Spieler machen ~2,5× so viel Schaden).
+- Gestartet: nur raid04 (Schatten 1). Mit der Server-Regel geprüft: bis 19.12. Frost-Raid, ab 20.12. Nyxara.
+- Nicht veröffentlicht (Auto-Modus hat das Ersetzen der Server-Funktion blockiert): die verbesserte Auswahl-Regel,
+  mit der alle Bosse im Voraus gestartet werden könnten – liegt als `supabase/pending/raid-current-rotation.patch`.
+- Bekannte Schwäche (schon vorher): Gemeinschafts-Belohnungen eines Raids landen beim Öffnen der Raid-Übersicht im
+  Postfach, solange dieser Raid angezeigt wird; wer erst nach dem Wechsel zum nächsten Boss wieder hineinschaut, bekommt
+  offene Belohnungen des vorigen Raids nicht mehr.
+
 ## Editionen ed02–ed04 aufgeräumt (04.12.)
 
 - Vorher geprüft: in keinem Spielstand, keinem Event, keinem Postfach-Eintrag und keinem Puzzle-Beleg verwendet.

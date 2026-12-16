@@ -1,0 +1,158 @@
+{
+ "cls": "schatten",
+ "name": "Der Abgrund erwacht",
+ "bossName": "Abgrundherrscher Vorthos",
+ "image": null,
+ "maxHp": 18000,
+ "damage": {
+  "max": 1200,
+  "win": 500,
+  "draw": 300,
+  "loss": 100,
+  "perField": 100
+ },
+ "startsAt": "2027-06-06T00:00:00.000Z",
+ "endsAt": "2027-06-20T00:00:00.000Z",
+ "phases": [
+  {
+   "name": "Leere",
+   "threshold": 100,
+   "level": "hard",
+   "rune": "rn04",
+   "prefer": [
+    "schatten"
+   ],
+   "arenaId": "a12",
+   "mechanic": "Vorthos verflucht eine deiner Karten (Rune des Fluchs). Gelände: Schatten.",
+   "deck": [
+    "c241",
+    "c242",
+    "r03",
+    "r09",
+    "e06",
+    "c244",
+    "c247",
+    "e09"
+   ]
+  },
+  {
+   "name": "Sog der Tiefe",
+   "threshold": 70,
+   "level": "hard",
+   "rune": "rn02",
+   "prefer": [
+    "schatten"
+   ],
+   "arenaId": "a22",
+   "mechanic": "Vorthos lässt eine Karte ein zweites Mal zuschlagen (Rune des Nachhalls). Gelände: Schatten.",
+   "deck": [
+    "c242",
+    "r03",
+    "c244",
+    "c247",
+    "l04",
+    "c249",
+    "c248",
+    "c250"
+   ]
+  },
+  {
+   "name": "Der Abgrund",
+   "threshold": 30,
+   "level": "nightmare",
+   "rune": "rn02",
+   "prefer": [
+    "schatten"
+   ],
+   "arenaId": "a30",
+   "mechanic": "Letzte Phase – Albtraum-Stärke: Vorthos lässt eine Karte ein zweites Mal zuschlagen (Rune des Nachhalls). Gelände: Schatten.",
+   "deck": [
+    "c247",
+    "e09",
+    "c245",
+    "c249",
+    "c248",
+    "l04",
+    "m02",
+    "c250"
+   ]
+  }
+ ],
+ "status": "published",
+ "version": 1,
+ "updatedAt": "2026-12-16T08:00:00.000Z",
+ "dailyLimit": 5,
+ "milestones": [
+  {
+   "damage": 1500,
+   "reward": {
+    "type": "coins",
+    "amount": 200
+   }
+  },
+  {
+   "damage": 3500,
+   "reward": {
+    "type": "pack",
+    "amount": 1,
+    "packId": "abenteurer"
+   }
+  },
+  {
+   "damage": 7500,
+   "reward": {
+    "type": "coins",
+    "amount": 400
+   }
+  },
+  {
+   "damage": 12000,
+   "reward": {
+    "type": "pack",
+    "amount": 1,
+    "packId": "helden"
+   }
+  },
+  {
+   "damage": 16000,
+   "reward": {
+    "type": "stones",
+    "amount": 50
+   }
+  }
+ ],
+ "description": "Aus dem tiefsten Abgrund steigt Vorthos empor. Wo er geht, verschluckt die Leere jedes Licht.",
+ "globalRewards": [
+  {
+   "reward": {
+    "type": "coins",
+    "amount": 100
+   },
+   "percent": 25
+  },
+  {
+   "reward": {
+    "type": "coins",
+    "amount": 200
+   },
+   "percent": 50
+  },
+  {
+   "reward": {
+    "type": "stones",
+    "amount": 20
+   },
+   "percent": 75
+  },
+  {
+   "reward": {
+    "type": "pack",
+    "amount": 1,
+    "packId": "helden"
+   },
+   "percent": 100
+  }
+ ],
+ "resumeMinutes": 30,
+ "minAttacksForGlobal": 1
+}
