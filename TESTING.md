@@ -40,6 +40,17 @@
   `netlify.toml` als TOML gelesen. Nicht prüfbar: echter Netlify-Build (Guthaben aufgebraucht), Weitergabe von
   `?hell` (macht Netlify standardmäßig, im Test-Server nicht nachgebaut).
 
+## Wurzelkraft: Gleichstand klar geregelt (17.12.)
+
+- Vorher: bei mehreren gleich niedrigen Werten wuchs stur der erste in der Reihenfolge oben, rechts, unten, links –
+  beim Ausspielen stand das nicht einmal im Text (betrifft z. B. Urwaldgigant 6/6/7/6, Sylvara, Mooswächter).
+- Jetzt (`rootGrowthIndex` in `src/game/battle.ts`): weiterhin nur **ein** Wert +1 (Stärke unverändert), bei
+  Gleichstand der, der zu einer Gegnerkarte zeigt, sonst zu einem freien Feld, erst dann die feste Reihenfolge.
+  Gilt beim Ausspielen und beim Nachwachsen, auch für gedrehte Karten. Ein Fels zählt dabei wie ein freies Feld.
+- Im Duell erscheint ein grünes „+1“ direkt am gewachsenen Wert. Kartentext und Admin-Vorschau angepasst.
+- Engine neu gebaut, alle Server-Funktionen neu veröffentlicht (sie spielen Duelle nach).
+- Geprüft: 447 Tests (2 neue: Gegnerkarte vor freiem Feld, nie zur eigenen Karte/zum Rand, Nachwachsen), 11 Browser-Tests.
+
 ## Events: Karte erst nach dem letzten eingesetzten Teil (17.12.)
 
 - Vorher schickte der Server die Karte einer fertigen Stufe beim Abfragen der Events sofort ins Postfach (oft schon

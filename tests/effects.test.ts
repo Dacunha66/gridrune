@@ -211,6 +211,22 @@ describe('Wurzelkraft', () => {
     const s1 = ownMove(s0, 12);
     expect(values(s1, 5)).toEqual([5, 5, 4, 4]);
   });
+  it('bei Gleichstand wächst der Wert zur Gegnerkarte, sonst zum freien Feld – nie zur eigenen Karte oder zum Rand', () => {
+    // Enemy card on the left: the left value grows (not the top one).
+    expect(values(applyMove(setup({ 4: at('p04', 'cpu') }, ['t05']), { handIndex: 0, cell: 5 }), 5)).toEqual([4, 4, 4, 5]);
+    // Own card on top, the rest empty: not the top value, the right one (first free side).
+    expect(values(applyMove(setup({ 1: at('p01', 'player') }, ['t05']), { handIndex: 0, cell: 5 }), 5)).toEqual([4, 5, 4, 4]);
+    // Corner field: top and left point to the edge – the right value grows.
+    expect(values(applyMove(setup({}, ['t05']), { handIndex: 0, cell: 0 }), 0)).toEqual([4, 5, 4, 4]);
+  });
+  it('beim Nachwachsen gilt dieselbe Regel', () => {
+    // Placed between own cards on top and right: bottom grows first; after the next move an enemy sits on the left.
+    let s = applyMove(setup({ 1: at('p01', 'player'), 6: at('p01', 'player') }, ['t05']), { handIndex: 0, cell: 5 });
+    expect(values(s, 5)).toEqual([4, 4, 5, 4]);
+    s = { ...s, board: s.board.map((c, i) => (i === 4 ? at('p09', 'cpu') : c)) };
+    s = ownMove(s, 15);
+    expect(values(s, 5)).toEqual([4, 4, 5, 5]);
+  });
   it('höchstens zweimal', () => {
     let s = applyMove(setup({}, ['t05']), { handIndex: 0, cell: 5 });
     for (const cell of [12, 13, 14, 15]) s = ownMove(s, cell);

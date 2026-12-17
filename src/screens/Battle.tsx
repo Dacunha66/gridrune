@@ -1,5 +1,5 @@
 import { sfx } from '../game/sound';
-import { CSSProperties, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { CSSProperties, Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Avatar } from '../components/Avatar';
 import { ClassGlyph, TerrainGlyph } from '../components/GlyphIcons';
 import { Coin, coinLargeImg } from '../components/Coin';
@@ -632,7 +632,16 @@ export function Battle({ picks, unlocked, reducedMotion, onEnd, onQuit, setup, r
           {showClashes && state.lastEvents.map((e, k) => {
             const p = cellCenter(e.cell);
             return (
-              <div key={`${state.moveCount}-fx-${k}`} className={`fx-pop ${e.kind}`} style={{ left: `${p.x}%`, top: `${p.y - 12}%` }}>{e.text}</div>
+              <Fragment key={`${state.moveCount}-fx-${k}`}>
+                <div className={`fx-pop ${e.kind}`} style={{ left: `${p.x}%`, top: `${p.y - 12}%` }}>{e.text}</div>
+                {/* Wurzelkraft: a green "+1" right at the value that grew. */}
+                {e.dir && (
+                  <div className={`fx-side fx-side-${e.dir}`} aria-hidden="true" style={{
+                    left: `${p.x + (e.dir === 'right' ? 0.36 : e.dir === 'left' ? -0.36 : 0) * (100 / BOARD_SIZE)}%`,
+                    top: `${p.y + (e.dir === 'bottom' ? 0.36 : e.dir === 'top' ? -0.36 : 0) * (100 / rows)}%`,
+                  }}>+1</div>
+                )}
+              </Fragment>
             );
           })}
 

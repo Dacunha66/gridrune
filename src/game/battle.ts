@@ -83,6 +83,8 @@ export interface EffectEvent {
   /** Effect that caused it and the side owning that effect's card (for campaign goals). */
   effect?: EffectId;
   by?: Side;
+  /** The side of the card (on the board) whose value changed, when it is one side only (Wurzelkraft). */
+  dir?: Dir;
 }
 
 export interface BattleState {
@@ -454,6 +456,32 @@ export function applyCurses(board: (BoardCell | null)[], captures: readonly { fr
   }
 }
 
+const DIR_INDEX: Record<Dir, number> = { top: 0, right: 1, bottom: 2, left: 3 };
+
+/**
+ * Wurzelkraft: which value grows – one of the lowest. On a tie the one that points to an enemy card, else to an empty
+ * field (where it can matter), else the first in the order top, right, bottom, left. `v` are the card's own values
+ * (before its rotation `rot`); the result is an index into `v`.
+ */
+export function rootGrowthIndex(v: Values, board: readonly (BoardCell | null)[], cell: number, owner: Side, rot = 0): number {
+  const low = Math.min(...v);
+  const tied = [0, 1, 2, 3].filter((i) => v[i] === low);
+  if (tied.length === 1) return tied[0];
+  const facing = new Map<number, 'enemy' | 'empty'>();
+  for (const n of neighbours(cell, board.length)) {
+    const other = board[n.cell];
+    if (!other) facing.set(DIR_INDEX[n.mine], 'empty');
+    else if (other.owner !== owner) facing.set(DIR_INDEX[n.mine], 'enemy');
+  }
+  const side = (i: number) => facing.get((i + (((rot % 4) + 4) % 4)) % 4);
+  return tied.find((i) => side(i) === 'enemy') ?? tied.find((i) => side(i) === 'empty') ?? tied[0];
+}
+
+/** Where a card's value `i` points on the board when the card is turned `rot` quarter turns. */
+function boardDir(i: number, rot: number): Dir {
+  return DIR_ORDER[(i + (((rot % 4) + 4) % 4)) % 4];
+}
+
 /** Wurzelkraft: growth steps at most per card. */
 export const ROOT_GROWTH_MAX = 2;
 
@@ -469,9 +497,10 @@ export function growRoots(board: (BoardCell | null)[], side: Side, placedAt: num
     const grown = (c.changes ?? []).filter((ch) => ch.source === name).length;
     if (grown >= ROOT_GROWTH_MAX) return;
     const v = lastingValues(c);
-    if (v[extremeIndex(v, 'min')] >= MAX_VALUE) return;
-    board[i] = { ...c, changes: [...(c.changes ?? []), { source: name, d: onlyAt([extremeIndex(v, 'min')], 1) }] };
-    events.push({ cell: i, text: 'Wurzelkraft +1', kind: 'buff', effect: 'wurzelkraft', by: side });
+    const grow = rootGrowthIndex(v, board, i, side, c.rot ?? 0);
+    if (v[grow] >= MAX_VALUE) return;
+    board[i] = { ...c, changes: [...(c.changes ?? []), { source: name, d: onlyAt([grow], 1) }] };
+    events.push({ cell: i, text: 'Wurzelkraft +1', kind: 'buff', effect: 'wurzelkraft', by: side, dir: boardDir(grow, c.rot ?? 0) });
   });
 }
 
@@ -521,8 +550,9 @@ export function resolvePlacement(
       placed.barrier = true;
       events.push({ cell, text: '🛡 Barriere', kind: 'shield', effect, by: side });
     } else if (effect === 'wurzelkraft') {
-      placed.changes = [{ source: name, d: onlyAt([extremeIndex(v, 'min')], 1) }];
-      events.push({ cell, text: `${name} +1`, kind: 'buff', effect, by: side });
+      const grow = rootGrowthIndex(v, board, cell, side, placed.rot ?? 0);
+      placed.changes = [{ source: name, d: onlyAt([grow], 1) }];
+      events.push({ cell, text: `${name} +1`, kind: 'buff', effect, by: side, dir: boardDir(grow, placed.rot ?? 0) });
     } else if (effect === 'schwaechender_blick') {
       const targets = blickTargets(board, cell, card, side);
       const t = target ?? (targets.length === 1 ? targets[0] : undefined);

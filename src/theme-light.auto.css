@@ -1084,3 +1084,7 @@ html.theme-light .puzzle-new-mark:where(:not(.board *)) {
     color: rgb(0, 73, 59);
     text-shadow: 0 0 10px var(--glow), 0 0 4px rgba(128, 128, 128, 0.25)
 }
+html.theme-light .fx-side:where(:not(.board *)) {
+    background: rgb(194, 228, 207);
+    color: rgb(3, 79, 29)
+}

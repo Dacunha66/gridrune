@@ -75,8 +75,8 @@ export const EFFECTS: Record<EffectId, EffectDef> = {
     text: 'Beim Ausspielen: Der niedrigste Wert erhält +1 (bei Gleichstand alle niedrigsten). Ein Schild 🛡 verhindert die nächste Schwächung durch einen gegnerischen Effekt.',
   },
   wurzelkraft: {
-    id: 'wurzelkraft', short: 'Niedrigster Wert +1, wächst noch einmal', name: 'Wurzelkraft', cls: 'natur', trigger: 'play', value: 0.7,
-    text: 'Beim Ausspielen: Der niedrigste Wert erhält +1. Gehört die Karte nach deinem nächsten Zug noch dir, wächst der niedrigste Wert noch einmal um +1 (bei Gleichstand oben, rechts, unten, links). Für einen Gegner, der sie erobert, wächst sie nicht.',
+    id: 'wurzelkraft', short: 'Ein niedrigster Wert +1, wächst noch einmal', name: 'Wurzelkraft', cls: 'natur', trigger: 'play', value: 0.7,
+    text: 'Beim Ausspielen: Einer der niedrigsten Werte erhält +1 – bei Gleichstand der, der zu einer Gegnerkarte zeigt, sonst zu einem freien Feld (danach oben, rechts, unten, links). Gehört die Karte nach deinem nächsten Zug noch dir, wächst sie nach derselben Regel noch einmal um +1. Für einen Gegner, der sie erobert, wächst sie nicht.',
   },
   naturbund: {
     id: 'naturbund', short: '+1 neben eigener Naturkarte', name: 'Naturbund', cls: 'natur', trigger: 'condition', value: 0.5,
@@ -176,7 +176,7 @@ export function effectPreview(base: Four, effect: EffectId): { situation: string
       return { situation: effect === 'schildwall' ? 'Eigene Karte links daneben' : 'Eigene Naturkarte links daneben', values: v };
     case 'wurzelkraft': {
       [0, 1].forEach(() => add(pickIndex(v, 'min'), 1));
-      return { situation: 'Nach deinem nächsten Zug', values: v, note: 'Beim Ausspielen +1 auf den niedrigsten Wert, nach deinem nächsten Zug noch einmal +1.' };
+      return { situation: 'Nach deinem nächsten Zug, ohne Nachbarn', values: v, note: 'Beim Ausspielen +1 auf einen niedrigsten Wert, nach deinem nächsten Zug noch einmal +1. Bei Gleichstand wächst der Wert, der zu einer Gegnerkarte oder einem freien Feld zeigt.' };
     }
     case 'flammenherz':
       [0, 1, 2, 3].forEach((i) => add(i, 1));
