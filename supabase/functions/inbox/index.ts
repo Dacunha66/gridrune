@@ -5,7 +5,7 @@
 // collected in one step, never twice). Admin: "admin-send" puts a gift into the Postfach of one player or of everyone.
 import { createClient } from 'jsr:@supabase/supabase-js@2';
 // The game's rules, bundled by scripts/build-engine.mjs (public/server/engine-<hash>.js), loaded from this exact commit.
-import { checkGift, inboxClaimServer, loadContent, parseRaid, raidOwedServer } from 'https://cdn.jsdelivr.net/gh/Dacunha66/gridrune@539798f6b27dc7dd1bc9d497261d95d96605f20c/public/server/engine-003a5fa9ef2b.js';
+import { checkGift, inboxClaimServer, loadContent, parseRaid, raidOwedServer } from 'https://cdn.jsdelivr.net/gh/Dacunha66/gridrune@95c52b34859cd0cd960b3032da2cfcb6a7d670a3/public/server/engine-319f9cd80a87.js';
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
