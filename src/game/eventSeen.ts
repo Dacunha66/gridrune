@@ -41,12 +41,25 @@ export function noteEvents(owner: string, events: readonly Pick<EventView, 'id' 
   if (changed) write(s);
 }
 
-/** Pieces the player owns but has not put in place yet. */
-export function unseenPieces(owner: string, ev: Pick<EventView, 'id' | 'have'>): number[] {
+/**
+ * Pieces the player owns but has not put in place yet. A complete stage whose card has not been collected keeps at
+ * least its last piece waiting: the card only comes when the player puts that piece in (also on another device).
+ */
+export function unseenPieces(owner: string, ev: Pick<EventView, 'id' | 'have'> & Partial<Pick<EventView, 'stages' | 'sentStages'>>): number[] {
   const seen = read()[slot(owner, ev.id)];
-  if (!Array.isArray(seen)) return [];
-  const own = new Set(seen);
-  return ev.have.filter((i) => !own.has(i));
+  const own = new Set(Array.isArray(seen) ? seen : ev.have);
+  const out = ev.have.filter((i) => !own.has(i));
+  for (const st of cardWaiting(ev)) {
+    if (!out.some((i) => i >= st.offset && i < st.offset + st.pieces)) out.push(st.offset + st.pieces - 1);
+  }
+  return out;
+}
+
+/** Complete stages whose card is not in the Postfach yet (an older answer without "sentStages": none). */
+export function cardWaiting(ev: Partial<Pick<EventView, 'stages' | 'sentStages'>>): NonNullable<EventView['stages']> {
+  if (!ev.sentStages || !ev.stages) return [];
+  const sent = new Set(ev.sentStages);
+  return ev.stages.filter((st) => st.done && !sent.has(st.index));
 }
 
 /** The player put these pieces in place. */

@@ -40,6 +40,18 @@
   `netlify.toml` als TOML gelesen. Nicht prüfbar: echter Netlify-Build (Guthaben aufgebraucht), Weitergabe von
   `?hell` (macht Netlify standardmäßig, im Test-Server nicht nachgebaut).
 
+## Events: Karte erst nach dem letzten eingesetzten Teil (17.12.)
+
+- Vorher schickte der Server die Karte einer fertigen Stufe beim Abfragen der Events sofort ins Postfach (oft schon
+  auf der Startseite, mit „Puzzle-Karte fertig!“); danach musste man im Event trotzdem noch die Teile antippen.
+- Jetzt: Server-Funktion `events` (Version 10) verschickt keine Karte mehr von selbst. Neue Aktion `collect-stage`
+  (prüft, dass die Stufe vollständig ist; jede Karte nur einmal). Die Übersicht meldet `sentStages`. Im Spiel wird die
+  Karte abgeholt, wenn das letzte Teil der Stufe eingesetzt wird – danach „Karte freigeschaltet!“ mit „Zum Postfach“.
+  Ohne Verbindung: Hinweis mit „Erneut versuchen“. Ist auf einem Gerät nichts mehr neu (anderes Gerät), wartet das
+  letzte Teil der Stufe trotzdem leuchtend; sonst Knopf „Karte abholen“.
+- Geprüft: 445 Tests, 11 Browser-Tests (neu: Karte kommt nicht automatisch, erst nach dem Antippen). Nicht mit echtem
+  Konto geprüft.
+
 ## Events: neue Puzzleteile sichtbar machen (16.12.)
 
 - Ursache: Die Startseite fragt die Events im Hintergrund ab; dabei vergibt der Server verdiente Teile sofort. Die

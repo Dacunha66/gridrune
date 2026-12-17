@@ -4,8 +4,10 @@
 // "overview": every visible event (running, ended, archived) – earned fragments are given on the way.
 // "admin-stats": numbers of one event for the admin.
 // "forge-fragment": Runenschmiede – one missing fragment of the stage being collected, for essence (limited per stage).
-// Every further stage starts its tasks again (puzzle_set_base: the counters when the stage began). The card of a
-// completed stage goes into the Postfach once (puzzle_stage_reward); "newCards" tells the game to show it.
+// Every further stage starts its tasks again (puzzle_set_base: the counters when the stage began).
+// "collect-stage": the card of a completed stage goes into the Postfach once (puzzle_stage_reward) – only when the
+// player puts the last piece in place in the game, never on its own. "sentStages" in the overview tells the game which
+// stage cards were already sent.
 import { createClient } from 'jsr:@supabase/supabase-js@2';
 // The game's rules, bundled by scripts/build-engine.mjs (public/server/engine-<hash>.js), loaded from this exact commit.
 import { forgeFragmentServer, loadContent, puzzleClaimServer, puzzleStageBase, puzzleStageRewards, puzzleView, visiblePuzzles } from 'https://cdn.jsdelivr.net/gh/Dacunha66/gridrune@539798f6b27dc7dd1bc9d497261d95d96605f20c/public/server/engine-003a5fa9ef2b.js';
@@ -85,14 +87,21 @@ Deno.serve(async (req) => {
     return { ...st, stageBase: base };
   }
 
-  /** Cards of completed stages into the Postfach (once each); the ones sent now are returned for the animation. */
-  async function sendStageCards(p: { id: string; name: string }, have: number[]) {
-    const sent: Row[] = [];
-    for (const r of puzzleStageRewards(p.id, have)) {
-      const { data: ok } = await db.rpc('puzzle_stage_reward', { p_player: uid, p_puzzle: p.id, p_key: r.key, p_title: r.title, p_message: r.message, p_reward: r.reward });
-      if (ok === true) sent.push({ puzzleId: p.id, puzzleName: p.name, stage: r.stage, cardId: r.cardId, editionId: r.reward.editionId, editionName: r.editionName });
-    }
-    return sent;
+  /** Stages (0-based) whose card was already sent to the Postfach (claim key "stage:<n>", n from 1). */
+  async function sentStages(puzzleId: string): Promise<number[]> {
+    const { data } = await db.from('puzzle_claims').select('key').eq('player_id', uid).eq('puzzle_id', puzzleId).like('key', 'stage:%');
+    return (data ?? []).map((c: Row) => Number(String(c.key).slice(6)) - 1).filter((n: number) => Number.isInteger(n) && n >= 0);
+  }
+
+  if (body.action === 'collect-stage') {
+    const p = visiblePuzzles(new Date()).find((x) => x.id === body.puzzleId);
+    if (!p) return json({ ok: false, reason: 'Dieses Event gibt es nicht.' }, 422);
+    const st = await state(p.id, p.run.id);
+    const r = puzzleStageRewards(p.id, st.have).find((x) => x.stage === body.stage);
+    if (!r) return json({ ok: false, reason: 'Diese Stufe ist noch nicht vollständig.' }, 422);
+    const { data: ok, error } = await db.rpc('puzzle_stage_reward', { p_player: uid, p_puzzle: p.id, p_key: r.key, p_title: r.title, p_message: r.message, p_reward: r.reward });
+    if (error) return json({ error: 'database' }, 500);
+    return json({ ok: true, sent: ok === true, card: { puzzleId: p.id, puzzleName: p.name, stage: r.stage, cardId: r.cardId, editionId: r.reward.editionId, editionName: r.editionName } });
   }
 
   if (body.action === 'overview') {
@@ -121,8 +130,7 @@ Deno.serve(async (req) => {
         st = await ensureBase(p.id, await state(p.id, p.run.id));
         if (res === 'paid') continue; // more tasks may be done
       }
-      newCards.push(...await sendStageCards(p, st.have));
-      events.push({ ...puzzleView(p, st.have, st.completedAt, st.counters as never, st.claimed, now, st.stageBase), gained: gained[p.id] ?? [] });
+      events.push({ ...puzzleView(p, st.have, st.completedAt, st.counters as never, st.claimed, now, st.stageBase), gained: gained[p.id] ?? [], sentStages: await sentStages(p.id) });
     }
     return json({ events, newCards, ...(cloud ?? {}) });
   }
@@ -144,10 +152,10 @@ Deno.serve(async (req) => {
       if (error) return json({ error: 'database' }, 500);
       if (res === 'paid') {
         const after = await ensureBase(p.id, await state(p.id, p.run.id));
-        const newCards = await sendStageCards(p, after.have);
         return json({
-          ok: true, piece: r.piece, event: { ...puzzleView(p, after.have, after.completedAt, after.counters as never, after.claimed, new Date(), after.stageBase), gained: [r.piece] },
-          newCards, save: r.save, campaign: saveRow.campaign, version: saveRow.version + 1,
+          ok: true, piece: r.piece,
+          event: { ...puzzleView(p, after.have, after.completedAt, after.counters as never, after.claimed, new Date(), after.stageBase), gained: [r.piece], sentStages: await sentStages(p.id) },
+          newCards: [], save: r.save, campaign: saveRow.campaign, version: saveRow.version + 1,
         });
       }
       if (res === 'already') {

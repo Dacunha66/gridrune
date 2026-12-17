@@ -45,6 +45,8 @@ export interface EventView {
   }[];
   /** Pieces given with this request (for the animation). */
   gained: number[];
+  /** Stages whose card is already in the Postfach (absent from older answers = every complete stage). */
+  sentStages?: number[];
   /** Runenschmiede: fragments that may still be made for the stage being collected (absent from older answers). */
   forge?: { stage: number | null; left: number };
 }
@@ -126,6 +128,14 @@ export async function loadPuzzles(db: Db | null): Promise<PuzzleDef[] | null> {
 
 export async function savePuzzle(db: Db, p: PuzzleDef): Promise<void> {
   await db.collection(PUZZLES_COLLECTION).doc(p.id).set(puzzleToDoc(p));
+}
+
+/** The player put the last piece of a complete stage in place: its card goes into the Postfach now (once). */
+export async function collectStage(puzzleId: string, stage: number): Promise<{ ok: true; card: NewCard } | { ok: false; reason: string }> {
+  const r = await call({ action: 'collect-stage', puzzleId, stage });
+  const d = r?.data;
+  if (d?.ok === true && d.card) return { ok: true, card: d.card as NewCard };
+  return { ok: false, reason: !d ? 'Keine Verbindung – zum Abholen der Karte brauchst du kurz Internet.' : typeof d.reason === 'string' ? d.reason : 'Das hat nicht geklappt.' };
 }
 
 /** Runenschmiede: one missing fragment of an event for essence; returns the updated event. */

@@ -8,10 +8,10 @@ import { Burst } from '../components/Effects';
 import { RARITY_LABEL, Rarity, getCard, isCardId } from '../game/cards';
 import { imageUrl } from '../game/catalog';
 import { CloudSave } from '../game/cloudSave';
-import { EventView, NewCard, StageView, fetchEvents } from '../game/puzzleApi';
+import { EventView, NewCard, StageView, collectStage, fetchEvents } from '../game/puzzleApi';
 import { EditionDef, PERIOD_LABEL, PHASE_LABEL, findEdition, timeLeftText } from '../game/puzzles';
 import { editionImage } from '../game/editionArt';
-import { markSeen, noteEvents, unseenPieces } from '../game/eventSeen';
+import { cardWaiting, markSeen, noteEvents, unseenPieces } from '../game/eventSeen';
 import { RARITY_COLORS } from '../components/rarityColors';
 
 /** Picture of an event's reward (edition picture, else the card picture). */
@@ -154,10 +154,12 @@ function EventTile({ ev: full, owner, onOpen }: { ev: EventView; owner?: string;
   );
 }
 
-export function EventDetail({ ev: full, owner, reducedMotion, onBack, onCard, onInbox, test = false }: {
+export function EventDetail({ ev: full, owner, reducedMotion, onBack, onCard, onInbox, onCollected, test = false }: {
   ev: EventView; reducedMotion: boolean; onBack: () => void; onCard: (cardId: string, editionId: string) => void; onCollection?: () => void; onInbox?: () => void; test?: boolean;
   /** Account whose seen pieces are remembered on this device (without it: the pieces given with this answer are new). */
   owner?: string;
+  /** A stage's card was collected (went into the Postfach). */
+  onCollected?: (stage: number) => void;
 }) {
   const stages = stagesOf(full);
   // Pieces won but not put in place yet: the player taps them in; a stage's unlock follows its last piece.
@@ -170,18 +172,36 @@ export function EventDetail({ ev: full, owner, reducedMotion, onBack, onCard, on
   const st = stages[pick] ?? activeStage(full);
   const ev = stageEvent(full, st);
   const stageNew = stageHave(st, unseen);
+  // Complete stages whose card is not in the Postfach yet: it is sent when their last piece is put in place.
+  const [waiting, setWaiting] = useState<number[]>(() => cardWaiting(full).map((x) => x.index));
+  const [collect, setCollect] = useState<{ stage: number; busy: boolean; error: string } | null>(null);
+  const fetchCard = async (stage: number) => {
+    setCollect({ stage, busy: true, error: '' });
+    const r = await collectStage(full.id, stage);
+    if (!r.ok) return setCollect({ stage, busy: false, error: r.reason });
+    setCollect(null);
+    setWaiting((w) => w.filter((x) => x !== stage));
+    onCollected?.(stage);
+    setReveals((r2) => [...r2, stage]);
+  };
   const place = (pieces: number[]) => {
     if (!pieces.length) return;
     const left = unseen.filter((i) => !pieces.includes(i));
     setUnseen(left);
     setPlaced((p) => [...p, ...pieces]);
     if (owner && !test) markSeen(owner, full.id, pieces);
-    // The last new piece of a completed stage: the card comes together.
+    // The last new piece of a completed stage: only now the card is collected and comes together.
     const finished = stages.filter((x) => x.done && pieces.some((i) => stageOf(i) === x) && stageHave(x, left).length === 0).map((x) => x.index);
-    if (finished.length) setTimeout(() => setReveals((r) => [...r, ...finished]), reducedMotion ? 0 : 950);
+    const delay = reducedMotion ? 0 : 950;
+    for (const index of finished) {
+      if (waiting.includes(index) && !test) setTimeout(() => void fetchCard(index), delay);
+      // Older answers without "sentStages" and the admin's test: only the animation.
+      else if (!full.sentStages || test) setTimeout(() => setReveals((r) => [...r, index]), delay);
+    }
   };
-  const done = st.done;
-  const allDone = stages.every((x) => x.done);
+  const cardOpen = waiting.includes(st.index);
+  const done = st.done && !cardOpen;
+  const allDone = stages.every((x) => x.done && !waiting.includes(x.index));
   const locked = !done && st.index > activeStage(full).index;
   const rarity = rewardRarity(ev);
   const cardName = ev.reward && isCardId(ev.reward.cardId) ? getCard(ev.reward.cardId).name : '';
@@ -215,8 +235,23 @@ export function EventDetail({ ev: full, owner, reducedMotion, onBack, onCard, on
         {stageNew.length > 0 && (
           <div className="event-new-banner" role="status">
             <b>✦ {stageNew.length === 1 ? 'Du hast ein neues Puzzleteil!' : `Du hast ${stageNew.length} neue Puzzleteile!`}</b>
-            <span>Tippe auf die leuchtenden Felder, um sie einzusetzen.</span>
+            <span>{cardOpen ? 'Tippe auf die leuchtenden Felder – mit dem letzten Teil bekommst du die Karte.' : 'Tippe auf die leuchtenden Felder, um sie einzusetzen.'}</span>
             {stageNew.length > 1 && <button type="button" className="btn btn-small" onClick={() => place(stageNew.map((i) => i + st.offset))}>Alle einsetzen</button>}
+          </div>
+        )}
+        {collect && (
+          <div className="event-new-banner" role="status">
+            {collect.busy ? <b>Karte wird abgeholt …</b> : <>
+              <b>Die Karte konnte nicht abgeholt werden.</b>
+              <span>{collect.error}</span>
+              <button type="button" className="btn btn-small btn-primary" onClick={() => void fetchCard(collect.stage)}>Erneut versuchen</button>
+            </>}
+          </div>
+        )}
+        {!collect && cardOpen && stageNew.length === 0 && (
+          <div className="event-new-banner" role="status">
+            <b>Puzzle komplett!</b>
+            <button type="button" className="btn btn-small btn-primary" onClick={() => void fetchCard(st.index)}>Karte abholen</button>
           </div>
         )}
         <PuzzleBoard picture={rewardPicture(ev)} cols={ev.cols} rows={ev.rows} pieces={ev.pieces} have={ev.have} fresh={reducedMotion ? [] : stageHave(st, placed)}
@@ -224,7 +259,7 @@ export function EventDetail({ ev: full, owner, reducedMotion, onBack, onCard, on
         <div className="event-progress">
           <b>{stages.length > 1 ? `Stufe ${st.index + 1}: ` : ''}{ev.have.length} / {ev.pieces} Fragmente</b>
           <div className="event-bar" aria-hidden="true"><i style={{ width: `${Math.round((ev.have.length / ev.pieces) * 100)}%` }} /></div>
-          <span className="muted small">{allDone ? '✓ Alle Karten freigeschaltet' : done ? '✓ Diese Karte ist freigeschaltet' : locked ? `Vorschau – wird frei, sobald Stufe ${st.index} geschafft ist` : full.phase === 'active' ? `Event endet in ${timeLeftText(full.run.endsAt)}` : 'Event beendet – dein Fortschritt bleibt, wenn es wiederkommt.'}</span>
+          <span className="muted small">{allDone ? '✓ Alle Karten freigeschaltet' : done ? '✓ Diese Karte ist freigeschaltet' : cardOpen ? 'Alle Teile da – setze das letzte ein, dann gehört dir die Karte.' : locked ? `Vorschau – wird frei, sobald Stufe ${st.index} geschafft ist` : full.phase === 'active' ? `Event endet in ${timeLeftText(full.run.endsAt)}` : 'Event beendet – dein Fortschritt bleibt, wenn es wiederkommt.'}</span>
         </div>
 
         <section className="event-reward">
@@ -304,7 +339,9 @@ export function Events({ owner, reducedMotion, onAdopt, onBack, onCard, onCollec
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const ev = Array.isArray(data) ? data.find((e) => e.id === open) : null;
-  if (ev) return <EventDetail key={ev.id} ev={ev} owner={owner} reducedMotion={reducedMotion} onBack={() => setOpen(null)} onCard={onCard} onCollection={onCollection} onInbox={onInbox} />;
+  const collected = (id: string, stage: number) => setData((d) => (Array.isArray(d)
+    ? d.map((e) => (e.id === id ? { ...e, sentStages: [...(e.sentStages ?? []), stage] } : e)) : d));
+  if (ev) return <EventDetail key={ev.id} ev={ev} owner={owner} onCollected={(stage) => collected(ev.id, stage)} reducedMotion={reducedMotion} onBack={() => setOpen(null)} onCard={onCard} onCollection={onCollection} onInbox={onInbox} />;
   const list = Array.isArray(data) ? data.filter((e) => (tab === 'active' ? e.phase === 'active' : e.phase !== 'active')) : [];
   return (
     <main className="screen events">
